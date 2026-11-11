@@ -61,8 +61,9 @@ Manager, so **every** `tools/call` is forwarded over the pipe. `initialize`, `pi
   ACL for the current user only and the client checks the pipe owner; on Unix the peer
   credentials are checked. The first instance uses `FirstPipeInstance`, so a pipe squatted by
   another process makes the Manager start fail instead of sharing the name.
-  `IPipeServerStreamFactory` lets the Manager plug in an explicit ACL (user SID, deny NETWORK) in
-  add-browser-tools.
+  Decision (review 2026-11-11): `CurrentUserOnly` is sufficient, no additional hand-built ACL.
+  `IPipeServerStreamFactory` stays as a test seam. `WindowsPipeTests` (Windows only) check the SID
+  in the pipe name and that the pipe ACL allows only the current user.
 - Framing: JSON lines (one compact JSON object per line, UTF-8), as in AzdoMcp v2; max line 64 MB
   (capped screenshots/PDFs as base64). Alternative: length-prefixed JSON (first draft of tasks.md
   1.4) – rejected for consistency with AzDO and easier debugging.
@@ -101,7 +102,10 @@ Manager, so **every** `tools/call` is forwarded over the pipe. `initialize`, `pi
 
 ### 4. Configuration
 
-- `data\config.json` (`IntranetMcpPaths`), model `IntranetMcpConfig` with `hosts`, `permissions`,
+- Data root `%LOCALAPPDATA%\IntranetMcpData\` (`IntranetMcpPaths`), outside the Velopack install
+  root, so config, Edge profile (login) and downloads survive uninstall and updates (decision
+  2026-11-11, same as AzdoMcpData). `data\` in the specs means this folder.
+- `data\config.json`, model `IntranetMcpConfig` with `hosts`, `permissions`,
   `limits`; strict parsing (unknown fields, wrong types, unknown tools, invalid patterns →
   `ConfigException`); a missing file gives the safe defaults (empty allowlist, execute_js = ask).
   `config.schema.json` is generated from the model and checked by a test.
@@ -112,13 +116,9 @@ Manager, so **every** `tools/call` is forwarded over the pipe. `initialize`, `pi
 
 - [SDK default also offers 2026-07-28] → only for clients that ask for it; initialize clients get
   the version they request. Decide in review whether to block it.
-- [Data under `%LOCALAPPDATA%\IntranetMcp\data\`] → AzdoMcp moved its data out of the Velopack
-  install root (`%LOCALAPPDATA%\AzdoMcpData\`) because uninstall deletes it. Same risk here for
-  config.json and the Edge profile with the login; to be decided before add-windows-packaging.
 - [Pipe override env var] → same user only; CurrentUserOnly still applies and the name prefix is
   enforced.
 
 ## Open Questions
 
 - Block 2026-07-28 (`server/discover`) to match AzdoMcp's 2024-11-05 … 2025-11-25 exactly?
-- Move data root out of the install root (like `AzdoMcpData`)? Needs a change to config.yaml paths.
