@@ -23,9 +23,10 @@ context: |
     - IntranetMcp.*.Tests     (net10.0)          xUnit; Core tests must run on Linux
 
   Paths (per user):
-    - install:   %LOCALAPPDATA%\IntranetMcp\current\
-    - data:      %LOCALAPPDATA%\IntranetMcp\data\ (config.json, edge-profile\, downloads\)
-    - logs:      %LOCALAPPDATA%\IntranetMcp\logs\
+    - install:   %LOCALAPPDATA%\IntranetMcp\current\   (Velopack install root, deleted on uninstall)
+    - data:      %LOCALAPPDATA%\IntranetMcpData\ (config.json, edge-profile\, downloads\)
+                 "data\" in specs means this folder; it survives uninstall and updates (as AzdoMcpData).
+    - logs:      %LOCALAPPDATA%\IntranetMcpData\logs\
 
   Languages: specs, code, identifiers, log messages in English.
   UI texts in German, Swiss spelling ("ss", never "ß").
