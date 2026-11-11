@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IntranetMcp.Core/IntranetMcp.Core.csproj" />
+    <Project Path="src/IntranetMcp.Server/IntranetMcp.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/IntranetMcp.Core.Tests/IntranetMcp.Core.Tests.csproj" />
+    <Project Path="tests/IntranetMcp.Server.Tests/IntranetMcp.Server.Tests.csproj" />
+  </Folder>
+</Solution>
