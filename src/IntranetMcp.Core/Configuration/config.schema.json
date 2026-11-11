@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IntranetMcp config.json",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "description": "Version of the config file format.",
+      "type": "integer"
+    },
+    "hosts": {
+      "description": "Hosts that may be fetched and receive Windows credentials. Empty by default.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "description": "Exact host (intranet.corp, intranet.corp:8443) or wildcard for subdomains (*.corp.example).",
+            "type": "string"
+          },
+          "delegation": {
+            "description": "Allow Kerberos delegation to this host (--auth-negotiate-delegate-allowlist). Off by default.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "permissions": {
+      "description": "Permission level per tool name: allow, ask or deny.",
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "allow",
+          "ask",
+          "deny"
+        ]
+      }
+    },
+    "limits": {
+      "description": "Size and time limits.",
+      "type": "object",
+      "properties": {
+        "maxTextChars": {
+          "description": "Maximum characters of text returned by a tool.",
+          "type": "integer"
+        },
+        "maxImageBytes": {
+          "description": "Maximum bytes per image.",
+          "type": "integer"
+        },
+        "maxScreenshotBytes": {
+          "description": "Maximum bytes per screenshot.",
+          "type": "integer"
+        },
+        "maxPdfBase64Bytes": {
+          "description": "Maximum PDF size in bytes that is returned as base64.",
+          "type": "integer"
+        },
+        "defaultCallTimeoutSeconds": {
+          "description": "Default upper bound per tool call in seconds.",
+          "type": "integer"
+        },
+        "maxCallTimeoutSeconds": {
+          "description": "Highest timeout a caller may request in seconds.",
+          "type": "integer"
+        },
+        "approvalTimeoutSeconds": {
+          "description": "Seconds to wait for the user to approve a call with level ask.",
+          "type": "integer"
+        },
+        "downloadRetentionDays": {
+          "description": "Downloads older than this many days are deleted on manager start.",
+          "type": "integer"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
