@@ -15,6 +15,29 @@ allowlist in config.json (exact host or `*.domain` pattern). The default list is
 - **WHEN** an allowed page redirects to an unlisted host
 - **THEN** the navigation is aborted before the request leaves the machine
 
+### Requirement: Allowlist pattern syntax
+Patterns SHALL be `host`, `host:port`, `*.domain` or `*.domain:port` (IPv6 in brackets). Hosts SHALL
+be compared case-insensitively in IDN ASCII form without trailing dot. A pattern without port SHALL
+match every port. `*.domain` SHALL match subdomains only, not `domain` itself. Only absolute http and
+https URLs SHALL pass. Invalid patterns (scheme, path, `*`, `*.com`, wildcard on an IP) SHALL make
+the configuration invalid.
+
+#### Scenario: Wildcard and apex
+- **WHEN** the allowlist contains `*.corp.example`
+- **THEN** `https://wiki.corp.example/` is allowed and `https://corp.example/` is not
+
+#### Scenario: IDN host
+- **WHEN** the allowlist contains `bücher.example`
+- **THEN** `https://xn--bcher-kva.example/` is allowed
+
+#### Scenario: Port in pattern
+- **WHEN** the allowlist contains `intranet.corp:8443`
+- **THEN** `https://intranet.corp:8443/` is allowed and `https://intranet.corp/` is not
+
+#### Scenario: Non-http URL
+- **WHEN** a tool is called with `file:///C:/Windows/win.ini`
+- **THEN** no navigation happens and the tool returns "Unsupported URL scheme: file"
+
 ### Requirement: Edge authentication flags from allowlist
 The browser SHALL be started with `--auth-server-allowlist` set to the allowlist and SHALL NOT
 set `--auth-negotiate-delegate-allowlist` unless delegation is enabled per host.

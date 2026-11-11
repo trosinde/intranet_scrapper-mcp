@@ -3,7 +3,7 @@
 ## ADDED Requirements
 
 ### Requirement: Download into the download folder
-`intranet_download_pdf(url, fileName?, includeBase64 = false)` SHALL save the file only inside
+`intranet_download_pdf(url, fileName?, returnBase64 = false)` SHALL save the file only inside
 data\downloads\ and return the file name, size and optional base64 (max 10 MB).
 The v1 parameter `savePath` is dropped.
 
