@@ -1,0 +1,47 @@
+schema: spec-driven
+
+context: |
+  Product: IntranetMcp v2 – MCP server that lets AI clients read intranet pages
+  (SharePoint, wikis, Jira/Confluence on-prem) through Microsoft Edge with Windows
+  authentication (NTLM/Kerberos). Clean re-implementation of mcp_intranet_scrapping v1.
+  Platform: Windows 10/11 only, per-user, no admin rights for install or operation.
+  Repository: https://github.com/trosinde/intranet_scrapper-mcp.git (push via deploy key, SSH)
+  UI reference: https://claude.ai/artifact/U9ZnxZeM65gFPxY3hJL8ty (exported to docs/ui/)
+
+  Tech stack: .NET 10 (LTS), C#, WPF for UI, official C# MCP SDK (NuGet "ModelContextProtocol"),
+  Microsoft.Playwright (channel msedge, installed Edge only), ReverseMarkdown, UglyToad.PdfPig,
+  CommunityToolkit.Mvvm, H.NotifyIcon.Wpf, Velopack, xUnit.
+  Same conventions as AzdoMcp v2.
+
+  Solution layout:
+    - IntranetMcp.Core        (net10.0)          tool handlers, permission engine, host allowlist,
+                                                  config model, HTML/Markdown/PDF processing, IPC contract
+    - IntranetMcp.Browser     (net10.0-windows)  Playwright session, Edge profile, render pipeline
+    - IntranetMcp.Server      (net10.0)          console adapter "intranet-mcp.exe --stdio", forwards
+                                                  tools/call over the named pipe
+    - IntranetMcp.Manager     (net10.0-windows)  WPF tray app, hosts the single browser + pipe server
+    - IntranetMcp.*.Tests     (net10.0)          xUnit; Core tests must run on Linux
+
+  Paths (per user):
+    - install:   %LOCALAPPDATA%\IntranetMcp\current\
+    - data:      %LOCALAPPDATA%\IntranetMcp\data\ (config.json, edge-profile\, downloads\)
+    - logs:      %LOCALAPPDATA%\IntranetMcp\logs\
+
+  Languages: specs, code, identifiers, log messages in English.
+  UI texts in German, Swiss spelling ("ss", never "ß").
+
+rules:
+  proposal:
+    - State which v1 behaviour is kept, changed or dropped.
+    - Name the security impact (credentials, file access, script execution) explicitly.
+  specs:
+    - Use SHALL/MUST; every requirement has at least one WHEN/THEN scenario.
+    - Any tool that can change state or run code defaults to permission level "ask".
+    - Never send Windows credentials to a host that is not on the allowlist.
+    - File paths from tool arguments are resolved inside data\downloads\ only.
+  design:
+    - No admin rights, no HKLM, no services, no machine-wide installs.
+    - Core has no Windows-only API; Windows code lives in Browser and Manager.
+  tasks:
+    - Each task is testable on its own; Core tasks include a Linux-runnable test.
+    - Build with warnings as errors and nullable enabled.

@@ -1,0 +1,12 @@
+## Tasks
+- [ ] 2.1 Browser project (net10.0-windows), Playwright channel msedge, persistent context in data\edge-profile\
+- [ ] 2.2 Edge detection; clear error if missing, no browser download
+- [ ] 2.3 Orphan cleanup by --user-data-dir (WMI) and stale lock removal
+- [ ] 2.4 Navigation guard: block unlisted hosts incl. redirects (route interception)
+- [ ] 2.5 Render pipeline from v1: dom-stable, autoScroll, settleMs, frames, readability
+- [ ] 2.6 Tools fetch_page, extract_text, extract_images, screenshot with size limits
+- [ ] 2.7 download_pdf and extract_pdf_text with PdfPig, path checks, 7-day cleanup
+- [ ] 2.8 execute_js (runs unrestricted until change 3)
+- [ ] 2.9 Manager headless host: single instance, pipe server, browser lifetime
+- [ ] 2.10 Windows integration tests against a local test site (IIS Express or Kestrel with Negotiate)
+- [ ] 2.11 Comparison run v1 vs v2 on 10 real intranet pages, result in docs\
