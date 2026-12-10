@@ -3,7 +3,7 @@ description: Apply and audit the GitHub repository setup of trosinde/intranet_sc
 ---
 
 Bring trosinde/intranet_scrapper-mcp to the repository state of the capability `repository-setup` (OpenSpec change
-`align-with-mcp-family`) and commit the public signing certificate. This needs admin rights on the repository through
+`harden-repository`) and commit the public signing certificate. This needs admin rights on the repository through
 the owner's own `gh` login, so it runs only in a local Claude Code session of the owner, never in a cloud session.
 
 Work step by step and stop at the first failure; report what failed and the exact output.
@@ -13,7 +13,7 @@ Work step by step and stop at the first failure; report what failed and the exac
    - `gh auth status` shows the account `trosinde`, and
      `gh api repos/trosinde/intranet_scrapper-mcp --jq .permissions.admin` prints `true`.
    - The working tree is clean (`git status --porcelain` is empty) and `build/Setup-Repository.ps1` exists
-     (it arrives with PR #9; if `main` does not have it yet, check out `chore/align-with-mcp-family`).
+     (it arrives with the foundation pull request #1; see `openspec/changes/harden-repository/tasks.md`).
 2. **Dry run**: `pwsh ./build/Setup-Repository.ps1 -WhatIf`. Show the owner the list of changes it would make and ask
    for a go before continuing.
 3. **Apply**: `pwsh ./build/Setup-Repository.ps1`. It is idempotent. It sets the repository settings, security
