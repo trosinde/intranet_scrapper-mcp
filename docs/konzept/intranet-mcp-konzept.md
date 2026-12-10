@@ -198,6 +198,29 @@ Identisch mit den anderen MCP-Servern und schon im Repo (PR #1, alle Prüfungen 
 - **Doku:** README aus Nutzersicht, Handbuch `docs/manual/` als PDF im Release, `docs/developer.md`, Entscheidungen `docs/decisions/` (deutsch), sonst alles englisch.
 - **Versionen:** v2 startet bei `2.0.0`; Tags nur nach Rückfrage.
 
+## Repo-Absicherung
+
+Das Repo wird wie AzDO-, Polarion- und Outlook-MCP abgesichert: nur der Maintainer merged, nur per PR mit grünen Prüfungen. Ein Script setzt den Soll-Stand und prüft ihn; heute ist davon noch nichts aktiv.
+
+| Bereich | Soll-Stand |
+| --- | --- |
+| Sichtbarkeit und Merge | öffentlich; nur Squash-Merge mit PR-Titel und -Text; Merge-Commit, Rebase und Auto-Merge aus; Branch nach Merge löschen; Issues an, Wiki, Projects, Discussions aus |
+| Ruleset «main protection» | genau eines, auf `main`; PR Pflicht ohne Pflicht-Review (ein Maintainer); veraltete Approvals verfallen; alle Review-Threads gelöst; kein Löschen, kein Force-Push; Bypass nur Admin und nur per PR |
+| Pflicht-Checks | `Build and test (Windows)` und `OpenSpec validate` aus GitHub Actions, Branch aktuell vor dem Merge – gilt auch für den Owner |
+| Security | Dependabot-Sicherheitsupdates, Secret Scanning mit Push-Schutz, private Schwachstellenmeldung an; Validity Checks und Non-Provider-Patterns aus |
+| Actions | aktiv, Standard-Token nur lesen, Workflows dürfen keine PRs freigeben, Erstbeiträge von Fremden brauchen Freigabe vor dem Lauf |
+| Signierung | eigenes selbstsigniertes Zertifikat `CN=Intranet MCP Manager` (RSA 3072, SHA-256, 3 Jahre), unabhängig von den anderen Servern; PFX und Passwort nur als Secrets `SIGNING_PFX_BASE64`, `SIGNING_PFX_PASSWORD`, nur über stdin gesetzt; öffentlicher Teil `build/signing/IntranetMcp.cer`, Fingerprint in `SECURITY.md` |
+| Repo-Dateien | MIT-Lizenz, `SECURITY.md`, `CONTRIBUTING.md`, PR-Vorlage, Dependabot nur für Actions (NuGet von Hand) |
+
+**Umsetzung:** `build/Setup-Repository.ps1` (idempotent, `-WhatIf` zeigt zuerst die Änderungen), `build/RepositoryState.ps1` (Soll-Werte, von AzDO-mcp übernommen), `build/Test-RepositorySetup.ps1` (nur lesende Prüfung, meldet jede Abweichung). Capability `repository-setup` im Change `rebuild-v2` beschreibt jeden Punkt als prüfbares Szenario.
+
+**Ablauf, einmalig durch dich:**
+
+1. PR #1 mergen, solange `main` noch offen ist.
+2. Lokal in Claude Code `/setup-repository` – braucht deinen `gh`-Login mit Admin-Rechten, läuft deshalb nicht in einer Cloud-Session. Erst Probelauf, nach deinem OK anwenden, am Schluss Prüfung.
+3. Das Command committet `IntranetMcp.cer` und den Fingerprint per eigenem PR.
+4. Danach sind reguläre Releases möglich; ohne Zertifikat scheitern sie absichtlich, Vorabversionen (`-rc`) gehen unsigniert.
+
 ## Umsetzung mit OpenSpec
 
 Ein Change `rebuild-v2` mit zwölf Capabilities, umgesetzt in fünf Meilensteinen durch Claude Code: je ein Feature-Branch, ein PR, dann Stopp bis zu deinem OK. Core immer zuerst mit Tests.
