@@ -4,15 +4,15 @@
 
 ## 1. Preconditions
 
-- [ ] 1.1 Pull request #1 (`rebuild-v2-foundation`) is merged; `git switch main && git pull` shows
+- [x] 1.1 Pull request #1 (`rebuild-v2-foundation`) is merged; `git switch main && git pull` shows
       `build/Setup-Repository.ps1` and this change folder
-- [ ] 1.2 `pwsh --version` is 7 or later
-- [ ] 1.3 `gh auth status` shows `trosinde`; `gh api repos/trosinde/intranet_scrapper-mcp --jq .permissions.admin` prints `true`
-- [ ] 1.4 `git status --porcelain` is empty
+- [x] 1.2 `pwsh --version` is 7 or later
+- [x] 1.3 `gh auth status` shows `trosinde`; `gh api repos/trosinde/intranet_scrapper-mcp --jq .permissions.admin` prints `true`
+- [x] 1.4 `git status --porcelain` is empty
 
 ## 2. Small fix before running
 
-- [ ] 2.1 In `.claude/commands/setup-repository.md` replace the change name `align-with-mcp-family` with
+- [x] 2.1 In `.claude/commands/setup-repository.md` replace the change name `align-with-mcp-family` with
       `harden-repository`, and in step 1 point to this change instead of the foundation PR (the cloud session could
       not edit `.claude/`)
 - [ ] 2.2 Commit on branch `chore/harden-repository-command`, push, `gh pr create --fill`, wait for
