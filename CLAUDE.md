@@ -8,6 +8,7 @@ trosinde/polarion-mcp, trosinde/outlook-mcp (architecture as Outlook MCP: manage
 
 ## Source of truth
 - OpenSpec change `openspec/changes/rebuild-v2/` (proposal, design D1–D11, specs, milestones in `tasks.md`).
+- Concept (German, for readers without code): https://claude.ai/artifact/GTeNj3BgUFoFYezmkX6HHD, copy in `docs/konzept/`.
 - UI template: https://claude.ai/artifact/1uwL926XoB5RZ2HKxwdadq – copy and mapping to WPF views in
   `docs/ui-proposal/`. Icons: `docs/ui-proposal/icon/`.
 - Owner decisions in `docs/decisions/` (German).

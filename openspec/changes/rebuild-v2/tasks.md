@@ -8,6 +8,7 @@
 - [x] 1.4 Solution skeleton `IntranetMcp.slnx` (Core, Browser, Manager, Stdio, tests) that builds and tests in CI; Fake follows in M2
 - [x] 1.5 This change with all capability specs; UI proposal and icon in `docs/ui-proposal/`
 - [x] 1.6 `CLAUDE.md`, README from the user's view, `docs/developer.md`, decisions 0001–0006
+- [x] 1.6a Concept (German) `docs/konzept/intranet-mcp-konzept.md`, copy of the Claude Doc
 - [ ] 1.7 Verify: CI green on the pull request
 - [ ] 1.8 Owner: approve this change (incl. packages of design D9) and the UI proposal
 - [ ] 1.9 Owner, after merge: `/setup-repository` (ruleset, secrets, certificate)
