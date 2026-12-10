@@ -11,7 +11,7 @@
 - [x] 1.6a Concept (German) `docs/konzept/intranet-mcp-konzept.md`, copy of the Claude Doc
 - [ ] 1.7 Verify: CI green on the pull request
 - [ ] 1.8 Owner: approve this change (incl. packages of design D9) and the UI proposal
-- [ ] 1.9 Owner, after merge: `/setup-repository` (ruleset, secrets, certificate)
+- [ ] 1.9 Owner, after merge: change `harden-repository` locally (ruleset, security, secrets, certificate)
 
 ## 2. M2 Core with the fake browser (tests first; adds `IntranetMcp.Fake`)
 

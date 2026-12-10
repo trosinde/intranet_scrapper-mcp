@@ -26,8 +26,9 @@ the owner decides per site **Allow**, **Ask** or **Block**.
   rule directly from a log row; list of new sites without a rule.
 - **Manager UI** (`manager-ui`, `tray`, `client-setup`): pages Overview, Sites, Log, Browser, Tools, MCP clients,
   Settings; tray with coloured status; registration in Claude Code, Claude Desktop, OpenCode, VS Code.
-- **Family frame** (`packaging`, `repository-setup`): CI checks, signed release with Velopack setup, portable zip,
-  manual PDF, `SHA256SUMS.txt`; repository ruleset and own certificate `CN=Intranet MCP Manager` by script.
+- **Family frame** (`packaging`): CI checks, signed release with Velopack setup, portable zip, manual PDF,
+  `SHA256SUMS.txt`. Repository hardening (ruleset, security features, signing certificate) is its own change
+  `harden-repository`, applied locally by the owner.
 
 ## Capabilities
 
@@ -43,7 +44,6 @@ the owner decides per site **Allow**, **Ask** or **Block**.
 - `tray`: tray icon, colours and menu.
 - `client-setup`: registration in MCP clients.
 - `packaging`: CI, release, manual, signing.
-- `repository-setup`: desired GitHub repository state, applied and audited by script.
 
 ### Modified Capabilities
 - none (empty repository)
@@ -53,7 +53,7 @@ the owner decides per site **Allow**, **Ask** or **Block**.
 - New repository content: `src/`, `tests/`, `build/`, `docs/`, `.github/`, `openspec/`.
 - New packages beyond the family baseline: `Microsoft.Playwright`, `UglyToad.PdfPig`, `DocumentFormat.OpenXml`
   (design D9) – to be approved by the owner with this change.
-- GitHub: the owner runs `build/Setup-Repository.ps1` once after the foundation pull request is merged.
+- GitHub: repository hardening in change `harden-repository` (owner, local Claude Code with `gh`).
 
 ## Out of scope
 

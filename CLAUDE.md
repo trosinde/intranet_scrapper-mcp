@@ -57,8 +57,9 @@ Tests of category `Browser` need a real Microsoft Edge and run only locally.
   portable zip, manual PDF, `SHA256SUMS.txt`), GitHub release. Tags with `-` are prereleases and may be unsigned.
   Tags only after asking the owner.
 - `signing-test.yml`: signed build with a throwaway certificate and tamper check when release scripts change.
-- Repository settings, ruleset and signing secrets: `pwsh build/Setup-Repository.ps1` (audit
-  `build/Test-RepositorySetup.ps1`) or `/setup-repository` – local sessions with the owner's `gh` only.
+- Repository hardening (settings, ruleset, signing secrets): OpenSpec change `harden-repository`, run by the owner in a
+  local Claude Code session with `gh` – `build/Setup-Repository.ps1` (audit `build/Test-RepositorySetup.ps1`) or
+  `/setup-repository`. Cloud sessions cannot set rulesets or secrets.
 - Dependabot only for GitHub Actions; NuGet updates by hand.
 
 ## Layout

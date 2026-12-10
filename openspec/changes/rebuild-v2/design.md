@@ -83,10 +83,10 @@ technical log in `logs\`, browser profile in `browser-profile\`. Install root `%
 is never written by the app. The log stores scheme, host and path; query strings and fragments are replaced by `?…`
 unless the user turns on "Keep query strings". Never page content, search terms, cookies or tokens.
 
-### D11 Repository and release like the family
+### D11 Release like the family; hardening separate
 Same CI check names (`Build and test (Windows)`, `OpenSpec validate`, `Core tests (Linux) and licences`), same
-release assets, ruleset "main protection" and own certificate `CN=Intranet MCP Manager` by
-`build/Setup-Repository.ps1` (copied from Outlook MCP). Test category `Browser` (real Edge) runs only locally.
+release assets. Ruleset, security features and the certificate `CN=Intranet MCP Manager` are change
+`harden-repository`: it needs admin rights through the owner's own `gh`, so it runs locally, not in this change. Test category `Browser` (real Edge) runs only locally.
 
 ## Risks / Trade-offs
 

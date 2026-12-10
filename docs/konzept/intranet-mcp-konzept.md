@@ -212,7 +212,7 @@ Das Repo wird wie AzDO-, Polarion- und Outlook-MCP abgesichert: nur der Maintain
 | Signierung | eigenes selbstsigniertes Zertifikat `CN=Intranet MCP Manager` (RSA 3072, SHA-256, 3 Jahre), unabhängig von den anderen Servern; PFX und Passwort nur als Secrets `SIGNING_PFX_BASE64`, `SIGNING_PFX_PASSWORD`, nur über stdin gesetzt; öffentlicher Teil `build/signing/IntranetMcp.cer`, Fingerprint in `SECURITY.md` |
 | Repo-Dateien | MIT-Lizenz, `SECURITY.md`, `CONTRIBUTING.md`, PR-Vorlage, Dependabot nur für Actions (NuGet von Hand) |
 
-**Umsetzung:** `build/Setup-Repository.ps1` (idempotent, `-WhatIf` zeigt zuerst die Änderungen), `build/RepositoryState.ps1` (Soll-Werte, von AzDO-mcp übernommen), `build/Test-RepositorySetup.ps1` (nur lesende Prüfung, meldet jede Abweichung). Capability `repository-setup` im Change `rebuild-v2` beschreibt jeden Punkt als prüfbares Szenario.
+**Umsetzung:** `build/Setup-Repository.ps1` (idempotent, `-WhatIf` zeigt zuerst die Änderungen), `build/RepositoryState.ps1` (Soll-Werte, von AzDO-mcp übernommen), `build/Test-RepositorySetup.ps1` (nur lesende Prüfung, meldet jede Abweichung). Eigener OpenSpec-Change `harden-repository` (Capability `repository-setup`): jeder Punkt als prüfbares Szenario, `tasks.md` als Schritt-für-Schritt-Anleitung für ein lokales Claude Code mit `gh`.
 
 **Ablauf, einmalig durch dich:**
 
