@@ -38,7 +38,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ${{ env.NUGET_PACKAGES }}
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', '**/global.json') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', 'dotnet-tools.json', '**/global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
       - name: Check solution
@@ -57,15 +57,39 @@ jobs:
           dotnet test --solution IntranetMcp.slnx -c Release --no-build
           --filter-not-trait "Category=Browser"
           --coverage --coverage-output-format cobertura
+          --report-xunit-trx
           --results-directory TestResults
+
+      # Failed tests as annotations: readable on the run page and via the public API, without log access (as AzDO MCP).
+      - name: Annotate failed tests
+        if: failure()
+        shell: pwsh
+        run: |
+          Get-ChildItem TestResults -Filter *.trx -Recurse -ErrorAction SilentlyContinue | ForEach-Object {
+            [xml]$trx = Get-Content $_.FullName -Raw
+            foreach ($r in $trx.TestRun.Results.UnitTestResult | Where-Object outcome -eq 'Failed') {
+              $msg = "$($r.Output.ErrorInfo.Message)" -replace '\r?\n', ' ' -replace '%', '%25'
+              if ($msg.Length -gt 900) { $msg = $msg.Substring(0, 900) + ' ...' }
+              $title = "$($r.testName)" -replace '%', '%25' -replace ',', '%2C' -replace ':', '%3A'
+              Write-Output "::error title=$title::$msg"
+            }
+          }
 
       - name: Coverage gate (Core >= 80 %)
         shell: pwsh
         run: ./build/coverage-gate.ps1 -Results TestResults -Package IntranetMcp.Core -Minimum 80
 
-      - name: Manual builds (HTML)
+      # The manual must build on every push and pull request (HTML only, no PDF in CI).
+      - name: Build manual (HTML)
         shell: pwsh
-        run: ./build/Build-Manual.ps1 -SkipPdf
+        run: ./build/Build-Manual.ps1 -SkipPdf -OutputDir artifacts/manual
+
+      - name: Upload manual
+        uses: actions/upload-artifact@v7
+        with:
+          name: manual-html
+          path: artifacts/manual/*.html
+          if-no-files-found: error
 
       - name: Upload test results
         if: always()
@@ -90,7 +114,7 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: ${{ env.NUGET_PACKAGES }}
-          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', '**/global.json') }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', 'dotnet-tools.json', '**/global.json') }}
           restore-keys: nuget-${{ runner.os }}-
 
       - name: Build (EnableWindowsTargeting)

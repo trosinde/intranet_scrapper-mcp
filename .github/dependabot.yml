@@ -1,5 +1,5 @@
 # Updates for GitHub Actions only, grouped into one pull request (as in the other MCP servers).
-# NuGet stays manual: packages need a reason in the PR, and Microsoft.Extensions stays on the 10.0.x line (decision 0006).
+# NuGet stays manual: packages need a reason in the PR, and Microsoft.Extensions stays on the 10.0.x line.
 version: 2
 updates:
   - package-ecosystem: github-actions
