@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intranet MCP Manager – Sites</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#005FB8}a:hover{color:#003E92}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;color:#1B1B1B;text-decoration:none;font-size:14px;position:relative}
+.nav:hover{background:rgba(0,0,0,.04)}
+.navon{background:rgba(0,0,0,.06);font-weight:600}
+.bar{position:absolute;left:0;top:12px;width:3px;height:16px;border-radius:2px;background:#005FB8}
+.card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:4px;border:1px solid #D1D1D1;background:#FBFBFB;color:#1B1B1B;font:400 14px 'Segoe UI Variable','Segoe UI',sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btnp{background:#005FB8;border-color:#005FB8;color:#FFFFFF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.g{background:#DFF6DD;color:#0E5C0E}.y{background:#FFF4CE;color:#6B4E00}.r{background:#FDE7E9;color:#A4262C}.n{background:#F0F0F0;color:#4D4D4D}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.cap{width:46px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#1B1B1B}
+.fn{font-size:12px;color:#5C5C5C}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:12px;font-weight:600;color:#5C5C5C;text-align:left;padding:8px 14px;border-bottom:1px solid #E5E5E5}
+.t td{font-size:13.5px;padding:9px 14px;border-bottom:1px solid #F0F0F0}
+.t tbody tr:last-child td{border-bottom:none}
+.mono{font-family:'Cascadia Mono',Consolas,ui-monospace,monospace;font-size:12.5px}
+.seg{display:inline-flex;border:1px solid #D1D1D1;border-radius:4px;overflow:hidden;background:#FFFFFF}
+.sb{height:26px;padding:0 10px;border:none;border-right:1px solid #D1D1D1;background:#FFFFFF;font:400 12.5px 'Segoe UI Variable','Segoe UI',sans-serif;color:#1B1B1B;cursor:pointer}
+.sb:last-child{border-right:none}
+.sg{background:#107C10;color:#FFFFFF;font-weight:600}.sy{background:#F7D44A;color:#1B1B1B;font-weight:600}.sr{background:#C42B1C;color:#FFFFFF;font-weight:600}
+.inp{height:32px;border:1px solid #D1D1D1;border-bottom-color:#8A8A8A;border-radius:4px;padding:0 10px;font:400 13.5px 'Segoe UI Variable','Segoe UI',sans-serif;color:#1B1B1B;background:#FFFFFF;box-sizing:border-box}
+.sm{height:26px;padding:0 10px;font-size:12.5px}
+</style>
+</helmet>
+<div style="width: 1120px; height: 820px; box-sizing: border-box; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #F3F3F3; border: 1px solid #CFCFCF; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 32px; display: flex; align-items: center; gap: 10px; padding-left: 14px; flex-shrink: 0">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21H5V3h9l5 5v4"/><path d="M14 3v5h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg>
+    <span style="font-size: 12px">Intranet MCP Manager</span>
+    <div style="flex-grow: 1"></div>
+    <button class="cap" type="button" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Maximize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Close to tray"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button>
+  </div>
+  <div style="flex: 1 1 auto; display: flex; min-height: 0">
+    <nav aria-label="Navigation" style="width: 220px; flex-shrink: 0; padding: 6px 8px 12px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</a>
+      <a class="nav navon" href="Sites.dc.html" aria-current="page"><span class="bar"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites<span style="margin-left: auto" class="pill y">3 new</span></a>
+      <a class="nav" href="Log.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Log</a>
+      <a class="nav" href="Browser.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Browser</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Tools</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>MCP clients</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+      <div style="flex-grow: 1"></div>
+      <div class="fn" style="padding: 0 12px; line-height: 1.6">User installation · no admin<br>v2.0.0 · Updates: on</div>
+    </nav>
+    <main style="flex: 1 1 auto; background: #F9F9F9; border-top-left-radius: 8px; border-top: 1px solid #E5E5E5; border-left: 1px solid #E5E5E5; padding: 22px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <h1 style="margin: 0; font-size: 26px; font-weight: 600">Sites</h1>
+        <div style="flex-grow: 1"></div>
+        <span class="fn">Sites without a rule:</span>
+        <div class="seg" role="group" aria-label="Default for sites without a rule">
+          <button type="button" class="sb {{ defAskCls }}" onClick="{{ setDefAsk }}">Ask</button>
+          <button type="button" class="sb {{ defBlockCls }}" onClick="{{ setDefBlock }}">Blocked</button>
+        </div>
+        <button class="btn" type="button">Import</button>
+        <button class="btn" type="button">Export</button>
+      </div>
+      <div style="display: flex; gap: 14px">
+        <div class="card" style="flex: 1 1 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+          <div style="font-size: 14px; font-weight: 600">Add rule</div>
+          <div style="display: flex; gap: 8px; align-items: center">
+            <label for="pat" class="fn" style="position: absolute; left: -9999px">Pattern</label>
+            <input id="pat" class="inp mono" style="flex: 1 1 auto; min-width: 0" value="*.example.local">
+            <div class="seg" role="group" aria-label="Mode of the new rule">
+              <button type="button" class="sb sg">Allowed</button><button type="button" class="sb">Ask</button><button type="button" class="sb">Blocked</button>
+            </div>
+            <button class="btn btnp" type="button">Add</button>
+          </div>
+          <div class="fn">host[:port][/path] · *. for all subdomains · the most specific rule wins, the order of the list does not matter</div>
+        </div>
+        <div class="card" style="flex: 1 1 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+          <div style="font-size: 14px; font-weight: 600">Test a URL</div>
+          <label for="testurl" class="fn" style="position: absolute; left: -9999px">URL to test</label>
+          <input id="testurl" class="inp mono" value="{{ testUrl }}" onChange="{{ onTest }}">
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span class="pill {{ testCls }}">{{ testMode }}</span><span>{{ testWhy }}</span></div>
+        </div>
+      </div>
+      <sc-if value="{{ hasNew }}" hint-placeholder-val="{{ true }}">
+      <div class="card" style="border-color: #F2D579; overflow: hidden">
+        <div style="padding: 10px 14px; background: #FFFBEA; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #F2D579">
+          <span class="dot" style="background: #F7D44A; width: 10px; height: 10px"></span>
+          <span style="font-size: 14px; font-weight: 600">New sites</span><span class="fn">opened without a rule – decided by the default so far</span>
+        </div>
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 34%">Site</th><th scope="col" style="width: 12%">Calls</th><th scope="col" style="width: 16%">Last</th><th scope="col" style="width: 38%">Decide for the whole site</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ newSites }}" as="s" hint-placeholder-count="3">
+            <tr><td class="mono">{{ s.host }}</td><td>{{ s.calls }}</td><td>{{ s.last }}</td>
+              <td><div style="display: flex; gap: 6px">
+                <button type="button" class="btn sm" style="color: #0E5C0E" onClick="{{ s.allow }}"><span class="dot" style="background: #107C10"></span>Allow</button>
+                <button type="button" class="btn sm" onClick="{{ s.ask }}"><span class="dot" style="background: #F7D44A"></span>Ask</button>
+                <button type="button" class="btn sm" style="color: #A4262C" onClick="{{ s.block }}"><span class="dot" style="background: #C42B1C"></span>Block</button>
+                <button type="button" class="btn sm" style="border-color: transparent; background: transparent; color: #5C5C5C" onClick="{{ s.dismiss }}">Dismiss</button>
+              </div></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      </sc-if>
+      <div class="card" style="overflow: hidden; flex: 1 1 auto; min-height: 0">
+        <div style="padding: 10px 14px; display: flex; align-items: center; gap: 10px">
+          <span style="font-size: 14px; font-weight: 600">Rules</span><span class="fn">{{ ruleCount }} rules · changes apply to all clients at once</span>
+        </div>
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 27%">Pattern</th><th scope="col" style="width: 25%">Mode</th><th scope="col" style="width: 14%">Label</th><th scope="col" style="width: 9%">Search</th><th scope="col" style="width: 9%">Pages 30 d</th><th scope="col" style="width: 9%">Source</th><th scope="col" style="width: 7%"><span style="position: absolute; left: -9999px">Actions</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ rules }}" as="r" hint-placeholder-count="6">
+            <tr><td class="mono">{{ r.pattern }}</td>
+              <td><div class="seg" role="group" aria-label="Mode"><button type="button" class="sb {{ r.aCls }}" onClick="{{ r.setA }}">Allowed</button><button type="button" class="sb {{ r.qCls }}" onClick="{{ r.setQ }}">Ask</button><button type="button" class="sb {{ r.bCls }}" onClick="{{ r.setB }}">Blocked</button></div></td>
+              <td>{{ r.label }}</td><td>{{ r.search }}</td><td>{{ r.pages }}</td><td class="fn">{{ r.source }}</td>
+              <td><button type="button" class="btn sm" aria-label="Edit or delete rule" style="border-color: transparent; background: transparent">⋯</button></td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      def: 'Ask',
+      testUrl: 'https://wiki.example.local/display/HR/Salaries',
+      rules: [
+        { pattern: 'wiki.example.local', mode: 'Allowed', label: 'Confluence', search: 'yes', pages: '612', source: 'dialog' },
+        { pattern: 'wiki.example.local/display/HR', mode: 'Blocked', label: 'HR space', search: '–', pages: '3', source: 'log' },
+        { pattern: 'contoso.sharepoint.com/sites/Lab', mode: 'Allowed', label: 'Lab SharePoint', search: 'yes', pages: '204', source: 'manual' },
+        { pattern: 'jira.example.local', mode: 'Ask', label: 'Jira', search: 'yes', pages: '58', source: 'new sites' },
+        { pattern: '*.example.local', mode: 'Ask', label: 'Intranet', search: '–', pages: '41', source: 'manual' },
+        { pattern: 'hr.example.local', mode: 'Blocked', label: '', search: '–', pages: '0', source: 'manual' }
+      ],
+      newSites: [
+        { host: 'docs.example.local', calls: 2, last: 'Yesterday' },
+        { host: 'tableau.example.local', calls: 1, last: 'Today 08:40' },
+        { host: 'confluence-cloud.example.com', calls: 1, last: 'Today 10:05' }
+      ]
+    };
+  }
+  decide(url) {
+    let host = '', path = '/';
+    try { const u = new URL(url); host = u.hostname.toLowerCase(); path = u.pathname.toLowerCase(); } catch (e) { return { mode: 'Invalid', why: 'Not a valid URL' }; }
+    if (host === 'localhost' || host.startsWith('127.') || host.startsWith('169.254.')) return { mode: 'Blocked', why: 'Built-in block' };
+    let best = null, bestKey = null;
+    const rank = { Allowed: 0, Ask: 1, Blocked: 2 };
+    for (const r of this.state.rules) {
+      const p = r.pattern.toLowerCase(); const slash = p.indexOf('/');
+      const h = slash < 0 ? p : p.slice(0, slash); const pp = slash < 0 ? '' : p.slice(slash);
+      let hostMatch = false, exact = 0, labels = 0;
+      if (h.startsWith('*.')) { const base = h.slice(2); hostMatch = host.endsWith('.' + base); labels = base.split('.').length; }
+      else { hostMatch = host === h; exact = 1; labels = h.split('.').length; }
+      if (!hostMatch) continue;
+      if (pp && !(path === pp || path.startsWith(pp + '/'))) continue;
+      const key = [exact, labels, pp.length, rank[r.mode]];
+      if (!bestKey || this.better(key, bestKey)) { best = r; bestKey = key; }
+    }
+    if (!best) return { mode: this.state.def, why: 'No rule for ' + host + ' – default: ' + this.state.def };
+    return { mode: best.mode, why: 'Rule ' + best.pattern };
+  }
+  better(a, b) { for (let i = 0; i < a.length; i++) { if (a[i] !== b[i]) return a[i] > b[i]; } return false; }
+  setRule(i, mode) { const rules = this.state.rules.slice(); rules[i] = { ...rules[i], mode }; this.setState({ rules }); }
+  decideNew(i, mode) {
+    const s = this.state.newSites[i]; const newSites = this.state.newSites.filter((_, j) => j !== i);
+    const rules = mode ? this.state.rules.concat([{ pattern: s.host, mode, label: '', search: '–', pages: String(s.calls), source: 'new sites' }]) : this.state.rules;
+    this.setState({ newSites, rules });
+  }
+  renderVals() {
+    const cls = { Allowed: 'g', Ask: 'y', Blocked: 'r', Invalid: 'n' };
+    const t = this.decide(this.state.testUrl);
+    return {
+      defAskCls: this.state.def === 'Ask' ? 'sy' : '', defBlockCls: this.state.def === 'Blocked' ? 'sr' : '',
+      setDefAsk: () => this.setState({ def: 'Ask' }), setDefBlock: () => this.setState({ def: 'Blocked' }),
+      testUrl: this.state.testUrl, onTest: (e) => this.setState({ testUrl: e.target.value }),
+      testMode: t.mode, testWhy: t.why, testCls: cls[t.mode],
+      hasNew: this.state.newSites.length > 0,
+      newSites: this.state.newSites.map((s, i) => ({ ...s, allow: () => this.decideNew(i, 'Allowed'), ask: () => this.decideNew(i, 'Ask'), block: () => this.decideNew(i, 'Blocked'), dismiss: () => this.decideNew(i, null) })),
+      ruleCount: this.state.rules.length,
+      rules: this.state.rules.map((r, i) => ({ ...r,
+        aCls: r.mode === 'Allowed' ? 'sg' : '', qCls: r.mode === 'Ask' ? 'sy' : '', bCls: r.mode === 'Blocked' ? 'sr' : '',
+        setA: () => this.setRule(i, 'Allowed'), setQ: () => this.setRule(i, 'Ask'), setB: () => this.setRule(i, 'Blocked') }))
+    };
+  }
+}
+</script>
+</body>
+</html>

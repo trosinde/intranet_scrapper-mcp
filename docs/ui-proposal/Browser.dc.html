@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intranet MCP Manager – Browser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#005FB8}a:hover{color:#003E92}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;color:#1B1B1B;text-decoration:none;font-size:14px;position:relative}
+.nav:hover{background:rgba(0,0,0,.04)}
+.navon{background:rgba(0,0,0,.06);font-weight:600}
+.bar{position:absolute;left:0;top:12px;width:3px;height:16px;border-radius:2px;background:#005FB8}
+.card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:4px;border:1px solid #D1D1D1;background:#FBFBFB;color:#1B1B1B;font:400 14px 'Segoe UI Variable','Segoe UI',sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btnp{background:#005FB8;border-color:#005FB8;color:#FFFFFF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.g{background:#DFF6DD;color:#0E5C0E}.y{background:#FFF4CE;color:#6B4E00}.r{background:#FDE7E9;color:#A4262C}.n{background:#F0F0F0;color:#4D4D4D}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.cap{width:46px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#1B1B1B}
+.fn{font-size:12px;color:#5C5C5C}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:12px;font-weight:600;color:#5C5C5C;text-align:left;padding:8px 14px;border-bottom:1px solid #E5E5E5}
+.t td{font-size:13.5px;padding:9px 14px;border-bottom:1px solid #F0F0F0}
+.t tbody tr:last-child td{border-bottom:none}
+.mono{font-family:'Cascadia Mono',Consolas,ui-monospace,monospace;font-size:12.5px}
+.seg{display:inline-flex;border:1px solid #D1D1D1;border-radius:4px;overflow:hidden;background:#FFFFFF}
+.sb{height:26px;padding:0 10px;border:none;border-right:1px solid #D1D1D1;background:#FFFFFF;font:400 12.5px 'Segoe UI Variable','Segoe UI',sans-serif;color:#1B1B1B;cursor:pointer}
+.sb:last-child{border-right:none}
+.sg{background:#107C10;color:#FFFFFF;font-weight:600}.sy{background:#F7D44A;color:#1B1B1B;font-weight:600}.sr{background:#C42B1C;color:#FFFFFF;font-weight:600}
+.inp{height:32px;border:1px solid #D1D1D1;border-bottom-color:#8A8A8A;border-radius:4px;padding:0 10px;font:400 13.5px 'Segoe UI Variable','Segoe UI',sans-serif;color:#1B1B1B;background:#FFFFFF;box-sizing:border-box}
+.sm{height:26px;padding:0 10px;font-size:12.5px}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 6px 0 10px;border-radius:4px;background:#F0F0F0;font:400 12.5px 'Cascadia Mono',Consolas,monospace}
+.x{border:none;background:transparent;cursor:pointer;color:#5C5C5C;width:18px;height:18px;padding:0}
+.row{display:flex;align-items:center;gap:16px;padding:12px 16px;border-bottom:1px solid #F0F0F0}
+.row:last-child{border-bottom:none}
+.sw{width:40px;height:20px;border-radius:10px;border:1px solid #8A8A8A;background:#FFFFFF;position:relative;padding:0;cursor:pointer;flex-shrink:0}
+.sw::after{content:'';position:absolute;left:4px;top:4px;width:10px;height:10px;border-radius:50%;background:#5C5C5C}
+.swon{background:#005FB8;border-color:#005FB8}
+.swon::after{left:24px;top:3px;width:12px;height:12px;background:#FFFFFF}
+</style>
+</helmet>
+<div style="width: 1120px; height: 740px; box-sizing: border-box; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #F3F3F3; border: 1px solid #CFCFCF; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 32px; display: flex; align-items: center; gap: 10px; padding-left: 14px; flex-shrink: 0">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21H5V3h9l5 5v4"/><path d="M14 3v5h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg>
+    <span style="font-size: 12px">Intranet MCP Manager</span>
+    <div style="flex-grow: 1"></div>
+    <button class="cap" type="button" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Maximize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Close to tray"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button>
+  </div>
+  <div style="flex: 1 1 auto; display: flex; min-height: 0">
+    <nav aria-label="Navigation" style="width: 220px; flex-shrink: 0; padding: 6px 8px 12px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</a>
+      <a class="nav" href="Sites.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites<span style="margin-left: auto" class="pill y">3 new</span></a>
+      <a class="nav" href="Log.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Log</a>
+      <a class="nav navon" href="Browser.dc.html" aria-current="page"><span class="bar"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Browser</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Tools</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>MCP clients</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+      <div style="flex-grow: 1"></div>
+      <div class="fn" style="padding: 0 12px; line-height: 1.6">User installation · no admin<br>v2.0.0 · Updates: on</div>
+    </nav>
+    <main style="flex: 1 1 auto; background: #F9F9F9; border-top-left-radius: 8px; border-top: 1px solid #E5E5E5; border-left: 1px solid #E5E5E5; padding: 22px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; min-width: 0">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 600">Browser</h1>
+      <sc-if value="{{ signing }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px; background: #FFF4CE; border-color: #F2D579">
+          <span class="dot" style="background: #F7D44A; width: 10px; height: 10px"></span>
+          <span style="font-size: 14px"><b>Sign-in window is open.</b> Sign in to contoso.sharepoint.com (MFA if asked), then click Done. Calls wait meanwhile.</span>
+          <div style="flex-grow: 1"></div>
+          <button class="btn btnp" type="button" onClick="{{ done }}">Done</button>
+        </div>
+      </sc-if>
+      <div class="card" style="padding: 16px; display: flex; align-items: center; gap: 16px">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19"/><circle cx="6" cy="6.6" r=".6" fill="#005FB8"/><circle cx="8.4" cy="6.6" r=".6" fill="#005FB8"/></svg>
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 16px; font-weight: 600">Microsoft Edge 143.0</span><span class="pill g"><span class="dot" style="background: #107C10"></span>Running · invisible · 2 tabs</span></div>
+          <div class="fn" style="font-size: 13px">Own profile <span class="mono" style="font-size: 12px">%LOCALAPPDATA%\IntranetMcpData\browser-profile</span> – separate from your own Edge</div>
+          <div style="font-size: 13px">Signed in: <b>contoso.sharepoint.com</b> (Microsoft Entra ID) · Windows sign-in: <b>wiki.example.local</b>, <b>jira.example.local</b></div>
+        </div>
+        <div style="flex-grow: 1"></div>
+        <button class="btn btnp" type="button" onClick="{{ signIn }}">Sign in…</button>
+      </div>
+      <div class="card">
+        <div class="row"><div style="flex: 1 1 auto"><div style="font-size: 14px">Show browser while working</div><div class="fn">For troubleshooting. Normally the browser stays invisible and you keep working.</div></div><button type="button" class="sw {{ showCls }}" aria-label="Show browser while working" onClick="{{ toggleShow }}"></button></div>
+        <div class="row"><div style="width: 260px"><div style="font-size: 14px">Windows sign-in for</div><div class="fn">Sites outside the intranet zone that should get Kerberos/NTLM</div></div><div style="display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto"><span class="tag">*.example.local<button class="x" type="button" aria-label="Remove">✕</button></span><span class="tag">portal.example.com<button class="x" type="button" aria-label="Remove">✕</button></span><button class="btn sm" type="button">Add</button></div></div>
+        <div class="row"><div style="width: 260px"><div style="font-size: 14px">Sign-in hosts</div><div class="fn">May appear in a redirect; never returned as content</div></div><div style="display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto"><span class="tag">login.microsoftonline.com<button class="x" type="button" aria-label="Remove">✕</button></span><span class="tag">login.windows.net<button class="x" type="button" aria-label="Remove">✕</button></span><span class="tag">login.live.com<button class="x" type="button" aria-label="Remove">✕</button></span><button class="btn sm" type="button">Add</button></div></div>
+        <div class="row" style="gap: 28px">
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Page timeout<span style="display: flex; align-items: center; gap: 6px"><input class="inp" style="width: 70px" value="30"><span class="fn">s (5–120)</span></span></label>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Tabs at once<span style="display: flex; align-items: center; gap: 6px"><input class="inp" style="width: 70px" value="4"><span class="fn">(1–8)</span></span></label>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Close when idle after<span style="display: flex; align-items: center; gap: 6px"><input class="inp" style="width: 70px" value="10"><span class="fn">min (1–120)</span></span></label>
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 14px">Largest document<span style="display: flex; align-items: center; gap: 6px"><input class="inp" style="width: 70px" value="50"><span class="fn">MB</span></span></label>
+        </div>
+      </div>
+      <div class="card" style="padding: 14px 16px; display: flex; align-items: center; gap: 16px">
+        <div style="flex: 1 1 auto"><div style="font-size: 14px">Clear sign-ins and cookies</div><div class="fn">Deletes the browser profile. Your own Edge is not touched. You sign in again on the next call.</div></div>
+        <button class="btn" type="button" style="color: #A4262C">Clear…</button>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":740}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { signing: false, show: false }; }
+  renderVals() {
+    return {
+      signing: this.state.signing,
+      signIn: () => this.setState({ signing: true }), done: () => this.setState({ signing: false }),
+      showCls: this.state.show ? 'swon' : '', toggleShow: () => this.setState({ show: !this.state.show })
+    };
+  }
+}
+</script>
+</body>
+</html>

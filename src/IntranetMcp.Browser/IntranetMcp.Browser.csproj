@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Browser adapter: installed Microsoft Edge driven by Playwright (design D2). Playwright arrives with M3. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>IntranetMcp.Browser</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IntranetMcp.Core\IntranetMcp.Core.csproj" />
+  </ItemGroup>
+</Project>

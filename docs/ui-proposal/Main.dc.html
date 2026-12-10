@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intranet MCP Manager – Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#005FB8}a:hover{color:#003E92}
+.nav{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border-radius:6px;color:#1B1B1B;text-decoration:none;font-size:14px;position:relative}
+.nav:hover{background:rgba(0,0,0,.04)}
+.navon{background:rgba(0,0,0,.06);font-weight:600}
+.bar{position:absolute;left:0;top:12px;width:3px;height:16px;border-radius:2px;background:#005FB8}
+.card{background:#FFFFFF;border:1px solid #E5E5E5;border-radius:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:4px;border:1px solid #D1D1D1;background:#FBFBFB;color:#1B1B1B;font:400 14px 'Segoe UI Variable','Segoe UI',sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btnp{background:#005FB8;border-color:#005FB8;color:#FFFFFF}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.g{background:#DFF6DD;color:#0E5C0E}.y{background:#FFF4CE;color:#6B4E00}.r{background:#FDE7E9;color:#A4262C}.n{background:#F0F0F0;color:#4D4D4D}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.cap{width:46px;height:32px;display:inline-flex;align-items:center;justify-content:center;border:none;background:transparent;color:#1B1B1B}
+.fn{font-size:12px;color:#5C5C5C}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}
+.t th{font-size:12px;font-weight:600;color:#5C5C5C;text-align:left;padding:8px 14px;border-bottom:1px solid #E5E5E5}
+.t td{font-size:13.5px;padding:9px 14px;border-bottom:1px solid #F0F0F0}
+.t tbody tr:last-child td{border-bottom:none}
+.mono{font-family:'Cascadia Mono',Consolas,ui-monospace,monospace;font-size:12.5px}
+</style>
+</helmet>
+<div style="width: 1120px; height: 740px; box-sizing: border-box; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #F3F3F3; border: 1px solid #CFCFCF; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column">
+  <div style="height: 32px; display: flex; align-items: center; gap: 10px; padding-left: 14px; flex-shrink: 0">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21H5V3h9l5 5v4"/><path d="M14 3v5h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg>
+    <span style="font-size: 12px">Intranet MCP Manager</span>
+    <div style="flex-grow: 1"></div>
+    <button class="cap" type="button" aria-label="Minimize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5h10" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Maximize"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x=".5" y=".5" width="9" height="9" fill="none" stroke="currentColor"/></svg></button>
+    <button class="cap" type="button" aria-label="Close to tray"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10" stroke="currentColor"/></svg></button>
+  </div>
+  <div style="flex: 1 1 auto; display: flex; min-height: 0">
+    <nav aria-label="Navigation" style="width: 220px; flex-shrink: 0; padding: 6px 8px 12px; display: flex; flex-direction: column; gap: 2px; box-sizing: border-box">
+      <a class="nav navon" href="Main.dc.html" aria-current="page"><span class="bar"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg>Overview</a>
+      <a class="nav" href="Sites.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Sites<span style="margin-left: auto" class="pill y">3 new</span></a>
+      <a class="nav" href="Log.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Log</a>
+      <a class="nav" href="Browser.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Browser</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Tools</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>MCP clients</a>
+      <a class="nav" href="Main.dc.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>Settings</a>
+      <div style="flex-grow: 1"></div>
+      <div class="fn" style="padding: 0 12px; line-height: 1.6">User installation · no admin<br>v2.0.0 · Updates: on</div>
+    </nav>
+    <main style="flex: 1 1 auto; background: #F9F9F9; border-top-left-radius: 8px; border-top: 1px solid #E5E5E5; border-left: 1px solid #E5E5E5; padding: 24px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 26px; font-weight: 600">Overview</h1>
+        <span class="pill g"><span class="dot" style="background: #107C10"></span>Ready</span>
+        <div style="flex-grow: 1"></div>
+        <button class="btn" type="button" onClick="{{ togglePause }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>{{ pauseLabel }}</button>
+      </div>
+      <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 10px 16px; background: #FFF4CE; border-color: #F2D579; font-size: 13.5px">Access paused – every tool call is rejected with “Paused by the user”.</div>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px">
+        <div class="card" style="padding: 14px 16px"><div class="fn">Browser</div><div style="font-size: 15px; font-weight: 600; margin-top: 6px">Edge 143 · invisible</div><div class="fn" style="margin-top: 4px">Signed in · 2 tabs</div></div>
+        <div class="card" style="padding: 14px 16px"><div class="fn">Active clients</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px">2</div><div class="fn">Claude Code, OpenCode</div></div>
+        <div class="card" style="padding: 14px 16px"><div class="fn">Pages read today</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px">148</div><div class="fn">12 sites</div></div>
+        <div class="card" style="padding: 14px 16px"><div class="fn">Waiting approvals</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px; color: #6B4E00">1</div><a href="Approval.dc.html" class="fn" style="color: #005FB8">Open</a></div>
+        <div class="card" style="padding: 14px 16px"><div class="fn">Blocked today</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px; color: #A4262C">3</div><div class="fn">hr.example.local</div></div>
+      </div>
+      <a href="Sites.dc.html" class="card" style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; text-decoration: none; color: #1B1B1B; border-color: #F2D579; background: #FFFBEA">
+        <span class="dot" style="background: #F7D44A; width: 10px; height: 10px"></span>
+        <span style="font-size: 14px"><b>3 new sites</b> were opened without a rule – decide once, then they no longer ask.</span>
+        <div style="flex-grow: 1"></div>
+        <span class="btn btnp">Decide</span>
+      </a>
+      <div style="display: flex; gap: 16px; min-height: 0; flex: 1 1 auto">
+        <div class="card" style="flex: 3 1 0; min-width: 0; overflow: hidden">
+          <div style="padding: 12px 14px 4px; font-size: 14px; font-weight: 600">Most used sites (7 days)</div>
+          <table class="t">
+            <thead><tr><th scope="col" style="width: 46%">Site</th><th scope="col" style="width: 20%">Mode</th><th scope="col" style="width: 14%">Pages</th><th scope="col" style="width: 20%">Last</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">wiki.example.local</td><td><span class="pill g">Allowed</span></td><td>612</td><td>2 min ago</td></tr>
+              <tr><td class="mono">contoso.sharepoint.com/sites/Lab</td><td><span class="pill g">Allowed</span></td><td>204</td><td>11 min ago</td></tr>
+              <tr><td class="mono">jira.example.local</td><td><span class="pill y">Ask</span></td><td>58</td><td>1 h ago</td></tr>
+              <tr><td class="mono">wiki.example.local/display/HR</td><td><span class="pill r">Blocked</span></td><td>3</td><td>Today 09:12</td></tr>
+              <tr><td class="mono">docs.example.local</td><td><span class="pill n">Default: Ask</span></td><td>2</td><td>Yesterday</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="flex: 2 1 0; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-size: 14px; font-weight: 600">Recent activity</div>
+          <div style="display: flex; gap: 10px; font-size: 13px"><span class="dot" style="background: #107C10; margin-top: 5px"></span><div><b>Claude Code</b> read <span class="mono">/display/LAB/Release+Plan</span><div class="fn">wiki.example.local · 21:14</div></div></div>
+          <div style="display: flex; gap: 10px; font-size: 13px"><span class="dot" style="background: #F7D44A; margin-top: 5px"></span><div><b>OpenCode</b> waits for approval<div class="fn">jira.example.local · 21:13</div></div></div>
+          <div style="display: flex; gap: 10px; font-size: 13px"><span class="dot" style="background: #C42B1C; margin-top: 5px"></span><div><b>Claude Code</b> blocked: redirect to hr.example.local<div class="fn">go.example.local · 21:02</div></div></div>
+          <div style="display: flex; gap: 10px; font-size: 13px"><span class="dot" style="background: #107C10; margin-top: 5px"></span><div><b>Claude Code</b> read document <span class="mono">Spec_v3.docx</span><div class="fn">contoso.sharepoint.com · 20:55</div></div></div>
+          <a href="Log.dc.html" style="font-size: 13px; margin-top: auto">Open the log</a>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":740}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { paused: false }; }
+  renderVals() {
+    return {
+      paused: this.state.paused,
+      pauseLabel: this.state.paused ? 'Resume access' : 'Pause access',
+      togglePause: () => this.setState({ paused: !this.state.paused })
+    };
+  }
+}
+</script>
+</body>
+</html>

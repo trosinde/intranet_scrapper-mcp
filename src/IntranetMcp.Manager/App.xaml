@@ -1,0 +1,7 @@
+<Application x:Class="IntranetMcp.Manager.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnMainWindowClose"
+             ThemeMode="System">
+  <!-- Built-in Fluent theme; light or dark follows Windows. Tray and pages arrive with milestone M4. -->
+</Application>

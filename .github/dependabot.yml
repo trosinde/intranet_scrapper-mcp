@@ -1,0 +1,13 @@
+# Updates for GitHub Actions only, grouped into one pull request (as in the other MCP servers).
+# NuGet stays manual: packages need a reason in the PR, and Microsoft.Extensions stays on the 10.0.x line.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: CI
+    groups:
+      actions:
+        patterns: ['*']

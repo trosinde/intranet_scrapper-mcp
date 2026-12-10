@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- IntranetMcp.exe: started by the MCP client over stdio, relays to the manager (architecture spec). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>IntranetMcp</AssemblyName>
+    <RootNamespace>IntranetMcp.Stdio</RootNamespace>
+    <ApplicationIcon>..\IntranetMcp.Manager\Assets\app.ico</ApplicationIcon>
+    <!-- Only the normal build uses the shared folder; a self-contained publish must not mix runtime files into it. -->
+    <OutDir Condition="'$(SelfContained)' != 'true'">$(AppOutDir)</OutDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IntranetMcp.Core\IntranetMcp.Core.csproj" />
+  </ItemGroup>
+</Project>

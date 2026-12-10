@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approval dialog and toast</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#005FB8}a:hover{color:#003E92}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 14px;border-radius:4px;border:1px solid #D1D1D1;background:#FBFBFB;color:#1B1B1B;font:400 14px 'Segoe UI Variable','Segoe UI',sans-serif;cursor:pointer;white-space:nowrap}
+.btnp{background:#005FB8;border-color:#005FB8;color:#FFFFFF}
+.fn{font-size:12px;color:#5C5C5C}
+.mono{font-family:'Cascadia Mono',Consolas,ui-monospace,monospace}
+.pill{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.y{background:#FFF4CE;color:#6B4E00}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.sel{height:32px;border:1px solid #D1D1D1;border-bottom-color:#8A8A8A;border-radius:4px;padding:0 8px;font:400 13px 'Cascadia Mono',Consolas,monospace;background:#FFFFFF;color:#1B1B1B}
+</style>
+</helmet>
+<div style="width: 1120px; height: 640px; box-sizing: border-box; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #DCE6F0; border-radius: 8px; overflow: hidden; position: relative">
+  <section aria-label="Approval dialog" style="position: absolute; left: 60px; top: 40px; width: 560px; background: #F9F9F9; border: 1px solid #CFCFCF; border-radius: 8px; box-shadow: 0 16px 48px rgba(0,0,0,.22); overflow: hidden">
+    <div style="height: 32px; display: flex; align-items: center; gap: 10px; padding-left: 14px; font-size: 12px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21H5V3h9l5 5v4"/><path d="M14 3v5h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg>Intranet MCP – approval
+    </div>
+    <div style="padding: 8px 24px 20px; display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-size: 20px; font-weight: 600">OpenCode wants to read a page</h1>
+      <div style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 6px; padding: 12px 14px; font-size: 14px; line-height: 1.5; word-break: break-all" class="mono">https://<b style="background: #FFF4CE; padding: 1px 3px; border-radius: 3px">jira.example.local</b>/browse/LAB-412</div>
+      <div style="display: grid; grid-template-columns: 90px minmax(0, 1fr); row-gap: 6px; font-size: 13.5px">
+        <span class="fn" style="font-size: 13px">Tool</span><span class="mono" style="font-size: 13px">intranet_read_page</span>
+        <span class="fn" style="font-size: 13px">Why asked</span><span>Rule <span class="mono" style="font-size: 13px">jira.example.local</span> is set to <span class="pill y">Ask</span></span>
+        <span class="fn" style="font-size: 13px">Waiting</span><span>3 pages of this site – one answer for all</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1 1 auto; height: 4px; background: #E5E5E5; border-radius: 2px; overflow: hidden"><div style="width: 88%; height: 4px; background: #005FB8"></div></div>
+        <span class="fn">Denies automatically in 1:47</span>
+      </div>
+      <div style="display: flex; gap: 8px">
+        <button type="button" class="btn btnp" style="flex: 1 1 0">Allow once</button>
+        <button type="button" class="btn" style="flex: 1 1 0">Deny</button>
+      </div>
+      <div style="border-top: 1px solid #E5E5E5; padding-top: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <label for="scope" style="font-size: 13.5px; font-weight: 600; width: 90px">Remember for</label>
+          <select id="scope" class="sel" style="flex: 1 1 auto">
+            <option>Site · jira.example.local</option>
+            <option>Path · jira.example.local/browse</option>
+            <option>Page · jira.example.local/browse/LAB-412</option>
+            <option>Domain · *.example.local</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 8px; padding-left: 98px">
+          <button type="button" class="btn" style="flex: 1 1 0; color: #0E5C0E; border-color: #9BCB9B"><span class="dot" style="background: #107C10"></span>Always allow</button>
+          <button type="button" class="btn" style="flex: 1 1 0; color: #A4262C; border-color: #E8A6AB"><span class="dot" style="background: #C42B1C"></span>Always block</button>
+        </div>
+        <div style="padding-left: 98px; font-size: 13px"><a href="#">Allow for this session</a> <span class="fn">· until the manager restarts, not saved as a rule</span></div>
+      </div>
+    </div>
+  </section>
+  <section aria-label="Toast" style="position: absolute; right: 28px; bottom: 28px; width: 380px; background: #FFFFFF; border: 1px solid #D6D6D6; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #5C5C5C">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005FB8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21H5V3h9l5 5v4"/><path d="M14 3v5h5"/><circle cx="17" cy="17" r="3.2"/><path d="M19.4 19.4L22 22"/></svg>Intranet MCP Manager
+    </div>
+    <div style="font-size: 14px; font-weight: 600">OpenCode wants to read a page</div>
+    <div class="mono" style="font-size: 12.5px; color: #3B3B3B">jira.example.local/browse/LAB-412 · +2 more</div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" class="btn btnp" style="flex: 1 1 0">Allow once</button>
+      <button type="button" class="btn" style="flex: 1 1 0">Deny</button>
+      <button type="button" class="btn" style="flex: 1 1 0">Open</button>
+    </div>
+  </section>
+  <div style="position: absolute; right: 28px; top: 40px; width: 380px; font-size: 13px; line-height: 1.5; color: #1B1B1B">
+    <div style="font-weight: 600; margin-bottom: 4px">Behaviour</div>
+    <div>Nothing is requested from the site before the answer. One dialog per site; further calls of the same site join it. The toast appears only when the manager window is not in front; answering one closes both. No answer within the timeout (120 s) denies.</div>
+    <div style="margin-top: 10px">For a redirect the dialog adds <span class="mono" style="font-size: 12px">redirected from go.example.local/x/ab12</span>.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
