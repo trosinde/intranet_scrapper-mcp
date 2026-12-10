@@ -40,12 +40,12 @@
 - [x] 5.1 Thumbprint and expiry:
       `pwsh -c "$c = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new('build/signing/IntranetMcp.cer'); '{0} {1:yyyy-MM-dd}' -f $c.Thumbprint, $c.NotAfter"`
 - [x] 5.2 In `SECURITY.md` replace the "pending" line with `- SHA-1 thumbprint: <thumbprint>` and add `- Valid until: <date>`
-- [ ] 5.3 Branch `chore/signing-certificate`, commit only `build/signing/IntranetMcp.cer` and `SECURITY.md`, push,
+- [x] 5.3 Branch `chore/signing-certificate`, commit only `build/signing/IntranetMcp.cer` and `SECURITY.md`, push,
       `gh pr create --title "Add public signing certificate" --fill`, `gh pr checks --watch`
-- [ ] 5.4 Squash-merge **(ask)** – proves that the owner can merge his own pull request without bypass
+- [x] 5.4 Squash-merge **(ask)** – proves that the owner can merge his own pull request without bypass
 
 ## 6. Close
 
-- [ ] 6.1 Report to the owner: thumbprint, expiry, audit result, PR links; regular release tags are now possible
+- [x] 6.1 Report to the owner: thumbprint, expiry, audit result, PR links; regular release tags are now possible
       (tags only after he says so)
-- [ ] 6.2 `openspec archive harden-repository` on a branch, pull request, merge **(ask)**
+- [x] 6.2 `openspec archive harden-repository` on a branch, pull request, merge **(ask)**
