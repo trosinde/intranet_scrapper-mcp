@@ -1,0 +1,54 @@
+schema: spec-driven
+
+# Project context: constraints an agent cannot infer from the code.
+context: |
+  Product: Intranet MCP Manager v2 - a Windows tray program ("manager") that lets
+  MCP clients (Claude Code, Claude Desktop, OpenCode, VS Code) read intranet pages
+  (SharePoint, Confluence, Jira, wikis, file portals) through the installed
+  Microsoft Edge with the user's Windows sign-in - under the user's control:
+  every site is Allowed, Ask or Blocked. Clean re-implementation of v1; no v1 code.
+
+  Fixed constraints (deviations only with owner approval):
+  - Windows 10/11 x64 only; net10.0-windows, win-x64; .NET 10 LTS, C# 14,
+    nullable on, warnings as errors
+  - WPF with the built-in Fluent theme; tray icon as entry point; closing the
+    window hides it to the tray, the manager keeps running
+  - No administrator rights for install or operation: user profile and HKCU only,
+    no service, no HKLM, no Program Files
+  - Browser: installed Microsoft Edge driven by Playwright (channel msedge) with an
+    own persistent profile; no browser download, no WebView2
+  - Read only: tools never submit forms, click buttons or change anything on a site
+  - MCP over stdio with the official ModelContextProtocol NuGet package
+  - Data stays local, no telemetry, no page content in logs
+  - Core and tests also build under WSL/Linux (EnableWindowsTargeting)
+  - Single user: the manager runs for the user who starts it
+
+  Architecture (like Outlook MCP): IntranetMcp.exe (console bridge, stdio <-> named
+  pipe) and IntranetMcpManager.exe (tray, MCP server, site rules, approvals, audit,
+  the one browser). The browser is a strategy behind IBrowser in IntranetMcp.Core;
+  Playwright lives only in IntranetMcp.Browser, the test fake in IntranetMcp.Fake.
+
+  Language: everything in English (UI, server messages, manual, README, code,
+  OpenSpec); only docs/decisions/ stays German.
+
+  Family: structure, CI check names, release (signed, Velopack setup, portable zip,
+  manual PDF, SHA256SUMS) and repository setup follow trosinde/AzDO-mcp,
+  trosinde/SonarQube-mcp, trosinde/polarion-mcp and trosinde/outlook-mcp.
+
+  Work: milestones of change rebuild-v2; code only after the owner approved the
+  change; openspec validate before every PR, openspec archive after merge.
+
+rules:
+  proposal:
+    - Always state what is out of scope
+  tasks:
+    - Every capability gets automated tests before the task group is done
+    - Tests first for everything in IntranetMcp.Core
+  design:
+    - Record alternatives considered for each decision; open points become docs/decisions/NNNN-*.md
+
+operations:
+  apply:
+    guidance:
+      - Build and test with the Windows SDK (see CLAUDE.md); WSL only for Core
+      - Do not add packages beyond design D9 without a reason in the PR

@@ -1,0 +1,117 @@
+name: CI
+
+# Same jobs and check names as the other MCP servers (AzDO, SonarQube, Polarion). The ruleset
+# "main protection" (build/Setup-Repository.ps1) requires "Build and test (Windows)" and "OpenSpec validate".
+# Packages (setup, portable zip, manual) are built by release.yml on a tag.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  # Only superseded PR runs are cancelled; every run on main finishes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
+  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+
+jobs:
+  build-test:
+    name: Build and test (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', '**/global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Check solution
+        shell: pwsh
+        run: |
+          if (-not (Test-Path IntranetMcp.slnx)) { throw 'IntranetMcp.slnx not found' }
+
+      - name: Restore
+        run: dotnet restore IntranetMcp.slnx
+
+      - name: Build
+        run: dotnet build IntranetMcp.slnx -c Release --no-restore
+
+      - name: Test (unit and process tests, no real browser)
+        run: >
+          dotnet test --solution IntranetMcp.slnx -c Release --no-build
+          --filter-not-trait "Category=Browser"
+          --coverage --coverage-output-format cobertura
+          --results-directory TestResults
+
+      - name: Coverage gate (Core >= 80 %)
+        shell: pwsh
+        run: ./build/coverage-gate.ps1 -Results TestResults -Package IntranetMcp.Core -Minimum 80
+
+      - name: Manual builds (HTML)
+        shell: pwsh
+        run: ./build/Build-Manual.ps1 -SkipPdf
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ runner.os }}
+          path: TestResults/
+          if-no-files-found: warn
+
+  core-linux:
+    # R11: Core and its tests also build and run outside Windows (WSL/Linux).
+    name: Core tests (Linux) and licences
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - uses: actions/cache@v6
+        with:
+          path: ${{ env.NUGET_PACKAGES }}
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', 'Directory.Packages.props', 'Directory.Build.props', '**/global.json') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: Build (EnableWindowsTargeting)
+        run: dotnet build IntranetMcp.slnx -c Release
+
+      - name: Core tests
+        run: dotnet test --project tests/IntranetMcp.Tests -c Release --no-build
+
+      - name: Licence check (no GPL/AGPL)
+        run: python3 build/check-licenses.py IntranetMcp.slnx
+
+  openspec:
+    name: OpenSpec validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Validate specs
+        env:
+          OPENSPEC_TELEMETRY: '0'
+        run: npx --yes @fission-ai/openspec@1.17.0 validate --all --strict --no-interactive

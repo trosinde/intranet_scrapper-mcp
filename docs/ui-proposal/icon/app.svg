@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Intranet MCP">
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#0F6CBD"/>
+  <path d="M64 44h84l44 44v124a12 12 0 0 1-12 12H64a12 12 0 0 1-12-12V56a12 12 0 0 1 12-12z" fill="#FFFFFF"/>
+  <path d="M148 44v32a12 12 0 0 0 12 12h32z" fill="#BFD9F2"/>
+  <rect x="76" y="104" width="76" height="12" rx="6" fill="#9CC3EA"/>
+  <rect x="76" y="132" width="52" height="12" rx="6" fill="#9CC3EA"/>
+  <rect x="76" y="160" width="40" height="12" rx="6" fill="#9CC3EA"/>
+  <circle cx="168" cy="170" r="44" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="12"/>
+  <circle cx="168" cy="170" r="26" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+  <path d="M142 170h52M168 144c-11 12-11 40 0 52M168 144c11 12 11 40 0 52" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+  <path d="M200 202l26 26" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round"/>
+</svg>

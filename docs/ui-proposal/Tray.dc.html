@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tray menu and icon states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#005FB8}a:hover{color:#003E92}
+.fn{font-size:12px;color:#5C5C5C}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0}
+.mi{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:4px;font-size:13.5px;color:#1B1B1B;background:transparent;border:none;width:100%;text-align:left;font-family:inherit;cursor:pointer}
+.mi:hover{background:rgba(0,0,0,.05)}
+.st{display:flex;align-items:center;gap:10px;padding:5px 12px;font-size:13px}
+.sep{height:1px;background:#E5E5E5;margin:4px 0}
+</style>
+</helmet>
+<div style="width: 1120px; height: 640px; box-sizing: border-box; font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; color: #1B1B1B; background: #DCE6F0; border-radius: 8px; overflow: hidden; position: relative">
+  <div style="position: absolute; left: 48px; top: 48px; width: 420px; display: flex; flex-direction: column; gap: 18px">
+    <h1 style="margin: 0; font-size: 22px; font-weight: 600">Tray icon and states</h1>
+    <div style="display: flex; align-items: center; gap: 14px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0F6CBD"/>  <path d="M8 5.5h10.5l5.5 5.5v15.5H8z" fill="#FFFFFF"/>  <path d="M18.5 5.5V11H24z" fill="#BFD9F2"/>  <circle cx="21" cy="21" r="5.5" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="2"/>  <path d="M25 25l3.5 3.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="25" r="6.2" fill="#FFFFFF"/><circle cx="25" cy="25" r="4.6" fill="#107C10"/></svg><div><div style="font-size: 14px; font-weight: 600">Ready</div><div class="fn" style="font-size: 13px">Tooltip: “Intranet MCP – ready · 2 clients”</div></div></div>
+    <div style="display: flex; align-items: center; gap: 14px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0F6CBD"/>  <path d="M8 5.5h10.5l5.5 5.5v15.5H8z" fill="#FFFFFF"/>  <path d="M18.5 5.5V11H24z" fill="#BFD9F2"/>  <circle cx="21" cy="21" r="5.5" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="2"/>  <path d="M25 25l3.5 3.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="25" r="6.2" fill="#FFFFFF"/><circle cx="25" cy="25" r="4.6" fill="#F7D44A"/></svg><div><div style="font-size: 14px; font-weight: 600">Needs you</div><div class="fn" style="font-size: 13px">Approval waiting, sign-in needed or access paused</div></div></div>
+    <div style="display: flex; align-items: center; gap: 14px"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0F6CBD"/>  <path d="M8 5.5h10.5l5.5 5.5v15.5H8z" fill="#FFFFFF"/>  <path d="M18.5 5.5V11H24z" fill="#BFD9F2"/>  <circle cx="21" cy="21" r="5.5" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="2"/>  <path d="M25 25l3.5 3.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="25" r="6.2" fill="#FFFFFF"/><circle cx="25" cy="25" r="4.6" fill="#C42B1C"/></svg><div><div style="font-size: 14px; font-weight: 600">Error</div><div class="fn" style="font-size: 13px">Microsoft Edge not found or manager error</div></div></div>
+    <div class="fn" style="font-size: 13px; line-height: 1.5">Left or right click opens the menu; double click opens the manager. The dot is the only thing that changes, so the symbol stays recognisable in the tray.</div>
+  </div>
+  <div style="position: absolute; right: 120px; bottom: 60px; width: 320px; background: #F9F9F9; border: 1px solid #CFCFCF; border-radius: 8px; box-shadow: 0 12px 36px rgba(0,0,0,.2); padding: 6px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px 12px 6px"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0F6CBD"/>  <path d="M8 5.5h10.5l5.5 5.5v15.5H8z" fill="#FFFFFF"/>  <path d="M18.5 5.5V11H24z" fill="#BFD9F2"/>  <circle cx="21" cy="21" r="5.5" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="2"/>  <path d="M25 25l3.5 3.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/></svg><span style="font-size: 14px; font-weight: 600">Intranet MCP Manager</span></div>
+    <div class="st"><span class="dot" style="background: #107C10"></span>Browser running · invisible</div>
+    <div class="st"><span class="dot" style="background: #107C10"></span>2 clients connected</div>
+    <div class="st"><span class="dot" style="background: #F7D44A"></span>1 approval waiting<a href="Approval.dc.html" style="margin-left: auto; font-size: 13px">Open</a></div>
+    <div class="st"><span class="dot" style="background: #F7D44A"></span>3 new sites without a rule<a href="Sites.dc.html" style="margin-left: auto; font-size: 13px">Decide</a></div>
+    <div class="sep"></div>
+    <button type="button" class="mi" style="font-weight: 600">Open Intranet MCP Manager</button>
+    <button type="button" class="mi">Sign in…</button>
+    <button type="button" class="mi">Pause access</button>
+    <button type="button" class="mi"><span style="width: 14px">✓</span>Start with Windows</button>
+    <div class="sep"></div>
+    <button type="button" class="mi">Quit</button>
+  </div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 44px; background: #EEF2F6; border-top: 1px solid #C9D3DD; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding-right: 24px">
+    <span style="width: 16px; height: 16px; border-radius: 3px; background: #9AA7B4"></span>
+    <span style="width: 16px; height: 16px; border-radius: 3px; background: #9AA7B4"></span>
+    <span style="display: inline-flex; padding: 4px; border-radius: 4px; background: rgba(0,0,0,.08)"><svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true">  <rect x="1" y="1" width="30" height="30" rx="7" fill="#0F6CBD"/>  <path d="M8 5.5h10.5l5.5 5.5v15.5H8z" fill="#FFFFFF"/>  <path d="M18.5 5.5V11H24z" fill="#BFD9F2"/>  <circle cx="21" cy="21" r="5.5" fill="#0F6CBD" stroke="#FFFFFF" stroke-width="2"/>  <path d="M25 25l3.5 3.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="25" r="6.2" fill="#FFFFFF"/><circle cx="25" cy="25" r="4.6" fill="#F7D44A"/></svg></span>
+    <span style="font-size: 12px; text-align: right; line-height: 1.2">21:14<br>10.12.2026</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

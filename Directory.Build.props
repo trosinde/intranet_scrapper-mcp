@@ -1,0 +1,34 @@
+<Project>
+  <!-- Settings shared by every project. Same settings as the other MCP servers (OpenSpec config, design D11). -->
+  <PropertyGroup>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <LangVersion>14</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <!-- Needed so IDE0005 (unused usings) is reported on the command line; no XML docs are shipped. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: not every public member needs XML docs; CS1573: documenting one record parameter is enough. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+    <!-- R11: Windows-targeted projects also compile under WSL/Linux. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- English only, like the other MCP servers (decision 0001); no satellite assemblies. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- Version: CI passes -p:Version=<tag>; local builds are 0.0.0-dev (decision 0005). -->
+    <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+    <Product>Intranet MCP Manager</Product>
+    <Company>Thorsten Rosin</Company>
+    <Copyright>© Thorsten Rosin</Copyright>
+    <NeutralLanguage>en</NeutralLanguage>
+
+    <!-- Both executables land in one folder, exactly like the shipped layout. Configuration is not set yet
+         when a single project is built (only the solution passes it), so default it here. -->
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <AppOutDir>$(RepoRoot)artifacts\app\$(Configuration)\</AppOutDir>
+  </PropertyGroup>
+</Project>
