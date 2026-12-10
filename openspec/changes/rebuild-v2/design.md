@@ -76,6 +76,8 @@ Family baseline (as Outlook MCP): ModelContextProtocol, Microsoft.Extensions.Hos
 CommunityToolkit.Mvvm, ReverseMarkdown, Microsoft.Data.Sqlite, Microsoft.Toolkit.Uwp.Notifications, Velopack, xunit.v3.
 New, to be approved with this change: `Microsoft.Playwright` (Apache-2.0, browser), `UglyToad.PdfPig` (Apache-2.0,
 PDF text), `DocumentFormat.OpenXml` (MIT, Word/Excel/PowerPoint text). No GPL/AGPL (`build/check-licenses.py`).
+ReverseMarkdown brings `AngleSharp` (MIT); Core uses it directly to read the links and the plain text of the main
+content instead of adding a second HTML parser.
 
 ### D10 Data and privacy
 Settings and rules in `%LOCALAPPDATA%\IntranetMcpData\` (`settings.json`, `sites.json`), log in `audit.db` (SQLite),

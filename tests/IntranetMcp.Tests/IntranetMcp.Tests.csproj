@@ -15,5 +15,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\IntranetMcp.Core\IntranetMcp.Core.csproj" />
     <ProjectReference Include="..\..\src\IntranetMcp.Browser\IntranetMcp.Browser.csproj" />
+    <ProjectReference Include="..\..\src\IntranetMcp.Fake\IntranetMcp.Fake.csproj" />
   </ItemGroup>
 </Project>

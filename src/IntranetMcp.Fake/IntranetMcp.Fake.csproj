@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- In-memory browser for tests and screenshots (architecture spec: the fake does not ship). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>IntranetMcp.Fake</RootNamespace>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\IntranetMcp.Core\IntranetMcp.Core.csproj" />
+  </ItemGroup>
+</Project>

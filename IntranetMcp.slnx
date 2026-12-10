@@ -4,6 +4,7 @@
     <Project Path="src/IntranetMcp.Browser/IntranetMcp.Browser.csproj" />
     <Project Path="src/IntranetMcp.Manager/IntranetMcp.Manager.csproj" />
     <Project Path="src/IntranetMcp.Stdio/IntranetMcp.Stdio.csproj" />
+    <Project Path="src/IntranetMcp.Fake/IntranetMcp.Fake.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/IntranetMcp.Tests/IntranetMcp.Tests.csproj" />

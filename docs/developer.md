@@ -32,6 +32,23 @@ MCP client ──stdio──► IntranetMcp.exe ──named pipe (user only)─�
                                                                     └─ IBrowser → Playwright → installed Edge (Browser)
 ```
 
+Core (`src/IntranetMcp.Core`, no Windows or Playwright dependency):
+
+| Folder | What |
+|---|---|
+| `Sites/` | `SitePattern`, `SiteRuleSet.Decide` (built-in blocks, most specific rule, default), `RuleScopes`, `SiteRuleStore` (`sites.json`) |
+| `Access/` | `AccessController` (pause, tool mode × site mode), `ApprovalBroker` (one prompt per site, scopes, timeout), `NavigationGuard` (every hop) |
+| `Audit/` | `SqliteAuditLog` (`audit.db`): records, filters, retention, new sites, CSV; `UrlRedaction` |
+| `Browsing/` | `IBrowser` contract; implementations in `IntranetMcp.Browser` (Playwright) and `IntranetMcp.Fake` (tests) |
+| `Content/` | Markdown/text/links of the main content, paging, document detection |
+| `Tools/` | the seven tools, `ToolGate` (one log record per call), `ToolCatalog` (blocked tools not listed) |
+| `Hosting/` | `McpSession`, `ToolRegistry` |
+
+A tool call: `ToolGate` (pause, blocked tool) → tool → `IBrowser` asks the call's `NavigationGuard` before each hop →
+`AccessController` (built-in blocks, rule, tool mode, session, `ApprovalBroker`) → content → one `AuditRecord`.
+The contract tests in `tests/IntranetMcp.Tests/BrowserContract.cs` run against the fake; the Playwright browser runs
+the same tests in the category `Browser`.
+
 Decisions and alternatives: [`openspec/changes/rebuild-v2/design.md`](../openspec/changes/rebuild-v2/design.md).
 
 ## Release

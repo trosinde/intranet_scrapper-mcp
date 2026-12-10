@@ -5,6 +5,11 @@
     <RootNamespace>IntranetMcp.Core</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="ReverseMarkdown" />
+  </ItemGroup>
+  <ItemGroup>
     <InternalsVisibleTo Include="IntranetMcp.Tests" />
   </ItemGroup>
 </Project>
