@@ -59,7 +59,6 @@
       <Setter Property="Background" Value="Transparent" />
       <Setter Property="RowBackground" Value="Transparent" />
       <Setter Property="AlternatingRowBackground" Value="Transparent" />
-      <Setter Property="FontSize" Value="13.5" />
     </Style>
     <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
       <Setter Property="FontSize" Value="12" />
