@@ -107,13 +107,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Build-Release.ps1 restored and published the projects; the SBOM reads exactly that restore.
           dotnet-CycloneDX build/sbom.slnf --disable-package-restore `
-            --output artifacts/sbom --filename sbom.cdx.json --output-format Json `
+            --output artifacts/sbom --filename sbom.cdx.json --output-format Json --spec-version 1.6 `
             --set-name IntranetMcp --set-version $version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path artifacts/sbom/sbom.cdx.json)) { throw 'SBOM missing: artifacts/sbom/sbom.cdx.json' }
 
       - name: Scan SBOM (Grype, fails on high or critical)
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@v7.4.3
         with:
           sbom: artifacts/sbom/sbom.cdx.json
           fail-build: true

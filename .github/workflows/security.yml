@@ -72,7 +72,7 @@ jobs:
         run: |
           dotnet tool install --global CycloneDX --version "$CYCLONEDX_VERSION"
           dotnet-CycloneDX build/sbom.slnf --disable-package-restore \
-            --output artifacts/sbom --filename sbom.cdx.json --output-format Json \
+            --output artifacts/sbom --filename sbom.cdx.json --output-format Json --spec-version 1.6 \
             --set-name IntranetMcp --set-version "0.0.0-${GITHUB_SHA::7}"
           test -s artifacts/sbom/sbom.cdx.json
           echo "Components in the SBOM:"
@@ -87,7 +87,7 @@ jobs:
 
       # The gate: any known vulnerability of severity high or critical fails the job and lists it in the log.
       - name: Scan SBOM (Grype, fails on high or critical)
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@v7.4.3
         with:
           sbom: artifacts/sbom/sbom.cdx.json
           fail-build: true
@@ -132,13 +132,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # Build-Release.ps1 restored and published the projects; the SBOM reads exactly that restore.
           dotnet-CycloneDX build/sbom.slnf --disable-package-restore `
-            --output artifacts/sbom --filename sbom.cdx.json --output-format Json `
+            --output artifacts/sbom --filename sbom.cdx.json --output-format Json --spec-version 1.6 `
             --set-name IntranetMcp --set-version $version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path artifacts/sbom/sbom.cdx.json)) { throw 'SBOM missing: artifacts/sbom/sbom.cdx.json' }
 
       - name: Scan SBOM (Grype, fails on high or critical)
-        uses: anchore/scan-action@v7
+        uses: anchore/scan-action@v7.4.3
         with:
           sbom: artifacts/sbom/sbom.cdx.json
           fail-build: true

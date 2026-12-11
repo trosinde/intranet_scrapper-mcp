@@ -39,7 +39,8 @@ runner and doubles the CI time – rejected while `none` gives results).
 
 `dotnet-CycloneDX` (tool `CycloneDX`, pinned version) reads the restore output (`project.assets.json`) and writes a
 CycloneDX JSON SBOM with NuGet package URLs – the format Dependency-Track imports. It runs after `dotnet restore` with
-`--disable-package-restore`, so the SBOM shows exactly what was restored. The solution filter `build/sbom.slnf` lists
+`--disable-package-restore`, so the SBOM shows exactly what was restored. Spec version 1.6: Grype and
+Dependency-Track read it; the tool's default 1.7 was not recognised by the Grype version tested. The solution filter `build/sbom.slnf` lists
 the shipped executables; the tool follows their project references. Test projects, fakes and tools do not ship and
 are not in the SBOM (the tool's `--exclude-test-projects` only recognises projects with `Microsoft.NET.Test.Sdk` or
 `IsTestProject`, which the xUnit v3 projects do not all have).
@@ -53,7 +54,8 @@ rejected).
 
 `anchore/scan-action` runs Grype on the SBOM with `severity-cutoff: high` and `fail-build: true`; the table of
 findings is printed in the job log. Grype matches the NuGet package URLs against the GitHub Advisory Database and NVD
-and works on Linux and Windows runners, so CI and release use the same action.
+and works on Linux and Windows runners, so CI and release use the same action. The action is pinned to a release
+(`v7.4.3`), because the moving `v7` tag still installed an older Grype.
 
 Alternatives: OSV-Scanner (good data, but no severity threshold to fail on – rejected); Dependabot alerts (useful
 notifications, but a repository setting and not a pipeline gate – may be enabled in addition); Dependency-Track
