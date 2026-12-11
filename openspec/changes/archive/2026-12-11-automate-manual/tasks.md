@@ -28,4 +28,4 @@
 - [x] 4.1 `CLAUDE.md` (CI and release), `CONTRIBUTING.md`: screenshots and PDF are automatic; pull after a bot commit
 - [x] 4.2 Decision `docs/decisions/0008-handbuch-automatisch.md` (German): D1 commit with `GITHUB_TOKEN` + dispatch, D6
       archive order
-- [ ] 4.3 `openspec validate --all --strict`; after the merge archive this change after `rebuild-v2`
+- [x] 4.3 `openspec validate --all --strict`; after the merge archive this change after `rebuild-v2`
