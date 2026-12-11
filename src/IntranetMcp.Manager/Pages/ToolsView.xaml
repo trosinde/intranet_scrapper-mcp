@@ -1,0 +1,58 @@
+<UserControl x:Class="IntranetMcp.Manager.Pages.ToolsView"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+  <!-- Tools page (like Outlook MCP): groups and tools with Allowed / Ask / Blocked, approval timeout, session exceptions. -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24" MaxWidth="860" HorizontalAlignment="Left">
+      <TextBlock Text="Tools" Style="{StaticResource PageTitle}" />
+      <TextBlock Text="Blocked tools are not offered to clients. Ask opens the approval dialog for every call; the stricter of tool and site wins."
+                 Style="{StaticResource Hint}" Margin="0,4,0,0" />
+
+      <ItemsControl ItemsSource="{Binding Rows}" Margin="0,16,0,0" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <DockPanel x:Name="row" Margin="0,4">
+              <ContentPresenter DockPanel.Dock="Right" Content="{Binding}" ContentTemplate="{StaticResource ModeSwitch}"
+                                IsEnabled="{Binding CanChange}" />
+              <StackPanel x:Name="label" VerticalAlignment="Center" Margin="24,0,0,0">
+                <TextBlock x:Name="name" Text="{Binding Name}" FontFamily="Cascadia Mono, Consolas" />
+                <TextBlock Text="{Binding Description}" Style="{StaticResource Hint}" Visibility="{Binding Description, Converter={StaticResource Any}}" />
+              </StackPanel>
+            </DockPanel>
+            <DataTemplate.Triggers>
+              <DataTrigger Binding="{Binding IsGroup}" Value="True">
+                <Setter TargetName="label" Property="Margin" Value="0,10,0,0" />
+                <Setter TargetName="name" Property="FontWeight" Value="SemiBold" />
+                <Setter TargetName="name" Property="FontFamily" Value="Segoe UI Variable, Segoe UI" />
+              </DataTrigger>
+            </DataTemplate.Triggers>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Approval timeout" Style="{StaticResource Section}" />
+      <StackPanel Orientation="Horizontal">
+        <TextBox Text="{Binding ApprovalTimeoutSeconds}" Width="90" AutomationProperties.Name="Approval timeout in seconds" />
+        <TextBlock Text="seconds (10–3600); no answer denies" VerticalAlignment="Center" Margin="8,0" />
+        <Button Content="Save" Command="{Binding SaveTimeoutCommand}" />
+        <TextBlock Text="{Binding Message}" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <TextBlock Text="Allowed for this session" Style="{StaticResource Section}" />
+      <TextBlock Text="Nothing allowed for this session. These exceptions end when the manager quits." Style="{StaticResource Hint}"
+                 Visibility="{Binding SessionExceptions.Count, Converter={StaticResource Any}, ConverterParameter=invert}" />
+      <ItemsControl ItemsSource="{Binding SessionExceptions}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <DockPanel Margin="0,4">
+              <Button DockPanel.Dock="Right" Content="Revoke" Command="{Binding DataContext.RevokeCommand, ElementName=Root}" CommandParameter="{Binding}" />
+              <TextBlock Text="{Binding}" FontFamily="Cascadia Mono, Consolas" VerticalAlignment="Center" />
+            </DockPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

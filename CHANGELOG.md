@@ -12,3 +12,8 @@
   page timeout without approval time; every main-frame hop including HTTP redirects checked through the DevTools
   Fetch domain before it is sent; main-content script; downloads into memory; sign-in window and clearing the
   profile; PDF, Word, Excel and PowerPoint text with PdfPig and OpenXml; contract tests against a real browser.
+- Manager and bridge (M4): `IntranetMcp.exe --stdio` relays to the manager over a user-only pipe, starts it on
+  demand and answers with "Intranet MCP Manager could not be started" if that fails; single instance, autostart,
+  Velopack hooks, technical log; pages Overview, Sites, Log, Browser, Tools, MCP clients and Settings; approval dialog
+  with countdown, remember scopes and toast; tray icon with status dot and menu; registering in Claude Code, Claude
+  Desktop, OpenCode and VS Code with backup; `tools/Screenshots` and `screenshots.yml`.

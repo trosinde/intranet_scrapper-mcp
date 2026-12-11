@@ -2,7 +2,8 @@
   <!-- IntranetMcpManager.exe: tray, MCP server, site rules, approvals, log, browser (architecture spec). -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- Windows 10 1809+ for the toast API (approval-flow spec: toast). -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>IntranetMcpManager</AssemblyName>
@@ -11,18 +12,31 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Only the normal build uses the shared folder; a self-contained publish must not mix runtime files into it. -->
     <OutDir Condition="'$(SelfContained)' != 'true'">$(AppOutDir)</OutDir>
+    <!-- CA1812: views and converters are created by XAML, view models by the DI container. -->
+    <NoWarn>$(NoWarn);CA1812</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Own Main in Program.cs: Velopack hooks run before WPF starts. -->
+    <!-- Own Main in Program.cs: Velopack hooks and the single-instance check run before WPF starts. -->
     <ApplicationDefinition Remove="App.xaml" />
     <Page Include="App.xaml" />
     <Resource Include="Assets\*.ico" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Velopack" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Hosting" />
+    <PackageReference Include="Serilog.Sinks.File" />
+    <PackageReference Include="H.NotifyIcon.Wpf" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IntranetMcp.Core\IntranetMcp.Core.csproj" />
     <ProjectReference Include="..\IntranetMcp.Browser\IntranetMcp.Browser.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- tools/Screenshots renders the real views with placeholder data. -->
+    <InternalsVisibleTo Include="IntranetMcp.Screenshots" />
   </ItemGroup>
 </Project>

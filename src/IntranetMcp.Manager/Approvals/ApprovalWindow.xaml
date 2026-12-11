@@ -1,0 +1,67 @@
+<Window x:Class="IntranetMcp.Manager.Approvals.ApprovalWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:approvals="clr-namespace:IntranetMcp.Manager.Approvals"
+        Title="Intranet MCP – approval" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen" Topmost="True" ShowInTaskbar="True">
+  <!-- Approval artboard: who, which tool, the URL with the host emphasised, why; allow once, deny, session, remember. -->
+  <StackPanel Margin="24,20">
+    <TextBlock Text="{Binding Headline}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+    <TextBlock Margin="0,4,0,0" Opacity="0.7">
+      <Run Text="Tool:" /> <Run Text="{Binding Tool, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" />
+      <Run Text="·" /> <Run Text="{Binding CountText, Mode=OneWay}" />
+    </TextBlock>
+
+    <Border Style="{StaticResource Card}" Margin="0,14,0,0">
+      <StackPanel>
+        <TextBlock TextWrapping="Wrap" FontFamily="Cascadia Mono, Consolas" FontSize="13" AutomationProperties.AutomationId="ApprovalUrl">
+          <Run Text="{Binding UrlStart, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /><Run Text="{Binding UrlHost, Mode=OneWay}" FontWeight="Bold" /><Run Text="{Binding UrlRest, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </TextBlock>
+        <TextBlock Text="{Binding Others}" Style="{StaticResource Hint}" Margin="0,4,0,0"
+                   Visibility="{Binding Others, Converter={StaticResource Any}}" />
+        <TextBlock Style="{StaticResource Hint}" Margin="0,6,0,0" Visibility="{Binding RedirectFrom, Converter={StaticResource Any}}">
+          <Run Text="Redirected from" /> <Run Text="{Binding RedirectFrom, Mode=OneWay}" />
+        </TextBlock>
+        <TextBlock Text="{Binding Reason}" Style="{StaticResource Hint}" Margin="0,6,0,0" />
+      </StackPanel>
+    </Border>
+
+    <TextBlock Text="Nothing is requested from the site before you answer. Page content is passed to the client as untrusted data."
+               Style="{StaticResource Hint}" Margin="0,10,0,0" />
+
+    <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+      <Button Content="Allow once" Command="{Binding AllowOnceCommand}" Style="{DynamicResource AccentButtonStyle}" MinWidth="110"
+              IsDefault="True" AutomationProperties.AutomationId="ApprovalAllowOnce" />
+      <Button Content="Deny" Command="{Binding DenyCommand}" MinWidth="90" Margin="8,0,0,0" IsCancel="True"
+              AutomationProperties.AutomationId="ApprovalDeny" />
+      <Button Content="Allow for this session" Command="{Binding AllowForSessionCommand}" Margin="8,0,0,0"
+              AutomationProperties.AutomationId="ApprovalSession" />
+    </StackPanel>
+
+    <TextBlock Text="Remember" Style="{StaticResource Section}" />
+    <ComboBox ItemsSource="{Binding Scopes}" SelectedItem="{Binding Scope}" AutomationProperties.Name="Remember for">
+      <ComboBox.ItemTemplate>
+        <DataTemplate>
+          <TextBlock Text="{Binding Converter={x:Static approvals:ScopeTextConverter.Instance}}" />
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+      <Button Command="{Binding AlwaysAllowCommand}" AutomationProperties.AutomationId="ApprovalAlwaysAllow">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="10" Height="10" Margin="0,0,8,0" Fill="#107C10" VerticalAlignment="Center" />
+          <TextBlock Text="Always allow" />
+        </StackPanel>
+      </Button>
+      <Button Command="{Binding AlwaysBlockCommand}" Margin="8,0,0,0" AutomationProperties.AutomationId="ApprovalAlwaysBlock">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="10" Height="10" Margin="0,0,8,0" Fill="#C42B1C" VerticalAlignment="Center" />
+          <TextBlock Text="Always block" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+
+    <TextBlock Text="{Binding Remaining}" Style="{StaticResource Hint}" Margin="0,16,0,0" AutomationProperties.AutomationId="ApprovalRemaining" />
+  </StackPanel>
+</Window>

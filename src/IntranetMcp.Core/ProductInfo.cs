@@ -21,6 +21,21 @@ public static class ProductInfo
     /// <summary>Server name announced to MCP clients and used when registering in a client.</summary>
     public const string McpServerName = "intranet";
 
+    /// <summary>Argument MCP clients start the bridge with.</summary>
+    public const string StdioSwitch = "--stdio";
+
+    /// <summary>Name of the autostart value under HKCU\Software\Microsoft\Windows\CurrentVersion\Run.</summary>
+    public const string AutostartValueName = "IntranetMcpManager";
+
+    /// <summary>The manager was started by the Windows autostart: stay in the tray.</summary>
+    public const string AutostartSwitch = "--autostart";
+
+    /// <summary>The manager was started by the bridge: stay in the tray.</summary>
+    public const string FromBridgeSwitch = "--from-bridge";
+
+    /// <summary>Tray "Restart": the new manager waits until the old one has ended.</summary>
+    public const string RestartSwitch = "--restart";
+
     /// <summary>Environment variable that overrides the data folder (tests and manual server runs).</summary>
     public const string DataEnvironmentVariable = "INTRANETMCP_DATA";
 }

@@ -41,6 +41,9 @@ Core (`src/IntranetMcp.Core`, no Windows or Playwright dependency):
 | `Audit/` | `SqliteAuditLog` (`audit.db`): records, filters, retention, new sites, CSV; `UrlRedaction` |
 | `Browsing/` | `IBrowser` contract; implementations in `IntranetMcp.Browser` (Playwright) and `IntranetMcp.Fake` (tests) |
 | `Content/` | Markdown/text/links of the main content, paging, document detection |
+| `Bridge/` | `ManagerConnector` (start on demand, 15 s), `StreamRelay`, `UnavailableResponder` |
+| `Clients/` | `ClientSetupService` (register with backup), `JsoncEditor` |
+| `Autostart/` | `AutostartManager` (HKCU Run value) |
 | `Tools/` | the seven tools, `ToolGate` (one log record per call), `ToolCatalog` (blocked tools not listed) |
 | `Hosting/` | `McpSession`, `ToolRegistry` |
 
@@ -71,6 +74,23 @@ INTRANETMCP_TEST_BROWSER_CHANNEL=chrome dotnet test --project tests/IntranetMcp.
 
 Decisions and alternatives: [`openspec/changes/rebuild-v2/design.md`](../openspec/changes/rebuild-v2/design.md).
 
+## Manager (`src/IntranetMcp.Manager`)
+
+| Folder | What |
+|---|---|
+| `Hosting/` | `ManagerHost` (composition root), `PipeServer` (pipe with the user's SID, ACL user only, network denied), `ToolPublisher`, `Maintenance` (log retention), `ManagerLogging` |
+| `Shell/` | main window, navigation, `StatusService` (tray and Overview facts), `SignInFlow` (visible sign-in window with Done), `Ui` (registration) |
+| `Pages/` | Overview, Sites, Log, Browser, Tools, MCP clients, Settings |
+| `Approvals/` | `ApprovalPresenter` (one dialog per waiting site, kept in line with `ApprovalBroker`), `ApprovalWindow`, `ToastNotifier` |
+| `Tray/` | tray icon with status dot, menu window |
+
+A second start of the manager signals the first through a named event (`…show`) and exits; the first shows its
+window. Started with `--from-bridge` or `--autostart` the manager stays in the tray.
+
+`tools/Screenshots` (not in the solution, Windows only) renders the real views with placeholder data into
+`docs/manual/images/`; the workflow `screenshots.yml` runs it on pull requests that touch the manager and uploads the
+images as artifact. Commit them from the artifact when the UI changed.
+
 ## Release
 
 ```powershell
@@ -88,6 +108,7 @@ Result in `artifacts/release`: `IntranetMcp-win-Setup.exe`, `IntranetMcp-<v>-por
 |---|---|---|
 | [CI](../.github/workflows/ci.yml) | push to `main`, pull request, manual | `Build and test (Windows)`, `OpenSpec validate` (both required), `Core tests (Linux) and licences` |
 | [Release](../.github/workflows/release.yml) | tag `v*.*.*`, manual | signed build, GitHub release with all assets |
+| [Screenshots](../.github/workflows/screenshots.yml) | PR changing the manager or the tool, manual | artifact `screenshots` with `docs/manual/images/*.png` |
 | [Signing test](../.github/workflows/signing-test.yml) | PR changing the release scripts, manual | signed build with a throwaway certificate, tamper check |
 
 ## Repository setup

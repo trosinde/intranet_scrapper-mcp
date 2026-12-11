@@ -1,0 +1,58 @@
+<Window x:Class="IntranetMcp.Manager.Shell.MainWindow"
+        x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:core="clr-namespace:IntranetMcp.Core;assembly=IntranetMcp.Core"
+        xmlns:pages="clr-namespace:IntranetMcp.Manager.Pages"
+        Title="{x:Static core:ProductInfo.DisplayName}"
+        Width="1180" Height="780" MinWidth="980" MinHeight="620"
+        WindowStartupLocation="CenterScreen">
+  <!-- UI proposal: navigation on the left, page on the right, footer with install type and version. -->
+  <Window.Resources>
+    <DataTemplate DataType="{x:Type pages:OverviewViewModel}"><pages:OverviewView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:SitesViewModel}"><pages:SitesView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:LogViewModel}"><pages:LogView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:BrowserViewModel}"><pages:BrowserView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:ToolsViewModel}"><pages:ToolsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:ClientsViewModel}"><pages:ClientsView /></DataTemplate>
+    <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pages:SettingsView /></DataTemplate>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="232" />
+      <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
+
+    <DockPanel Grid.Column="0" Margin="8,8,8,12">
+      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,8,12,16">
+        <Image Source="/Assets/app.ico" Width="20" Height="20" Margin="0,0,10,0" />
+        <TextBlock Text="{x:Static core:ProductInfo.DisplayName}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Bottom" Margin="12,10">
+        <TextBlock Text="User installation · no admin" FontSize="12" Opacity="0.7" />
+        <TextBlock Text="{Binding FooterVersion}" FontSize="12" Opacity="0.7" Margin="0,3,0,0" TextWrapping="Wrap"
+                   AutomationProperties.AutomationId="FooterVersion" />
+      </StackPanel>
+      <ListBox ItemsSource="{Binding NavItems}" SelectedItem="{Binding Current, Mode=TwoWay}" BorderThickness="0"
+               Background="Transparent" AutomationProperties.AutomationId="Navigation" AutomationProperties.Name="Navigation"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemTemplate>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">
+              <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Width="16"
+                         Margin="0,0,12,0" VerticalAlignment="Center" />
+              <TextBlock Text="{Binding Title}" FontSize="14" VerticalAlignment="Center" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+
+    <Border Grid.Column="1" BorderThickness="1,1,0,0" CornerRadius="8,0,0,0"
+            BorderBrush="{DynamicResource ControlStrokeColorDefaultBrush}"
+            Background="{DynamicResource LayerFillColorDefaultBrush}">
+      <ContentControl Content="{Binding Page}" Focusable="False" />
+    </Border>
+  </Grid>
+</Window>

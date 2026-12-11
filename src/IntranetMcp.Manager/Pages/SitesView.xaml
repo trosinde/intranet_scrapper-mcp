@@ -1,0 +1,123 @@
+<UserControl x:Class="IntranetMcp.Manager.Pages.SitesView"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+  <!-- Sites artboard: default, add rule, test a URL, new sites, rule table with Allowed / Ask / Blocked. -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+          <Button Content="Import…" Command="{Binding ImportCommand}" />
+          <Button Content="Export…" Command="{Binding ExportCommand}" Margin="8,0,0,0" />
+        </StackPanel>
+        <TextBlock Text="Sites" Style="{StaticResource PageTitle}" />
+      </DockPanel>
+      <TextBlock Text="The most specific rule wins. A rule is a host, optionally with *. and a path: wiki.example.local/display/HR."
+                 Style="{StaticResource Hint}" Margin="0,4,0,0" />
+
+      <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
+        <TextBlock Text="Sites without a rule:" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <ComboBox ItemsSource="{Binding Modes}" SelectedItem="{Binding DefaultMode}" MinWidth="120" AutomationProperties.Name="Default mode" />
+      </StackPanel>
+
+      <TextBlock Text="Add rule" Style="{StaticResource Section}" />
+      <Border Style="{StaticResource Card}">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
+          </Grid.RowDefinitions>
+          <TextBlock Text="Pattern, for example wiki.example.local or *.example.local/display/HR" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+          <TextBlock Grid.Column="1" Text="Mode" Style="{StaticResource Hint}" Margin="8,0,0,4" />
+          <TextBlock Grid.Column="2" Text="Label (optional)" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+          <TextBlock Grid.Row="2" Text="Search URL with {query}, for intranet_search (optional)" Style="{StaticResource Hint}" Margin="0,8,0,4" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="CSS selector of the main content (optional)" Style="{StaticResource Hint}" Margin="0,8,0,4" />
+          <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding NewPattern, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Pattern"
+                   ToolTip="Pattern, for example wiki.example.local or *.example.local/display/HR" />
+          <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding NewMode}" Margin="8,0" MinWidth="110"
+                    AutomationProperties.Name="Mode" />
+          <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding NewLabel, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Label" ToolTip="Label" />
+          <TextBox Grid.Row="3" Grid.Column="0" Text="{Binding NewSearchUrl, UpdateSourceTrigger=PropertyChanged}"
+                   AutomationProperties.Name="Search URL" ToolTip="Search URL with {query}, for intranet_search (optional)" />
+          <TextBox Grid.Row="3" Grid.Column="2" Text="{Binding NewSelector, UpdateSourceTrigger=PropertyChanged}"
+                   AutomationProperties.Name="Content selector" ToolTip="CSS selector of the main content (optional)" />
+          <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Left" Content="Save rule" Command="{Binding AddRuleCommand}" Style="{DynamicResource AccentButtonStyle}"
+                    AutomationProperties.AutomationId="SitesAddRule" />
+            <TextBlock Text="{Binding Message}" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" />
+          </DockPanel>
+        </Grid>
+      </Border>
+
+      <TextBlock Text="Test a URL" Style="{StaticResource Section}" />
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Test" Command="{Binding TestCommand}" Margin="8,0,0,0" />
+        <TextBox Text="{Binding TestUrl, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="URL to test" />
+      </DockPanel>
+      <ContentPresenter Content="{Binding TestResult}" ContentTemplate="{StaticResource PillTemplate}" Margin="0,8,0,0" HorizontalAlignment="Left" />
+
+      <StackPanel Visibility="{Binding NewSites.Count, Converter={StaticResource Any}}">
+        <TextBlock Text="New sites" Style="{StaticResource Section}" />
+        <TextBlock Text="Sites clients asked for that have no rule yet." Style="{StaticResource Hint}" />
+        <ItemsControl ItemsSource="{Binding NewSites}" Margin="0,6,0,0">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate>
+              <DockPanel Margin="0,4">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                  <Button Content="Allow" Command="{Binding DataContext.AllowSiteCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                  <Button Content="Ask" Command="{Binding DataContext.AskSiteCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
+                  <Button Content="Block" Command="{Binding DataContext.BlockSiteCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
+                  <Button Content="Dismiss" Command="{Binding DataContext.DismissSiteCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
+                </StackPanel>
+                <TextBlock VerticalAlignment="Center">
+                  <Run Text="{Binding Site, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" />
+                  <Run Text="·" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /> <Run Text="{Binding Calls, Mode=OneWay, Converter={StaticResource Calls}}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /> <Run Text="·" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <Run Text="{Binding LastCall, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </TextBlock>
+              </DockPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <TextBlock Text="Rules" Style="{StaticResource Section}" />
+      <DataGrid ItemsSource="{Binding Rules}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" CanUserAddRows="False"
+                HeadersVisibility="Column" IsReadOnly="False" MinHeight="160" AutomationProperties.AutomationId="SitesRules">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Pattern" Binding="{Binding Pattern, Mode=OneWay}" IsReadOnly="True" Width="2*" />
+          <DataGridTemplateColumn Header="Mode" Width="140">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource ModeSwitch}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Label" Binding="{Binding Label, Mode=OneWay}" IsReadOnly="True" Width="*" />
+          <DataGridTextColumn Header="Search" Binding="{Binding Search, Mode=OneWay}" IsReadOnly="True" Width="Auto" />
+          <DataGridTextColumn Header="Calls 30 days" Binding="{Binding Calls, Mode=OneWay}" IsReadOnly="True" Width="Auto" />
+          <DataGridTextColumn Header="Last call" Binding="{Binding LastCall, Mode=OneWay}" IsReadOnly="True" Width="Auto" />
+          <DataGridTextColumn Header="Source" Binding="{Binding Source, Mode=OneWay}" IsReadOnly="True" Width="Auto" />
+          <DataGridTemplateColumn Width="Auto">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <StackPanel Orientation="Horizontal">
+                  <Button Content="Edit" Command="{Binding DataContext.EditCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                  <Button Content="Delete" Command="{Binding DataContext.DeleteCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+        </DataGrid.Columns>
+      </DataGrid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

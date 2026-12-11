@@ -1,0 +1,38 @@
+<UserControl x:Class="IntranetMcp.Manager.Pages.SettingsView"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Settings page (like Outlook MCP): log retention, query strings, autostart, folders. -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24" MaxWidth="820" HorizontalAlignment="Left">
+      <TextBlock Text="Settings" Style="{StaticResource PageTitle}" />
+
+      <TextBlock Text="Log" Style="{StaticResource Section}" />
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Keep log for" VerticalAlignment="Center" />
+        <TextBox Text="{Binding LogRetentionDays}" Width="80" Margin="8,0" AutomationProperties.Name="Keep log for days" />
+        <TextBlock Text="days (1–365)" VerticalAlignment="Center" />
+      </StackPanel>
+      <CheckBox Content="Keep query strings in the log" IsChecked="{Binding KeepQueryStrings}" Margin="0,10,0,0" />
+      <TextBlock Text="Off: the log shows ?… instead of the query string, which may contain search words or IDs."
+                 Style="{StaticResource Hint}" Margin="28,2,0,0" />
+      <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+        <Button Content="Save" Command="{Binding SaveCommand}" Style="{DynamicResource AccentButtonStyle}" MinWidth="90" />
+        <TextBlock Text="{Binding Message}" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" />
+      </StackPanel>
+
+      <TextBlock Text="Start" Style="{StaticResource Section}" />
+      <CheckBox Content="Start with Windows (in the tray)" IsChecked="{Binding StartWithWindows}" />
+      <TextBlock Text="The autostart entry points to another folder; switch it on again to point it here." Style="{StaticResource Hint}"
+                 Visibility="{Binding AutostartElsewhere, Converter={StaticResource Visible}}" Margin="28,2,0,0" />
+
+      <TextBlock Text="Folders" Style="{StaticResource Section}" />
+      <TextBlock Style="{StaticResource Hint}"><Run Text="Data:" /> <Run Text="{Binding DataFolder, Mode=OneWay}" /></TextBlock>
+      <TextBlock Style="{StaticResource Hint}"><Run Text="Program:" /> <Run Text="{Binding ProgramFolder, Mode=OneWay}" /></TextBlock>
+      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button Content="Open data folder" Command="{Binding OpenDataFolderCommand}" />
+        <Button Content="Open technical log" Command="{Binding OpenLogFolderCommand}" Margin="8,0,0,0" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

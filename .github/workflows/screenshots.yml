@@ -1,0 +1,53 @@
+name: Screenshots
+
+# Renders the real Manager views with placeholder data (tools/Screenshots) on a Windows runner and uploads
+# docs/manual/images as artifact "screenshots". Commit the files from the artifact when the UI changed; nothing is
+# committed or published by this workflow.
+on:
+  pull_request:
+    paths:
+      - 'src/IntranetMcp.Manager/**'
+      - 'tools/Screenshots/**'
+      - '.github/workflows/screenshots.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+jobs:
+  render:
+    name: Render screenshots (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tags: the footer shows the newest released version
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Render
+        shell: pwsh
+        run: |
+          $version = (git describe --tags --abbrev=0 2>$null) -replace '^v', ''
+          if (-not $version) { $version = '0.0.0' }
+          dotnet run -c Release --project tools/Screenshots -p:Version=$version -p:IncludeSourceRevisionInInformationalVersion=false -- .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots
+          path: |
+            docs/manual/images/*.png
+          if-no-files-found: error
