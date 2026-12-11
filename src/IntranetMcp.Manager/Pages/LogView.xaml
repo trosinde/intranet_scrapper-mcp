@@ -19,7 +19,8 @@
       <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}" MinWidth="100" AutomationProperties.Name="Period" />
       <ComboBox ItemsSource="{Binding Clients}" SelectedItem="{Binding Client}" MinWidth="140" Margin="8,0,0,0" AutomationProperties.Name="Client" />
       <ComboBox ItemsSource="{Binding Results}" SelectedItem="{Binding Result}" MinWidth="120" Margin="8,0,0,0" AutomationProperties.Name="Result" />
-      <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=300}" MinWidth="200" Margin="8,0,0,0"
+      <TextBlock Text="Search:" VerticalAlignment="Center" Margin="16,0,6,0" />
+      <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=300}" MinWidth="200"
                AutomationProperties.Name="Search site or path" ToolTip="Search site or path" />
       <CheckBox Content="Without rule" IsChecked="{Binding WithoutRule}" Margin="12,0,0,0" VerticalAlignment="Center" />
     </WrapPanel>

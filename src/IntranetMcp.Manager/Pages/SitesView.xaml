@@ -33,17 +33,24 @@
             <RowDefinition />
             <RowDefinition />
             <RowDefinition />
+            <RowDefinition />
+            <RowDefinition />
           </Grid.RowDefinitions>
-          <TextBox Grid.Column="0" Text="{Binding NewPattern, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Pattern"
+          <TextBlock Text="Pattern, for example wiki.example.local or *.example.local/display/HR" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+          <TextBlock Grid.Column="1" Text="Mode" Style="{StaticResource Hint}" Margin="8,0,0,4" />
+          <TextBlock Grid.Column="2" Text="Label (optional)" Style="{StaticResource Hint}" Margin="0,0,0,4" />
+          <TextBlock Grid.Row="2" Text="Search URL with {query}, for intranet_search (optional)" Style="{StaticResource Hint}" Margin="0,8,0,4" />
+          <TextBlock Grid.Row="2" Grid.Column="2" Text="CSS selector of the main content (optional)" Style="{StaticResource Hint}" Margin="0,8,0,4" />
+          <TextBox Grid.Row="1" Grid.Column="0" Text="{Binding NewPattern, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Pattern"
                    ToolTip="Pattern, for example wiki.example.local or *.example.local/display/HR" />
-          <ComboBox Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding NewMode}" Margin="8,0" MinWidth="110"
+          <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Modes}" SelectedItem="{Binding NewMode}" Margin="8,0" MinWidth="110"
                     AutomationProperties.Name="Mode" />
-          <TextBox Grid.Column="2" Text="{Binding NewLabel, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Label" ToolTip="Label" />
-          <TextBox Grid.Row="1" Grid.Column="0" Margin="0,8,0,0" Text="{Binding NewSearchUrl, UpdateSourceTrigger=PropertyChanged}"
+          <TextBox Grid.Row="1" Grid.Column="2" Text="{Binding NewLabel, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Label" ToolTip="Label" />
+          <TextBox Grid.Row="3" Grid.Column="0" Text="{Binding NewSearchUrl, UpdateSourceTrigger=PropertyChanged}"
                    AutomationProperties.Name="Search URL" ToolTip="Search URL with {query}, for intranet_search (optional)" />
-          <TextBox Grid.Row="1" Grid.Column="2" Margin="0,8,0,0" Text="{Binding NewSelector, UpdateSourceTrigger=PropertyChanged}"
+          <TextBox Grid.Row="3" Grid.Column="2" Text="{Binding NewSelector, UpdateSourceTrigger=PropertyChanged}"
                    AutomationProperties.Name="Content selector" ToolTip="CSS selector of the main content (optional)" />
-          <DockPanel Grid.Row="2" Grid.ColumnSpan="3" Margin="0,10,0,0">
+          <DockPanel Grid.Row="4" Grid.ColumnSpan="3" Margin="0,10,0,0">
             <Button DockPanel.Dock="Left" Content="Save rule" Command="{Binding AddRuleCommand}" Style="{DynamicResource AccentButtonStyle}"
                     AutomationProperties.AutomationId="SitesAddRule" />
             <TextBlock Text="{Binding Message}" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" />

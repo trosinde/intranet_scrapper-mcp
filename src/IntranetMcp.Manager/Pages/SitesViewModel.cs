@@ -170,7 +170,7 @@ internal sealed partial class SitesViewModel : ObservableObject, IPage
         }
 
         var decision = _store.Current.Decide(url);
-        TestResult = new Pill($"{decision.Mode} – {decision.Summary}", ToneBrushes.Of(decision.Mode));
+        TestResult = new Pill(decision.Summary, ToneBrushes.Of(decision.Mode));
     }
 
     [RelayCommand]

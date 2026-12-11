@@ -27,7 +27,8 @@
       <TextBlock Text="{Binding SignInState}" />
       <TextBlock Text="SharePoint Online and other Entra ID sites need one visible sign-in; the cookies stay in the profile."
                  Style="{StaticResource Hint}" Margin="0,4,0,0" />
-      <DockPanel Margin="0,8,0,0">
+      <TextBlock Text="Start page (optional), for example https://contoso.sharepoint.com" Style="{StaticResource Hint}" Margin="0,10,0,4" />
+      <DockPanel>
         <Button DockPanel.Dock="Right" Content="Sign in…" Command="{Binding SignInCommand}" Style="{DynamicResource AccentButtonStyle}"
                 Margin="8,0,0,0" AutomationProperties.AutomationId="BrowserSignIn" />
         <TextBox Text="{Binding StartUrl, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Start page"
