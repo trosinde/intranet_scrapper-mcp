@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using IntranetMcp.Browser;
 using IntranetMcp.Core;
 using IntranetMcp.Core.Configuration;
+using IntranetMcp.Manager.Hosting;
 using IntranetMcp.Manager.Shell;
 
 namespace IntranetMcp.Manager.Pages;
