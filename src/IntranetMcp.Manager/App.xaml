@@ -1,7 +1,15 @@
 <Application x:Class="IntranetMcp.Manager.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             ShutdownMode="OnMainWindowClose"
+             ShutdownMode="OnExplicitShutdown"
              ThemeMode="System">
-  <!-- Built-in Fluent theme; light or dark follows Windows. Tray and pages arrive with milestone M4. -->
+  <!-- Built-in Fluent theme; light or dark follows Windows. -->
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="Shell/PageResources.xaml" />
+        <ResourceDictionary Source="Tray/TrayResources.xaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
 </Application>

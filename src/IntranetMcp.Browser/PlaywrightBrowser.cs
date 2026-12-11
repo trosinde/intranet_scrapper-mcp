@@ -44,6 +44,9 @@ public sealed partial class PlaywrightBrowser : IntranetMcp.Core.Browsing.IBrows
 
     public BrowserStatus Status => _status;
 
+    /// <summary>Calls with an open tab right now.</summary>
+    public int OpenTabs => Volatile.Read(ref _active);
+
     /// <summary>True while the visible sign-in window is open.</summary>
     public bool IsSignInOpen
     {

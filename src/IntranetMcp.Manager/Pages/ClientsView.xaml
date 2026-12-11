@@ -1,0 +1,51 @@
+<UserControl x:Class="IntranetMcp.Manager.Pages.ClientsView"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Name="Root">
+  <!-- MCP clients page (like Outlook MCP): one card per client, register with backup, copy snippet or prompt. -->
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,24" MaxWidth="900" HorizontalAlignment="Left">
+      <TextBlock Text="MCP clients" Style="{StaticResource PageTitle}" />
+      <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0">
+        <Run Text="Clients start" /> <Run Text="{Binding ExePath, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" /> <Run Text="--stdio. The configuration file is backed up before every change; other servers stay as they are." />
+      </TextBlock>
+      <TextBlock Text="{Binding Message}" Margin="0,10,0,0" TextWrapping="Wrap" FontWeight="SemiBold"
+                 Visibility="{Binding Message, Converter={StaticResource Any}}" AutomationProperties.AutomationId="ClientsMessage" />
+
+      <ItemsControl ItemsSource="{Binding Cards}" Margin="0,12,0,0" Focusable="False">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Style="{StaticResource Card}" Margin="0,0,0,10">
+              <StackPanel>
+                <DockPanel>
+                  <ContentPresenter DockPanel.Dock="Right" Content="{Binding Pill}" ContentTemplate="{StaticResource PillTemplate}" />
+                  <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" />
+                </DockPanel>
+                <TextBlock Text="{Binding Detail}" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+                <WrapPanel Margin="0,10,0,0">
+                  <Button Content="{Binding RegisterText}" Command="{Binding DataContext.RegisterCommand, ElementName=Root}" CommandParameter="{Binding}"
+                          Style="{DynamicResource AccentButtonStyle}" />
+                  <Button Content="Remove" Command="{Binding DataContext.RemoveCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="8,0,0,0"
+                          Visibility="{Binding State.IsConfigured, Converter={StaticResource Visible}}" />
+                  <Button Content="Copy configuration" Command="{Binding DataContext.CopySnippetCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="8,0,0,0" />
+                  <Button Content="Copy setup prompt" Command="{Binding DataContext.CopyPromptCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="8,0,0,0"
+                          ToolTip="{Binding PromptTarget}" />
+                </WrapPanel>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <TextBlock Text="Try it" Style="{StaticResource Section}" />
+      <ItemsControl ItemsSource="{Binding TryIt}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <TextBlock Text="{Binding}" Margin="0,2" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

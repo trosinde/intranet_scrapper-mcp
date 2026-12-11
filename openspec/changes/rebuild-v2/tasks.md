@@ -36,13 +36,13 @@
 
 ## 4. M4 Manager, bridge and UI
 
-- [ ] 4.1 Bridge `IntranetMcp.exe --stdio`, named pipe with user ACL, manager start on demand
-- [ ] 4.2 Manager host: MCP server per bridge connection, single instance, Velopack hooks, autostart
-- [ ] 4.3 Pages Overview, Sites, Log, Browser, Tools, MCP clients, Settings after the UI proposal
-- [ ] 4.4 Approval dialog and toast, coalescing, remember scopes, countdown
-- [ ] 4.5 Tray icon with status dot and menu; icons from `docs/ui-proposal/icon/`
-- [ ] 4.6 Client setup with backup for Claude Code, Claude Desktop, OpenCode, VS Code
-- [ ] 4.7 `tools/Screenshots` and `screenshots.yml`
+- [x] 4.1 Bridge `IntranetMcp.exe --stdio`, named pipe with user ACL, manager start on demand
+- [x] 4.2 Manager host: MCP server per bridge connection, single instance, Velopack hooks, autostart
+- [x] 4.3 Pages Overview, Sites, Log, Browser, Tools, MCP clients, Settings after the UI proposal
+- [x] 4.4 Approval dialog and toast, coalescing, remember scopes, countdown
+- [x] 4.5 Tray icon with status dot and menu; icons from `docs/ui-proposal/icon/`
+- [x] 4.6 Client setup with backup for Claude Code, Claude Desktop, OpenCode, VS Code
+- [x] 4.7 `tools/Screenshots` and `screenshots.yml`
 
 ## 5. M5 Manual and first release
 

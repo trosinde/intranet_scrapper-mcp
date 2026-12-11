@@ -13,6 +13,15 @@
     <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
     <PackageVersion Include="PdfPig" Version="0.1.16" />
     <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
+    <!-- Manager host (M4): same versions as Outlook MCP. -->
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+    <PackageVersion Include="Serilog" Version="4.4.0" />
+    <PackageVersion Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageVersion Include="Serilog.Sinks.File" Version="7.0.0" />
+    <!-- Manager UI (M4): tray icon, MVVM, toasts; same versions as Outlook MCP. -->
+    <PackageVersion Include="H.NotifyIcon.Wpf" Version="2.4.1" />
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageVersion Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
     <!-- Installer; same version as the vpk tool in dotnet-tools.json and the other MCP servers. -->
     <PackageVersion Include="Velopack" Version="1.2.161" />
     <!-- Manual builder (build/ManualBuilder, not shipped). -->
@@ -20,10 +29,5 @@
     <!-- Tests -->
     <PackageVersion Include="xunit.v3" Version="4.0.3" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-    <!--
-      Added with the milestones that need them (same versions as Outlook MCP where shared):
-      M4: Microsoft.Extensions.Hosting 10.0.15, Serilog 4.4.0, Serilog.Extensions.Hosting 10.0.0, Serilog.Sinks.File 7.0.0,
-          H.NotifyIcon.Wpf 2.4.1, CommunityToolkit.Mvvm 8.4.2, Microsoft.Toolkit.Uwp.Notifications 7.1.3
-    -->
   </ItemGroup>
 </Project>

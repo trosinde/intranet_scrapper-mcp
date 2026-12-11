@@ -334,3 +334,25 @@ public sealed class AccessTests : IDisposable
         Assert.Equal(ErrorCodes.Blocked, new IntranetMcp.Core.Browsing.HopVerdict(false).ToException().Code);
     }
 }
+
+public sealed class SessionAllowanceTests
+{
+    [Fact]
+    public void Revoke_removes_the_pattern_and_raises_changed()
+    {
+        var session = new SessionAllowances();
+        var changes = 0;
+        session.Changed += (_, _) => changes++;
+        var jira = IntranetMcp.Core.Sites.SitePattern.Parse("jira.example.local");
+
+        session.Add(jira);
+        session.Add(jira);
+        Assert.True(session.Covers(new Uri("https://jira.example.local/browse/LAB-1")));
+
+        Assert.True(session.Remove(jira));
+        Assert.False(session.Remove(jira));
+        Assert.False(session.Covers(new Uri("https://jira.example.local/browse/LAB-1")));
+        session.Clear();
+        Assert.Equal(3, changes);
+    }
+}

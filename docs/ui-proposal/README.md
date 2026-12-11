@@ -8,12 +8,12 @@ copied here again.
 
 | Artboard | Content | Planned WPF view | State |
 |---|---|---|---|
-| `Main.dc.html` | 1 · Overview (status, new sites banner, most used sites, recent activity, pause) | `Pages/OverviewView.xaml` | planned (M4) |
-| `Sites.dc.html` | 2 · Sites: default, add rule, test a URL, new sites, rule table with Allowed / Ask / Blocked | `Pages/SitesView.xaml` | planned (M4) |
-| `Log.dc.html` | 3 · Log with "Decided by", "Now" and "Set rule" (scope page / path / site / domain) | `Pages/LogView.xaml` | planned (M4) |
-| `Approval.dc.html` | 4 · Approval dialog (allow once, deny, remember scope, session) and toast | `Approvals/ApprovalWindow.xaml`, `Approvals/ToastNotifier.cs` | planned (M4) |
-| `Browser.dc.html` | 5 · Browser: Edge status, sign-in, Windows sign-in hosts, limits, clear profile | `Pages/BrowserView.xaml` | planned (M4) |
-| `Tray.dc.html` | 6 · Tray menu and the three icon states | `Tray/TrayMenuWindow.xaml` | planned (M4) |
+| `Main.dc.html` | 1 · Overview (status, new sites banner, most used sites, recent activity, pause) | `Pages/OverviewView.xaml` | done (M4) |
+| `Sites.dc.html` | 2 · Sites: default, add rule, test a URL, new sites, rule table with Allowed / Ask / Blocked | `Pages/SitesView.xaml` | done (M4) |
+| `Log.dc.html` | 3 · Log with "Decided by", "Now" and "Set rule" (scope page / path / site / domain) | `Pages/LogView.xaml` | done (M4) |
+| `Approval.dc.html` | 4 · Approval dialog (allow once, deny, remember scope, session) and toast | `Approvals/ApprovalWindow.xaml`, `Approvals/ToastNotifier.cs` | done (M4) |
+| `Browser.dc.html` | 5 · Browser: Edge status, sign-in, Windows sign-in hosts, limits, clear profile | `Pages/BrowserView.xaml` | done (M4) |
+| `Tray.dc.html` | 6 · Tray menu and the three icon states | `Tray/TrayMenuWindow.xaml` | done (M4) |
 | `Icon.dc.html` | 7 · App icon at all sizes | `Assets/*.ico` from `icon/` | done (files) |
 
 Pages Tools, MCP clients and Settings follow AzDO MCP and Outlook MCP and are not drawn again.

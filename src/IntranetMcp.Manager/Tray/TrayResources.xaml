@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
+                    xmlns:hosting="clr-namespace:IntranetMcp.Core.Hosting;assembly=IntranetMcp.Core">
+  <!-- Tray artboard: product symbol with a green, yellow or red status dot. The menu is TrayMenuWindow. -->
+  <tb:TaskbarIcon x:Key="TrayIcon"
+                  x:Shared="False"
+                  ToolTipText="{Binding Status.ToolTip}"
+                  NoLeftClickDelay="True">
+    <tb:TaskbarIcon.Style>
+      <Style TargetType="tb:TaskbarIcon">
+        <Setter Property="IconSource" Value="pack://application:,,,/IntranetMcpManager;component/Assets/tray-ready.ico" />
+        <Style.Triggers>
+          <DataTrigger Binding="{Binding Status.Tone}" Value="{x:Static hosting:Tone.Attention}">
+            <Setter Property="IconSource" Value="pack://application:,,,/IntranetMcpManager;component/Assets/tray-attention.ico" />
+          </DataTrigger>
+          <DataTrigger Binding="{Binding Status.Tone}" Value="{x:Static hosting:Tone.Error}">
+            <Setter Property="IconSource" Value="pack://application:,,,/IntranetMcpManager;component/Assets/tray-error.ico" />
+          </DataTrigger>
+        </Style.Triggers>
+      </Style>
+    </tb:TaskbarIcon.Style>
+  </tb:TaskbarIcon>
+</ResourceDictionary>

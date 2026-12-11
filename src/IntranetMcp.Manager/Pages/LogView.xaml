@@ -1,0 +1,69 @@
+<UserControl x:Class="IntranetMcp.Manager.Pages.LogView"
+             x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:approvals="clr-namespace:IntranetMcp.Manager.Approvals">
+  <!-- Log artboard: filters, rows with "Decided by" and "Now", Set rule with scope. -->
+  <DockPanel Margin="32,24">
+    <DockPanel DockPanel.Dock="Top">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+        <Button Content="Export CSV…" Command="{Binding ExportCommand}" />
+        <Button Content="Clear log…" Command="{Binding ClearCommand}" Margin="8,0,0,0" />
+      </StackPanel>
+      <TextBlock Text="Log" Style="{StaticResource PageTitle}" />
+    </DockPanel>
+    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Hint}" Margin="0,4,0,12"
+               Text="One row per tool call: site and path, never page content or search words. Query strings are shown as ?… unless kept in Settings." />
+
+    <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+      <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}" MinWidth="100" AutomationProperties.Name="Period" />
+      <ComboBox ItemsSource="{Binding Clients}" SelectedItem="{Binding Client}" MinWidth="140" Margin="8,0,0,0" AutomationProperties.Name="Client" />
+      <ComboBox ItemsSource="{Binding Results}" SelectedItem="{Binding Result}" MinWidth="120" Margin="8,0,0,0" AutomationProperties.Name="Result" />
+      <TextBox Text="{Binding Search, UpdateSourceTrigger=PropertyChanged, Delay=300}" MinWidth="200" Margin="8,0,0,0"
+               AutomationProperties.Name="Search site or path" ToolTip="Search site or path" />
+      <CheckBox Content="Without rule" IsChecked="{Binding WithoutRule}" Margin="12,0,0,0" VerticalAlignment="Center" />
+    </WrapPanel>
+
+    <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,8,0,0">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Left" Text="Set rule" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <ComboBox DockPanel.Dock="Left" ItemsSource="{Binding Scopes}" SelectedItem="{Binding Scope}" MinWidth="280" AutomationProperties.Name="Scope">
+          <ComboBox.ItemTemplate>
+            <DataTemplate>
+              <TextBlock Text="{Binding Converter={x:Static approvals:ScopeTextConverter.Instance}}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <ComboBox DockPanel.Dock="Left" ItemsSource="{Binding Modes}" SelectedItem="{Binding RuleMode}" MinWidth="110" Margin="8,0,0,0" AutomationProperties.Name="Mode" />
+        <Button DockPanel.Dock="Left" Content="Set rule" Command="{Binding SetRuleCommand}" CommandParameter="{Binding SelectedItems, ElementName=Grid}"
+                Margin="8,0,0,0" AutomationProperties.AutomationId="LogSetRule" />
+        <TextBlock Text="{Binding Message}" Style="{StaticResource Hint}" Margin="12,0,0,0" VerticalAlignment="Center" />
+      </DockPanel>
+    </Border>
+
+    <DataGrid x:Name="Grid" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" IsReadOnly="True"
+              HeadersVisibility="Column" SelectionMode="Extended" AutomationProperties.AutomationId="LogRows">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Time" Binding="{Binding Time}" Width="Auto" />
+        <DataGridTextColumn Header="Client" Binding="{Binding Client}" Width="Auto" />
+        <DataGridTextColumn Header="Tool" Binding="{Binding Tool}" Width="Auto" />
+        <DataGridTextColumn Header="Site and path" Binding="{Binding Target}" Width="2*" />
+        <DataGridTemplateColumn Header="Result" Width="Auto">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ContentPresenter Content="{Binding Result}" ContentTemplate="{StaticResource PillTemplate}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+        <DataGridTextColumn Header="Decided by" Binding="{Binding Rule}" Width="*" />
+        <DataGridTemplateColumn Header="Now" Width="Auto">
+          <DataGridTemplateColumn.CellTemplate>
+            <DataTemplate>
+              <ContentPresenter Content="{Binding Now}" ContentTemplate="{StaticResource PillTemplate}" />
+            </DataTemplate>
+          </DataGridTemplateColumn.CellTemplate>
+        </DataGridTemplateColumn>
+      </DataGrid.Columns>
+    </DataGrid>
+  </DockPanel>
+</UserControl>

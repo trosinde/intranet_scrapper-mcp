@@ -72,6 +72,7 @@ Tests of category `Browser` need a real Microsoft Edge and run only locally (wit
 | `src/IntranetMcp.Manager` | `IntranetMcpManager.exe`: WPF tray, pipe server, MCP host, Velopack hooks |
 | `src/IntranetMcp.Stdio` | `IntranetMcp.exe`: stdio ↔ pipe |
 | `src/IntranetMcp.Fake` | in-memory `IBrowser` and test documents; never shipped |
+| `tools/Screenshots` | renders the real Manager views with placeholder data for the manual (`screenshots.yml`) |
 | `tests/IntranetMcp.Tests` | unit and contract tests (fake browser; Playwright in category `Browser`) |
 | `build/` | release, manual, signature check, repository setup, coverage gate, licence check |
 | `docs/manual/` | user manual (English), shipped as PDF |

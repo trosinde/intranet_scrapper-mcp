@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Dev tool, not shipped and not in IntranetMcp.slnx: renders the real WPF views of the Manager with placeholder
+    data to PNG files for the manual. Windows only; run from the repository root:
+    "dotnet run -c Release (project tools/Screenshots) (repository root)", see .github/workflows/screenshots.yml
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>IntranetMcp.Screenshots</AssemblyName>
+    <RootNamespace>IntranetMcp.Screenshots</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <!-- WPF0001: ThemeMode (Fluent) is marked experimental. CA1031/CA2007/CA1303: a dev tool on the UI thread. -->
+    <NoWarn>$(NoWarn);WPF0001;CA1031;CA2007;CA1303;CA1859</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\IntranetMcp.Core\IntranetMcp.Core.csproj" />
+    <ProjectReference Include="..\..\src\IntranetMcp.Manager\IntranetMcp.Manager.csproj" />
+  </ItemGroup>
+</Project>

@@ -259,6 +259,9 @@ public sealed class SessionAllowances
     private readonly Lock _gate = new();
     private readonly List<SitePattern> _patterns = [];
 
+    /// <summary>Raised after a pattern was added or revoked (Tools page).</summary>
+    public event EventHandler? Changed;
+
     public IReadOnlyList<SitePattern> Patterns
     {
         get
@@ -275,11 +278,32 @@ public sealed class SessionAllowances
         ArgumentNullException.ThrowIfNull(pattern);
         lock (_gate)
         {
-            if (!_patterns.Contains(pattern))
+            if (_patterns.Contains(pattern))
             {
-                _patterns.Add(pattern);
+                return;
             }
+
+            _patterns.Add(pattern);
         }
+
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>"Revoke" on the Tools page: the next call follows the site rules again.</summary>
+    public bool Remove(SitePattern pattern)
+    {
+        bool removed;
+        lock (_gate)
+        {
+            removed = _patterns.Remove(pattern);
+        }
+
+        if (removed)
+        {
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        return removed;
     }
 
     public bool Covers(Uri url)
@@ -296,5 +320,7 @@ public sealed class SessionAllowances
         {
             _patterns.Clear();
         }
+
+        Changed?.Invoke(this, EventArgs.Empty);
     }
 }
