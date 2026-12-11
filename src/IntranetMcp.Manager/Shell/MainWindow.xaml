@@ -49,7 +49,10 @@
       </Setter>
     </Style>
     <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
-      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <!-- Vertical lines stay in the layout but are invisible: removing them shifts the columns by fractions of a
+           pixel and makes the screenshots differ between runs. -->
+      <Setter Property="GridLinesVisibility" Value="All" />
+      <Setter Property="VerticalGridLinesBrush" Value="Transparent" />
       <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
       <Setter Property="HeadersVisibility" Value="Column" />
       <Setter Property="BorderThickness" Value="0" />
