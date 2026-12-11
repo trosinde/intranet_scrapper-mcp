@@ -7,7 +7,8 @@
         Title="{x:Static core:ProductInfo.DisplayName}"
         Width="1180" Height="780" MinWidth="980" MinHeight="620"
         WindowStartupLocation="CenterScreen">
-  <!-- UI proposal: navigation on the left, page on the right, footer with install type and version. -->
+  <!-- Navigation on the left like AzDO MCP Manager (no name block, subtle selection with accent bar), page on the
+       right, footer with install type and version (change align-ui-with-family). -->
   <Window.Resources>
     <DataTemplate DataType="{x:Type pages:OverviewViewModel}"><pages:OverviewView /></DataTemplate>
     <DataTemplate DataType="{x:Type pages:SitesViewModel}"><pages:SitesView /></DataTemplate>
@@ -16,6 +17,78 @@
     <DataTemplate DataType="{x:Type pages:ToolsViewModel}"><pages:ToolsView /></DataTemplate>
     <DataTemplate DataType="{x:Type pages:ClientsViewModel}"><pages:ClientsView /></DataTemplate>
     <DataTemplate DataType="{x:Type pages:SettingsViewModel}"><pages:SettingsView /></DataTemplate>
+    <!-- Family look (change align-ui-with-family): navigation and tables like AzDO MCP Manager, Fluent brushes for
+         light and dark. In the window's resources so BasedOn finds the Fluent styles of the application. -->
+    <Style x:Key="NavItem" TargetType="ListBoxItem">
+      <Setter Property="Height" Value="40" />
+      <Setter Property="Margin" Value="0,0,0,2" />
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Back" CornerRadius="6" Background="Transparent" Padding="12,0">
+              <Grid>
+                <Border x:Name="Bar" Width="3" Height="16" CornerRadius="2" HorizontalAlignment="Left" Margin="-12,0,0,0"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}" Visibility="Collapsed" />
+                <ContentPresenter VerticalAlignment="Center" />
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Back" Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+                <Setter TargetName="Bar" Property="Visibility" Value="Visible" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+      <Setter Property="GridLinesVisibility" Value="Horizontal" />
+      <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource DividerStrokeColorDefaultBrush}" />
+      <Setter Property="HeadersVisibility" Value="Column" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="RowBackground" Value="Transparent" />
+      <Setter Property="AlternatingRowBackground" Value="Transparent" />
+      <Setter Property="MinRowHeight" Value="40" />
+      <Setter Property="FontSize" Value="13.5" />
+    </Style>
+    <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorDefaultBrush}" />
+      <Setter Property="BorderThickness" Value="0,0,0,1" />
+      <Setter Property="Padding" Value="10,8" />
+    </Style>
+    <Style TargetType="DataGridRow" BasedOn="{StaticResource {x:Type DataGridRow}}">
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Trigger>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="#26005FB8" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+      <Style.Triggers>
+        <Trigger Property="IsSelected" Value="True">
+          <Setter Property="Background" Value="Transparent" />
+          <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
+          <Setter Property="BorderThickness" Value="0" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
   </Window.Resources>
 
   <Grid>
@@ -24,11 +97,7 @@
       <ColumnDefinition Width="*" />
     </Grid.ColumnDefinitions>
 
-    <DockPanel Grid.Column="0" Margin="8,8,8,12">
-      <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,8,12,16">
-        <Image Source="/Assets/app.ico" Width="20" Height="20" Margin="0,0,10,0" />
-        <TextBlock Text="{x:Static core:ProductInfo.DisplayName}" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
-      </StackPanel>
+    <DockPanel Grid.Column="0" Margin="8,12,8,12">
       <StackPanel DockPanel.Dock="Bottom" Margin="12,10">
         <TextBlock Text="User installation · no admin" FontSize="12" Opacity="0.7" />
         <TextBlock Text="{Binding FooterVersion}" FontSize="12" Opacity="0.7" Margin="0,3,0,0" TextWrapping="Wrap"
@@ -36,10 +105,10 @@
       </StackPanel>
       <ListBox ItemsSource="{Binding NavItems}" SelectedItem="{Binding Current, Mode=TwoWay}" BorderThickness="0"
                Background="Transparent" AutomationProperties.AutomationId="Navigation" AutomationProperties.Name="Navigation"
-               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled" ItemContainerStyle="{StaticResource NavItem}">
         <ListBox.ItemTemplate>
           <DataTemplate>
-            <StackPanel Orientation="Horizontal" Margin="4,6" AutomationProperties.Name="{Binding Title}">
+            <StackPanel Orientation="Horizontal" AutomationProperties.Name="{Binding Title}">
               <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="16" Width="16"
                          Margin="0,0,12,0" VerticalAlignment="Center" />
               <TextBlock Text="{Binding Title}" FontSize="14" VerticalAlignment="Center" />
