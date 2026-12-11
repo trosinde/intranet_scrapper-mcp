@@ -9,18 +9,35 @@ Windows sign-in, so the AI sees what you can see – and only where you allow it
 > **Download:** [latest release](https://github.com/trosinde/intranet_scrapper-mcp/releases/latest) – setup,
 > portable zip and the manual as PDF.
 
+![Intranet MCP Manager – overview with status, new sites, most used sites and recent activity](docs/manual/images/page-overview.png)
+
 ## What it does
 
 - **Reads pages as Markdown**, lists links, reads PDF, Word, Excel and PowerPoint files, searches a site, takes
   screenshots. Only reads – it never clicks, types or submits anything.
-- **Every site is Allowed, Ask or Blocked.** Rules like `wiki.example.local` or `wiki.example.local/display/HR`; the
-  most specific rule wins. Sites without a rule ask first.
-- **Decide from the log.** Every page an AI opened shows up in the log. Click **Set rule** on a row and choose page,
-  path, site or domain. New sites are collected in one list for one-click decisions.
-- **Approval dialog** with “Allow once”, “Deny”, “Always allow”, “Always block” – nothing is requested from a site
-  before you answer.
 - **Your sign-in, your computer.** Uses the installed Edge with its own profile; Windows sign-in works for intranet
   sites, SharePoint Online needs one visible sign-in. No cloud service, no administrator rights.
+
+### Every site is Allowed, Ask or Blocked
+
+Rules like `wiki.example.local` or `wiki.example.local/display/HR`; the most specific rule wins. Sites without a rule
+ask first and show up under **New sites** for a one-click decision. **Test a URL** shows which rule decides.
+
+![Sites page with the default for sites without a rule, new sites, URL test and the rule table](docs/manual/images/page-sites.png)
+
+### Decide from the log
+
+Every page an AI opened shows up in the log with the rule that decided and the mode that would apply now. Select a
+row and click **Set rule** for the page, a path, the site or the domain.
+
+![Log page with result, deciding rule and Set rule](docs/manual/images/page-log.png)
+
+### Nothing is read before you answer
+
+For a site set to Ask, a dialog (and a toast) asks first: **Allow once**, **Deny**, or remember the answer for the
+page, a path, the site or the domain.
+
+![Approval dialog for a page of jira.example.local](docs/manual/images/approval.png)
 
 ## Install
 

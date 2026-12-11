@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -166,7 +167,8 @@ internal static partial class Program
             PositionX = -20000,
             PositionY = -20000,
             WindowStyle = unchecked((int)0x90000000), // WS_POPUP | WS_VISIBLE
-            ExtendedWindowStyle = 0x00000080, // WS_EX_TOOLWINDOW: not in the taskbar
+            // WS_EX_TOOLWINDOW: not in the taskbar; WS_EX_NOACTIVATE: never active, so no control gets keyboard focus.
+            ExtendedWindowStyle = 0x00000080 | 0x08000000,
         })
         {
             RootVisual = host,
@@ -175,6 +177,8 @@ internal static partial class Program
         await SettleAsync();
         await GrowToContentAsync(source, host, height);
         ReplacePaths(host, tempRoot);
+        // A focused text box shows a blinking caret: the image would depend on the moment it is taken.
+        Keyboard.ClearFocus();
         await SettleAsync();
         Save(Render(host), path);
         source.RootVisual = null;
