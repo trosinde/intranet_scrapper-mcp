@@ -78,16 +78,6 @@
         </Trigger>
       </Style.Triggers>
     </Style>
-    <Style TargetType="DataGridCell" BasedOn="{StaticResource {x:Type DataGridCell}}">
-      <Setter Property="BorderThickness" Value="0" />
-      <Style.Triggers>
-        <Trigger Property="IsSelected" Value="True">
-          <Setter Property="Background" Value="Transparent" />
-          <Setter Property="Foreground" Value="{DynamicResource TextFillColorPrimaryBrush}" />
-          <Setter Property="BorderThickness" Value="0" />
-        </Trigger>
-      </Style.Triggers>
-    </Style>
   </Window.Resources>
 
   <Grid>
