@@ -7,7 +7,7 @@
 ## 2. Documentation
 
 - [x] 2.1 README pictures from `docs/manual/images/`
-- [ ] 2.2 Screenshots re-rendered by `screenshots.yml` on the pull request; check them
+- [x] 2.2 Screenshots re-rendered by `screenshots.yml` on the pull request; check them
 
 ## 3. Close
 
