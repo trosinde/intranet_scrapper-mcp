@@ -168,7 +168,7 @@ internal static partial class Program
             SizeToContent = height is null ? SizeToContent.Height : SizeToContent.Manual,
         };
         await SettleAsync();
-        await GrowToContentAsync(host, height);
+        await GrowToContentAsync(source, host, height);
         ReplacePaths(host, tempRoot);
         await SettleAsync();
         Save(Render(host), path);
@@ -181,7 +181,7 @@ internal static partial class Program
     /// Grows a host of fixed height until no page scrolls any more: the manual shows the whole page, not the part
     /// that fits the window. The log keeps its height; its list scrolls by design and the fixture fills it.
     /// </summary>
-    private static async Task GrowToContentAsync(Border host, double? height)
+    private static async Task GrowToContentAsync(HwndSource source, Border host, double? height)
     {
         if (height is null)
         {
@@ -200,7 +200,9 @@ internal static partial class Program
                 return;
             }
 
+            // The popup clips its content to its own size: let it follow the host's new fixed height.
             host.Height = Math.Ceiling(host.ActualHeight + hidden);
+            source.SizeToContent = SizeToContent.Height;
             await SettleAsync();
         }
     }
