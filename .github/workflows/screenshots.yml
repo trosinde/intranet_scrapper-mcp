@@ -69,6 +69,9 @@ jobs:
 
           Invoke-Render
           $first = Get-Hashes
+          # Keep the first run's images so a difference can be inspected (artifact "screenshots-differ").
+          New-Item -ItemType Directory -Force artifacts/first-run | Out-Null
+          Copy-Item docs/manual/images/*.png artifacts/first-run/
           Invoke-Render
           $second = Get-Hashes
           $diff = Compare-Object $first $second
@@ -76,6 +79,16 @@ jobs:
               $diff | ForEach-Object { Write-Output "::error title=Screenshots differ between two runs::$($_.InputObject)" }
               throw 'The screenshots are not deterministic: time, runner or Edge version leaks into the views.'
           }
+
+      - name: Upload both runs when they differ
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-differ
+          path: |
+            artifacts/first-run/*.png
+            docs/manual/images/*.png
+          if-no-files-found: ignore
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v7
