@@ -38,7 +38,7 @@ VS Code     ─┘   eine Brücke pro Client          │ Tools · Seitenregeln 
 
 Verworfen: ein Browser pro Server-Prozess wie bei AzDO MCP (Profil-Sperre, doppelte Anmeldung) und ein gemeinsamer Edge mit Debugging-Port (offener Port auf localhost).
 
-**Regel für die ganze MCP-Familie (Entscheidung 0009):** Normalfall ist das Standardmodell – der Client startet die Server-Exe selbst, die direkt arbeitet (AzDO, SonarQube, Polarion). Manager mit Brücke gibt es nur bei einer gemeinsamen Ressource, die nur einmal existieren darf: Outlook bei Outlook MCP, Edge-Profil samt Regeln, Freigaben und Log hier beim Intranet MCP.
+**Regel für die ganze MCP-Familie (Entscheidung 0009):** Normalfall ist das Standardmodell – der Client startet die Server-Exe selbst, die direkt arbeitet; der Tray-Manager verwaltet nur Einstellungen und beantwortet Freigaben (AzDO, SonarQube, Polarion). Manager mit Brücke gibt es nur bei einer gemeinsamen Ressource, die nur einmal existieren darf: Outlook bei Outlook MCP, Edge-Profil samt Regeln, Freigaben und Log hier beim Intranet MCP.
 
 ## MCP-Tools
 
