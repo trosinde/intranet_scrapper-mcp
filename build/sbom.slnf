@@ -1,0 +1,9 @@
+{
+  "solution": {
+    "path": "../IntranetMcp.slnx",
+    "projects": [
+      "src/IntranetMcp.Manager/IntranetMcp.Manager.csproj",
+      "src/IntranetMcp.Stdio/IntranetMcp.Stdio.csproj"
+    ]
+  }
+}
