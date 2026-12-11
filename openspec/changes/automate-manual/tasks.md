@@ -19,8 +19,8 @@
 ## 3. PDF in CI
 
 - [x] 3.1 `ci.yml`: `Build-Manual.ps1` without `-SkipPdf`, artifact `manual-pdf`
-- [ ] 3.2 Verify on this PR: artifact `manual-pdf` opens and shows all chapters with images
-- [ ] 3.3 Verify on this PR: a changed label produces a bot commit, CI runs on it, required checks are green on the
+- [x] 3.2 Verify on this PR: artifact `manual-pdf` opens and shows all chapters with images
+- [x] 3.3 Verify on this PR: a changed label produces a bot commit, CI runs on it, required checks are green on the
       new head, a second run makes no commit
 
 ## 4. Docs
