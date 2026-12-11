@@ -69,6 +69,7 @@ Tests of category `Browser` need a real Microsoft Edge and run only locally.
 | `src/IntranetMcp.Browser` | Playwright adapter for the installed Edge (M3) |
 | `src/IntranetMcp.Manager` | `IntranetMcpManager.exe`: WPF tray, pipe server, MCP host, Velopack hooks |
 | `src/IntranetMcp.Stdio` | `IntranetMcp.exe`: stdio ↔ pipe |
+| `src/IntranetMcp.Fake` | in-memory `IBrowser` and test documents; never shipped |
 | `tests/IntranetMcp.Tests` | unit and contract tests (fake browser from M2) |
 | `build/` | release, manual, signature check, repository setup, coverage gate, licence check |
 | `docs/manual/` | user manual (English), shipped as PDF |
