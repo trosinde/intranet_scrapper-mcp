@@ -168,12 +168,57 @@ internal static partial class Program
             SizeToContent = height is null ? SizeToContent.Height : SizeToContent.Manual,
         };
         await SettleAsync();
+        await GrowToContentAsync(host, height);
         ReplacePaths(host, tempRoot);
         await SettleAsync();
         Save(Render(host), path);
         source.RootVisual = null;
         host.Child = null;
         window.Content = content;
+    }
+
+    /// <summary>
+    /// Grows a host of fixed height until no page scrolls any more: the manual shows the whole page, not the part
+    /// that fits the window. The log keeps its height; its list scrolls by design and the fixture fills it.
+    /// </summary>
+    private static async Task GrowToContentAsync(Border host, double? height)
+    {
+        if (height is null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < 5; i++)
+        {
+            var hidden = Descendants(host).OfType<ScrollViewer>()
+                .Where(v => v.VerticalScrollBarVisibility == ScrollBarVisibility.Auto && v.ScrollableHeight > 0.5)
+                .Select(v => v.ScrollableHeight)
+                .DefaultIfEmpty(0)
+                .Max();
+            if (hidden <= 0.5)
+            {
+                return;
+            }
+
+            host.Height = Math.Ceiling(host.ActualHeight + hidden);
+            await SettleAsync();
+        }
+    }
+
+    private static IEnumerable<DependencyObject> Descendants(DependencyObject root)
+    {
+        var stack = new Stack<DependencyObject>();
+        stack.Push(root);
+        while (stack.Count > 0)
+        {
+            var node = stack.Pop();
+            yield return node;
+            var count = node is Visual or System.Windows.Media.Media3D.Visual3D ? VisualTreeHelper.GetChildrenCount(node) : 0;
+            for (var i = 0; i < count; i++)
+            {
+                stack.Push(VisualTreeHelper.GetChild(node, i));
+            }
+        }
     }
 
     /// <summary>Shows placeholder paths instead of the temporary folder of this run (texts only).</summary>
