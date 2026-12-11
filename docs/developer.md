@@ -72,7 +72,7 @@ Browser tests (category `Browser`) start a local HTTP server and a browser with 
 INTRANETMCP_TEST_BROWSER_CHANNEL=chrome dotnet test --project tests/IntranetMcp.Tests --filter-trait "Category=Browser"
 ```
 
-Decisions and alternatives: [`openspec/changes/rebuild-v2/design.md`](../openspec/changes/rebuild-v2/design.md).
+Decisions and alternatives: [`openspec/changes/archive/2026-12-11-rebuild-v2/design.md`](../openspec/changes/archive/2026-12-11-rebuild-v2/design.md).
 
 ## Manager (`src/IntranetMcp.Manager`)
 

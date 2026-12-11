@@ -7,7 +7,8 @@ Template for structure, stack, workflows, release and repository setup: trosinde
 trosinde/polarion-mcp, trosinde/outlook-mcp (architecture as Outlook MCP: manager + stdio bridge).
 
 ## Source of truth
-- OpenSpec change `openspec/changes/rebuild-v2/` (proposal, design D1–D11, specs, milestones in `tasks.md`).
+- Specs in `openspec/specs/`; the v2 rebuild (proposal, design D1–D11, milestones) is archived in
+  `openspec/changes/archive/2026-12-11-rebuild-v2/`.
 - Concept (German, for readers without code): https://claude.ai/artifact/GTeNj3BgUFoFYezmkX6HHD, copy in `docs/konzept/`.
 - UI template: https://claude.ai/artifact/1uwL926XoB5RZ2HKxwdadq – copy and mapping to WPF views in
   `docs/ui-proposal/`. Icons: `docs/ui-proposal/icon/`.

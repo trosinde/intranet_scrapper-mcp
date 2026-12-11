@@ -6,9 +6,8 @@ Let your AI assistant read your intranet – and decide which parts it may see.
 intranet: SharePoint, Confluence, Jira, wikis, document portals. It reads them through Microsoft Edge with your own
 Windows sign-in, so the AI sees what you can see – and only where you allow it.
 
-> **Status:** v2 is being rebuilt (spec-driven, milestones in
-> [`openspec/changes/rebuild-v2/tasks.md`](openspec/changes/rebuild-v2/tasks.md)). The current `main` is a foundation
-> build without tools.
+> **Download:** [latest release](https://github.com/trosinde/intranet_scrapper-mcp/releases/latest) – setup,
+> portable zip and the manual as PDF.
 
 ## What it does
 
