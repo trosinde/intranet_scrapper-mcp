@@ -46,6 +46,6 @@
 
 ## 5. M5 Manual and first release
 
-- [ ] 5.1 Manual `docs/manual/` with completeness test
+- [x] 5.1 Manual `docs/manual/` with completeness test
 - [ ] 5.2 Prerelease `v2.0.0-rc.1` (after asking the owner), then signed `v2.0.0`
 - [ ] 5.3 `openspec archive rebuild-v2`
