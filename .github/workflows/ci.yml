@@ -2,7 +2,8 @@ name: CI
 
 # Same jobs and check names as the other MCP servers (AzDO, SonarQube, Polarion). The ruleset
 # "main protection" (build/Setup-Repository.ps1) requires "Build and test (Windows)" and "OpenSpec validate".
-# Packages (setup, portable zip, manual) are built by release.yml on a tag.
+# Packages (setup, portable zip, release manual) are built by release.yml on a tag; the manual PDF for review is
+# built here as artifact manual-pdf.
 on:
   push:
     branches: [main]
@@ -79,16 +80,24 @@ jobs:
         shell: pwsh
         run: ./build/coverage-gate.ps1 -Results TestResults -Package IntranetMcp.Core -Minimum 80
 
-      # The manual must build on every push and pull request (HTML only, no PDF in CI).
-      - name: Build manual (HTML)
+      # The manual builds on every push and pull request as HTML and PDF (headless Edge of the runner), so the finished
+      # manual can be reviewed before a release (capability packaging, requirement Manual).
+      - name: Build manual (HTML and PDF)
         shell: pwsh
-        run: ./build/Build-Manual.ps1 -SkipPdf -OutputDir artifacts/manual
+        run: ./build/Build-Manual.ps1 -OutputDir artifacts/manual
 
       - name: Upload manual
         uses: actions/upload-artifact@v7
         with:
           name: manual-html
           path: artifacts/manual/*.html
+          if-no-files-found: error
+
+      - name: Upload manual PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: manual-pdf
+          path: artifacts/manual/*.pdf
           if-no-files-found: error
 
       - name: Upload test results

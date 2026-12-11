@@ -104,7 +104,7 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
             .OrderByDescending(g => g.Count()).Take(5)
             .Select(g => new SiteUse(g.Key, g.Count(), g.First().ModeNow(rules) ?? rules.DefaultMode)).ToList();
         var recent = today.Take(8).Select(r => new Activity(
-            r.Time.ToLocalTime().ToString("HH:mm", System.Globalization.CultureInfo.CurrentCulture), r.Client, r.Tool,
+            TimeZoneInfo.ConvertTime(r.Time, _time.LocalTimeZone).ToString("HH:mm", System.Globalization.CultureInfo.CurrentCulture), r.Client, r.Tool,
             r.Site + r.Path, AuditRecord.ResultText(r.Result), ResultTone(r.Result))).ToList();
         _ui.Post(() =>
         {

@@ -174,7 +174,7 @@ internal sealed partial class LogViewModel : ObservableObject, IPage
         var rules = _rules.Current;
         var rows = records.Select(r => new LogRow(
             r,
-            r.Time.ToLocalTime().ToString("g", CultureInfo.CurrentCulture),
+            TimeZoneInfo.ConvertTime(r.Time, _time.LocalTimeZone).ToString("g", CultureInfo.CurrentCulture),
             r.Site + r.Path,
             new Pill(AuditRecord.ResultText(r.Result), OverviewViewModel.ResultTone(r.Result)),
             r.Rule ?? "–",

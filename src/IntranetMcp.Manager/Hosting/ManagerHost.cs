@@ -20,7 +20,7 @@ namespace IntranetMcp.Manager.Hosting;
 /// <summary>Composition root of the manager: stores, access control, browser, tools, MCP over the pipe.</summary>
 internal static class ManagerHost
 {
-    public static IHost Build(string userSid, string? instance, AppPaths paths, Action<IServiceCollection>? addUi = null)
+    public static IHost Build(string userSid, string? instance, AppPaths paths, Action<IServiceCollection>? addUi = null, TimeProvider? clock = null)
     {
         var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
         {
@@ -29,12 +29,13 @@ internal static class ManagerHost
         });
         builder.Services.AddSerilog(Log.Logger);
 
-        var time = TimeProvider.System;
+        var time = clock ?? TimeProvider.System;
         var firstStart = !File.Exists(paths.SettingsFile);
         var environment = new ManagerEnvironment(Environment.ProcessPath ?? throw new InvalidOperationException("Process path unknown."), firstStart);
         builder.Services.AddSingleton(environment);
         builder.Services.AddSingleton(paths);
         builder.Services.AddSingleton(time);
+        builder.Services.AddSingleton(EdgeInstallation.Detect());
 
         var settings = new SettingsStore(paths.SettingsFile, time);
         settings.Load();
@@ -73,6 +74,18 @@ internal static class ManagerHost
 
         addUi?.Invoke(builder.Services);
         return builder.Build();
+    }
+}
+
+/// <summary>The installed Microsoft Edge as the Browser page shows it, for example "Microsoft Edge 140.0.3485.54".</summary>
+internal sealed record EdgeInstallation(string Description)
+{
+    public static EdgeInstallation Detect()
+    {
+        var x86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+        var x64 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        var exe = new[] { x86, x64 }.Select(p => Path.Combine(p, "Microsoft", "Edge", "Application", "msedge.exe")).FirstOrDefault(File.Exists);
+        return new(exe is null ? EdgeBrowser.NotFound : $"Microsoft Edge {System.Diagnostics.FileVersionInfo.GetVersionInfo(exe).ProductVersion}");
     }
 }
 

@@ -19,6 +19,12 @@ internal sealed class Fixture : IAsyncDisposable
 {
     public const string ProgramFolder = @"C:\Users\max.muster\AppData\Local\IntranetMcp\current";
 
+    /// <summary>Shown on the page Browser instead of the runner's Edge, so two runs render the same pixels.</summary>
+    public const string EdgePlaceholder = "Microsoft Edge 140.0.0.0";
+
+    /// <summary>Every run sees the same time; the log, "min ago" and the approval countdown stay the same.</summary>
+    public static TimeProvider Clock { get; } = new FixedClock(new DateTimeOffset(2026, 11, 12, 9, 30, 0, TimeSpan.Zero));
+
     private readonly string _root = Path.Combine(Path.GetTempPath(), "intranetmcp-screenshots", Guid.NewGuid().ToString("N"));
     private IHost? _host;
 
@@ -42,7 +48,8 @@ internal sealed class Fixture : IAsyncDisposable
             Ui.Register(services, app);
             services.AddSingleton(setup);
             services.AddSingleton(new ManagerEnvironment(Path.Combine(ProgramFolder, ProductInfo.ManagerExeName)));
-        });
+            services.AddSingleton(new EdgeInstallation(EdgePlaceholder));
+        }, Clock);
 
         var rules = fx.Services.GetRequiredService<SiteRuleStore>();
         rules.Upsert(new SiteRule(SitePattern.Parse("wiki.example.local"), AccessMode.Allowed, "Team wiki",
@@ -53,7 +60,7 @@ internal sealed class Fixture : IAsyncDisposable
         rules.Upsert(new SiteRule(SitePattern.Parse("hr.example.local"), AccessMode.Blocked, "HR portal"));
 
         var audit = fx.Services.GetRequiredService<SqliteAuditLog>();
-        var now = DateTimeOffset.Now;
+        var now = Clock.GetUtcNow();
         (int Minutes, string Client, string Tool, string Site, string Path, CallResult Result, string? Rule)[] calls =
         [
             (2, "Claude Code", ToolNames.ReadPage, "wiki.example.local", "/display/LAB/Home", CallResult.Ok, "wiki.example.local"),
@@ -115,4 +122,12 @@ internal static class ToolNames
     public const string ReadDocument = Core.Permissions.ToolInfos.ReadDocument;
     public const string Search = Core.Permissions.ToolInfos.Search;
     public const string Screenshot = Core.Permissions.ToolInfos.Screenshot;
+}
+
+/// <summary>A clock that stands still, in UTC; timers run on the real clock.</summary>
+internal sealed class FixedClock(DateTimeOffset now) : TimeProvider
+{
+    public override DateTimeOffset GetUtcNow() => now;
+
+    public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
 }

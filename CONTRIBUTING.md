@@ -21,6 +21,9 @@ the category `Browser` need a real Microsoft Edge and run only locally.
 
 ## What happens next
 
+- If your change touches the Manager, the workflow `Screenshots` may push a commit "Manual: update screenshots" to
+  your branch. Run `git pull` before you push again. Pull requests from forks get no commit; the maintainer takes
+  the images from the artifact.
 - CI runs automatically for your pull request. For brand-new GitHub accounts the maintainer has to
   approve the first run.
 - The pull request is **reviewed only once all required checks are green**
