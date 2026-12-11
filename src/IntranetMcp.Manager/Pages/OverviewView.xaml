@@ -69,7 +69,7 @@
               <DataTemplate>
                 <DockPanel Margin="0,4">
                   <ContentPresenter DockPanel.Dock="Right" Content="{Binding}" ContentTemplate="{StaticResource PillTemplate}" />
-                  <TextBlock DockPanel.Dock="Right" Text="{Binding Calls, StringFormat={}{0} calls}" Style="{StaticResource Hint}" Margin="0,0,12,0" VerticalAlignment="Center" />
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding Calls, Converter={StaticResource Calls}}" Style="{StaticResource Hint}" Margin="0,0,12,0" VerticalAlignment="Center" />
                   <TextBlock Text="{Binding Site}" VerticalAlignment="Center" FontFamily="Cascadia Mono, Consolas" />
                 </DockPanel>
               </DataTemplate>

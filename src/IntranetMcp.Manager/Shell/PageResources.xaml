@@ -6,6 +6,7 @@
   <BooleanToVisibilityConverter x:Key="Visible" />
   <shell:InverseVisibilityConverter x:Key="Hidden" />
   <shell:AnyVisibilityConverter x:Key="Any" />
+  <shell:CallsConverter x:Key="Calls" />
   <shell:ToneBrushConverter x:Key="ToneBrush" />
   <shell:ToneBackgroundConverter x:Key="ToneBackground" />
   <x:Array x:Key="Modes" Type="sites:AccessMode">

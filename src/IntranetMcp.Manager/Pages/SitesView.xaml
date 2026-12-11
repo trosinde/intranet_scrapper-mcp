@@ -73,7 +73,7 @@
                 </StackPanel>
                 <TextBlock VerticalAlignment="Center">
                   <Run Text="{Binding Site, Mode=OneWay}" FontFamily="Cascadia Mono, Consolas" />
-                  <Run Text="{Binding Calls, Mode=OneWay, StringFormat={}· {0} calls ·}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                  <Run Text="·" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /> <Run Text="{Binding Calls, Mode=OneWay, Converter={StaticResource Calls}}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" /> <Run Text="·" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                   <Run Text="{Binding LastCall, Mode=OneWay}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                 </TextBlock>
               </DockPanel>
