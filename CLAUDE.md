@@ -46,9 +46,11 @@ dotnet test --solution IntranetMcp.slnx --filter-not-trait "Category=Browser"
 npx @fission-ai/openspec@1.17.0 validate --all --strict
 pwsh build/Build-Manual.ps1 -SkipPdf
 ```
-On WSL/Linux only Core and tests run: `dotnet test --project tests/IntranetMcp.Tests`. Do not mix the Windows and
-the WSL SDK in the same clone – they overwrite each other's `obj/`.
-Tests of category `Browser` need a real Microsoft Edge and run only locally.
+On WSL/Linux only Core and tests run:
+`dotnet test --project tests/IntranetMcp.Tests --filter-not-trait "Category=Browser"`. Do not mix the Windows and the
+WSL SDK in the same clone – they overwrite each other's `obj/`.
+Tests of category `Browser` need a real Microsoft Edge and run only locally (with Chrome instead:
+`INTRANETMCP_TEST_BROWSER_CHANNEL=chrome`).
 
 ## CI and release
 - `ci.yml`: `Build and test (Windows)` (build, tests, coverage gate Core ≥ 80 %, manual HTML), `OpenSpec validate`,
@@ -66,11 +68,11 @@ Tests of category `Browser` need a real Microsoft Edge and run only locally.
 | Path | What |
 |---|---|
 | `src/IntranetMcp.Core` | net10.0: names, paths, site rules, permissions, approvals, log, tools on `IBrowser` |
-| `src/IntranetMcp.Browser` | Playwright adapter for the installed Edge (M3) |
+| `src/IntranetMcp.Browser` | Playwright adapter for the installed Edge, PDF and Office text |
 | `src/IntranetMcp.Manager` | `IntranetMcpManager.exe`: WPF tray, pipe server, MCP host, Velopack hooks |
 | `src/IntranetMcp.Stdio` | `IntranetMcp.exe`: stdio ↔ pipe |
 | `src/IntranetMcp.Fake` | in-memory `IBrowser` and test documents; never shipped |
-| `tests/IntranetMcp.Tests` | unit and contract tests (fake browser from M2) |
+| `tests/IntranetMcp.Tests` | unit and contract tests (fake browser; Playwright in category `Browser`) |
 | `build/` | release, manual, signature check, repository setup, coverage gate, licence check |
 | `docs/manual/` | user manual (English), shipped as PDF |
 | `docs/ui-proposal/` | UI proposal copy, icons |

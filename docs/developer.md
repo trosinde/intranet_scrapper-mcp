@@ -49,6 +49,26 @@ A tool call: `ToolGate` (pause, blocked tool) → tool → `IBrowser` asks the c
 The contract tests in `tests/IntranetMcp.Tests/BrowserContract.cs` run against the fake; the Playwright browser runs
 the same tests in the category `Browser`.
 
+## Browser (`src/IntranetMcp.Browser`)
+
+| File | What |
+|---|---|
+| `PlaywrightBrowser.cs` | `IBrowser` with Edge: lifecycle (start on first call, idle close, sign-in window, clear profile), tab limit, page timeout, errors |
+| `NavigationTab.cs` | per call: DevTools `Fetch` interception of main-frame documents; asks the guard for every hop, redirects included; reads downloads into memory |
+| `ContentScript.cs` | the only script run in pages: main content by selector or landmarks |
+| `DocumentTextExtractor.cs` | PDF (PdfPig), DOCX, XLSX, PPTX (OpenXml) text, cut at 5 million characters |
+
+Playwright routes are not used for the hop check: they do not see the requests of HTTP redirects. The `Fetch` domain
+pauses each of them, so a redirect to a blocked host is refused before it leaves the browser. Time spent waiting for
+an approval does not count towards the page timeout.
+
+Browser tests (category `Browser`) start a local HTTP server and a browser with a throwaway profile. Without Edge
+(Linux) they run against Google Chrome:
+
+```
+INTRANETMCP_TEST_BROWSER_CHANNEL=chrome dotnet test --project tests/IntranetMcp.Tests --filter-trait "Category=Browser"
+```
+
 Decisions and alternatives: [`openspec/changes/rebuild-v2/design.md`](../openspec/changes/rebuild-v2/design.md).
 
 ## Release

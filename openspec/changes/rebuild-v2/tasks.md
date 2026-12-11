@@ -27,12 +27,12 @@
 
 ## 3. M3 Browser with Playwright
 
-- [ ] 3.1 `PlaywrightBrowser`: Edge channel, persistent profile, headless, idle close, tab limit, timeouts
-- [ ] 3.2 Route-based hop check wired to `NavigationGuard`; sub-resources unchecked
-- [ ] 3.3 Main-content extraction script, ReverseMarkdown, absolute links, content selector per rule
-- [ ] 3.4 Document download in memory, PdfPig and OpenXml text extraction, 50 MB limit
-- [ ] 3.5 Sign-in window flow, auth server allowlist, clear profile
-- [ ] 3.6 Tests category `Browser` (local only) against a local test page and a placeholder intranet
+- [x] 3.1 `PlaywrightBrowser`: Edge channel, persistent profile, headless, idle close, tab limit, timeouts
+- [x] 3.2 Route-based hop check wired to `NavigationGuard`; sub-resources unchecked
+- [x] 3.3 Main-content extraction script, ReverseMarkdown, absolute links, content selector per rule
+- [x] 3.4 Document download in memory, PdfPig and OpenXml text extraction, 50 MB limit
+- [x] 3.5 Sign-in window flow, auth server allowlist, clear profile
+- [x] 3.6 Tests category `Browser` (local only) against a local test page and a placeholder intranet
 
 ## 4. M4 Manager, bridge and UI
 

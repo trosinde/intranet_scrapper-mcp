@@ -51,7 +51,7 @@ the owner decides per site **Allow**, **Ask** or **Block**.
 ## Impact
 
 - New repository content: `src/`, `tests/`, `build/`, `docs/`, `.github/`, `openspec/`.
-- New packages beyond the family baseline: `Microsoft.Playwright`, `UglyToad.PdfPig`, `DocumentFormat.OpenXml`
+- New packages beyond the family baseline: `Microsoft.Playwright`, `PdfPig` (`UglyToad.PdfPig`), `DocumentFormat.OpenXml`
   (design D9) – to be approved by the owner with this change.
 - GitHub: repository hardening in change `harden-repository` (owner, local Claude Code with `gh`).
 
