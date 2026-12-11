@@ -10,10 +10,15 @@
                 AutomationProperties.AutomationId="OverviewPause" />
         <TextBlock Text="Overview" Style="{StaticResource PageTitle}" />
       </DockPanel>
-      <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-        <Ellipse Width="10" Height="10" Margin="0,0,8,0" VerticalAlignment="Center" Fill="{Binding Status.Tone, Converter={StaticResource ToneBrush}}" />
-        <TextBlock Text="{Binding Status.ToolTip}" VerticalAlignment="Center" />
-      </StackPanel>
+      <!-- State as a pill like "MCP server running" in AzDO MCP Manager (change align-ui-with-family). -->
+      <Border Margin="0,8,0,0" CornerRadius="11" MinHeight="22" Padding="9,2" HorizontalAlignment="Left"
+              Background="{Binding Status.Tone, Converter={StaticResource ToneBackground}}"
+              AutomationProperties.AutomationId="OverviewStatus">
+        <StackPanel Orientation="Horizontal">
+          <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center" Fill="{Binding Status.Tone, Converter={StaticResource ToneBrush}}" />
+          <TextBlock Text="{Binding Status.ToolTip}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
 
       <Border Style="{StaticResource Card}" Margin="0,16,0,0" Background="#33E3B100"
               Visibility="{Binding NewSitesText, Converter={StaticResource Any}}">
