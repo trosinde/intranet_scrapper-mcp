@@ -11,7 +11,7 @@ done before the first release.
 - Navigation like AzDO MCP: no product name block above the entries (the window title carries it), selected entry
   with a subtle background and a 3 px accent bar on the left, hover subtle.
 - Tables (Sites, Log): no vertical grid lines, one quiet line between rows, header in small semibold secondary text,
-  selected row in a light accent tint that keeps the text readable, row height 40.
+  selected row in a light accent tint that keeps the text readable.
 - Overview: state as a pill (green / yellow / red with dot) under the title, like "MCP server running" in AzDO MCP.
 - README: overview picture at the top and pictures of Sites, Log and the approval dialog, taken from the manual
   screenshots.
