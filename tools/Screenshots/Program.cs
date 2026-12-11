@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
@@ -38,6 +39,10 @@ internal static partial class Program
         Directory.CreateDirectory(images);
         // A test instance never touches a running Manager (pipe, mutex).
         Environment.SetEnvironmentVariable(Core.InstanceName.EnvironmentVariable, "screenshots");
+
+        // Dates and numbers as in the manual, whatever the runner's region is.
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.GetCultureInfo("en-US");
+        CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en-US");
 
         var app = new App();
         app.InitializeComponent();
@@ -105,7 +110,7 @@ internal static partial class Program
         window.Close();
 
         var prompt = await fx.WaitingApprovalAsync();
-        var dialog = new ApprovalWindow(new ApprovalViewModel(prompt, services.GetRequiredService<ApprovalBroker>(), TimeProvider.System));
+        var dialog = new ApprovalWindow(new ApprovalViewModel(prompt, services.GetRequiredService<ApprovalBroker>(), Fixture.Clock));
         await SettleAsync();
         await RenderDetachedAsync(dialog, 560, null, Path.Combine(images, "approval.png"), fx.Root);
         dialog.CloseSettled();

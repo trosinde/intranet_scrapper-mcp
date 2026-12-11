@@ -1,10 +1,10 @@
-using System.Diagnostics;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IntranetMcp.Browser;
 using IntranetMcp.Core;
 using IntranetMcp.Core.Configuration;
+using IntranetMcp.Manager.Hosting;
 using IntranetMcp.Manager.Shell;
 
 namespace IntranetMcp.Manager.Pages;
@@ -17,20 +17,21 @@ internal sealed partial class BrowserViewModel : ObservableObject, IPage
     private readonly SignInFlow _signIn;
     private readonly AppPaths _paths;
 
-    public BrowserViewModel(StatusService status, PlaywrightBrowser browser, SettingsStore settings, SignInFlow signIn, AppPaths paths)
+    public BrowserViewModel(StatusService status, PlaywrightBrowser browser, SettingsStore settings, SignInFlow signIn, AppPaths paths, EdgeInstallation edge)
     {
         Status = status;
         _browser = browser;
         _settings = settings;
         _signIn = signIn;
         _paths = paths;
+        EdgeVersion = edge.Description;
         status.PropertyChanged += (_, _) => OnPropertyChanged(nameof(SignInState));
         Load();
     }
 
     public StatusService Status { get; }
 
-    public string EdgeVersion { get; } = FindEdgeVersion();
+    public string EdgeVersion { get; }
 
     public string ProfileFolder => _paths.BrowserProfileDirectory;
 
@@ -131,11 +132,4 @@ internal sealed partial class BrowserViewModel : ObservableObject, IPage
     private static List<string> Lines(string text) =>
         [.. text.Split(['\r', '\n', ','], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
 
-    private static string FindEdgeVersion()
-    {
-        var x86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
-        var x64 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
-        var exe = new[] { x86, x64 }.Select(p => Path.Combine(p, "Microsoft", "Edge", "Application", "msedge.exe")).FirstOrDefault(File.Exists);
-        return exe is null ? EdgeBrowser.NotFound : $"Microsoft Edge {FileVersionInfo.GetVersionInfo(exe).ProductVersion}";
-    }
 }

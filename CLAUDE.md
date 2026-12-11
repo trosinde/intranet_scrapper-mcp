@@ -53,8 +53,11 @@ Tests of category `Browser` need a real Microsoft Edge and run only locally (wit
 `INTRANETMCP_TEST_BROWSER_CHANNEL=chrome`).
 
 ## CI and release
-- `ci.yml`: `Build and test (Windows)` (build, tests, coverage gate Core ≥ 80 %, manual HTML), `OpenSpec validate`,
-  `Core tests (Linux) and licences`.
+- `ci.yml`: `Build and test (Windows)` (build, tests, coverage gate Core ≥ 80 %, manual HTML and PDF as artifacts
+  `manual-html`, `manual-pdf`), `OpenSpec validate`, `Core tests (Linux) and licences`.
+- `screenshots.yml`: renders `docs/manual/images/` from the real Manager views, commits changed images to the PR
+  branch as `github-actions[bot]` and starts `ci.yml` on that commit (decision 0008). Pull after such a commit; never
+  commit screenshots by hand.
 - `release.yml`: tag `vX.Y.Z` → `build/Build-Release.ps1` (tests, self-contained publish, signing, Velopack setup,
   portable zip, manual PDF, `SHA256SUMS.txt`), GitHub release. Tags with `-` are prereleases and may be unsigned.
   Tags only after asking the owner.

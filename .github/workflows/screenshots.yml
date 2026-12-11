@@ -1,8 +1,12 @@
 name: Screenshots
 
-# Renders the real Manager views with placeholder data (tools/Screenshots) on a Windows runner and uploads
-# docs/manual/images as artifact "screenshots". Commit the files from the artifact when the UI changed; nothing is
-# committed or published by this workflow.
+# Renders the real Manager views with placeholder data (tools/Screenshots) on a Windows runner into
+# docs/manual/images (capability packaging, requirements "Manual screenshots" and "Deterministic screenshots").
+# - Renders twice and fails if the two runs differ: the images must not depend on time, runner or Edge version.
+# - Pull requests of this repository (and manual runs on a branch other than main): commits changed images to the
+#   branch as github-actions[bot] and then starts ci.yml there. A push with GITHUB_TOKEN starts no workflow, so this
+#   workflow does not run again on its own commit, and the dispatched ci.yml reports the required checks on it.
+# - Fork pull requests and main: upload only (artifact "screenshots").
 on:
   pull_request:
     paths:
@@ -15,22 +19,33 @@ permissions:
   contents: read
 
 concurrency:
-  group: screenshots-${{ github.ref }}
+  group: screenshots-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
 
 env:
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
   DOTNET_NOLOGO: '1'
+  # The branch the images belong to: the PR's head branch, or the branch of a manual run.
+  BRANCH: ${{ github.head_ref || github.ref_name }}
+  # Commit only where the token may write and the branch is not protected.
+  CAN_COMMIT: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'workflow_dispatch' && github.ref_name != 'main') }}
 
 jobs:
   render:
     name: Render screenshots (Windows)
     runs-on: windows-latest
     timeout-minutes: 20
+    permissions:
+      contents: write # commit the images to the branch
+      actions: write  # start ci.yml on the new commit
     steps:
       - uses: actions/checkout@v7
         with:
+          # The branch itself, not the merge commit: the commit lands on the pull request branch.
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ env.BRANCH }}
           fetch-depth: 0 # tags: the footer shows the newest released version
+          persist-credentials: ${{ env.CAN_COMMIT }}
 
       - uses: actions/setup-dotnet@v6
         with:
@@ -41,8 +56,26 @@ jobs:
         run: |
           $version = (git describe --tags --abbrev=0 2>$null) -replace '^v', ''
           if (-not $version) { $version = '0.0.0' }
-          dotnet run -c Release --project tools/Screenshots -p:Version=$version -p:IncludeSourceRevisionInInformationalVersion=false -- .
+          dotnet build -c Release tools/Screenshots -p:Version=$version -p:IncludeSourceRevisionInInformationalVersion=false
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          function Invoke-Render {
+              dotnet run -c Release --no-build --project tools/Screenshots -- .
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          function Get-Hashes {
+              Get-ChildItem docs/manual/images -Filter *.png | Sort-Object Name |
+                  ForEach-Object { '{0} {1}' -f $_.Name, (Get-FileHash $_.FullName -Algorithm SHA256).Hash }
+          }
+
+          Invoke-Render
+          $first = Get-Hashes
+          Invoke-Render
+          $second = Get-Hashes
+          $diff = Compare-Object $first $second
+          if ($diff) {
+              $diff | ForEach-Object { Write-Output "::error title=Screenshots differ between two runs::$($_.InputObject)" }
+              throw 'The screenshots are not deterministic: time, runner or Edge version leaks into the views.'
+          }
 
       - name: Upload screenshots
         uses: actions/upload-artifact@v7
@@ -51,3 +84,35 @@ jobs:
           path: |
             docs/manual/images/*.png
           if-no-files-found: error
+
+      - name: Commit changed screenshots
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $changed = git status --porcelain -- docs/manual/images
+          if (-not $changed) {
+              "No visible change: the committed screenshots are up to date." >> $env:GITHUB_STEP_SUMMARY
+              exit 0
+          }
+          if ($env:CAN_COMMIT -ne 'true') {
+              "Screenshots changed, but this run cannot commit to $env:BRANCH (fork or main). Take them from the artifact ``screenshots``." >> $env:GITHUB_STEP_SUMMARY
+              $changed | ForEach-Object { "- ``$_``" } >> $env:GITHUB_STEP_SUMMARY
+              exit 0
+          }
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/manual/images
+          git commit -m 'Manual: update screenshots'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # No force: if the branch moved meanwhile, the run of the newer commit renders again.
+          git push origin "HEAD:refs/heads/$env:BRANCH"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $sha = git rev-parse --short HEAD
+
+          # The push starts no workflow (GITHUB_TOKEN); ci.yml reports the required checks on the new head.
+          gh workflow run ci.yml --ref $env:BRANCH
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          "Committed updated screenshots as $sha to $env:BRANCH and started ci.yml on it:" >> $env:GITHUB_STEP_SUMMARY
+          $changed | ForEach-Object { "- ``$_``" } >> $env:GITHUB_STEP_SUMMARY
