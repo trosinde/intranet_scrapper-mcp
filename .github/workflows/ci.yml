@@ -121,7 +121,7 @@ jobs:
         run: dotnet build IntranetMcp.slnx -c Release
 
       - name: Core tests
-        run: dotnet test --project tests/IntranetMcp.Tests -c Release --no-build
+        run: dotnet test --project tests/IntranetMcp.Tests -c Release --no-build --filter-not-trait "Category=Browser"
 
       - name: Licence check (no GPL/AGPL)
         run: python3 build/check-licenses.py IntranetMcp.slnx

@@ -1,9 +1,17 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Browser adapter: installed Microsoft Edge driven by Playwright (design D2). Playwright arrives with M3. -->
+  <!-- Browser adapter: installed Microsoft Edge driven by Playwright (design D2), PDF and Office text (design D9). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>IntranetMcp.Browser</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="PdfPig" />
+    <PackageReference Include="DocumentFormat.OpenXml" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="IntranetMcp.Tests" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IntranetMcp.Core\IntranetMcp.Core.csproj" />
   </ItemGroup>

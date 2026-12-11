@@ -9,6 +9,10 @@
     <PackageVersion Include="Microsoft.Data.Sqlite" Version="10.0.15" />
     <!-- HTML to Markdown; brings AngleSharp (MIT), which Core also uses to read links and text of the main content. -->
     <PackageVersion Include="ReverseMarkdown" Version="6.3.0" />
+    <!-- Browser and documents (M3, design D2 and D9): installed Edge through Playwright, PDF text, Office text. -->
+    <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
+    <PackageVersion Include="PdfPig" Version="0.1.16" />
+    <PackageVersion Include="DocumentFormat.OpenXml" Version="3.5.1" />
     <!-- Installer; same version as the vpk tool in dotnet-tools.json and the other MCP servers. -->
     <PackageVersion Include="Velopack" Version="1.2.161" />
     <!-- Manual builder (build/ManualBuilder, not shipped). -->
@@ -18,7 +22,6 @@
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <!--
       Added with the milestones that need them (same versions as Outlook MCP where shared):
-      M3: Microsoft.Playwright, UglyToad.PdfPig, DocumentFormat.OpenXml (new, owner approval with rebuild-v2)
       M4: Microsoft.Extensions.Hosting 10.0.15, Serilog 4.4.0, Serilog.Extensions.Hosting 10.0.0, Serilog.Sinks.File 7.0.0,
           H.NotifyIcon.Wpf 2.4.1, CommunityToolkit.Mvvm 8.4.2, Microsoft.Toolkit.Uwp.Notifications 7.1.3
     -->
