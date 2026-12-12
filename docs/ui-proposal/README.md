@@ -15,8 +15,9 @@ copied here again.
 | `Browser.dc.html` | 5 · Browser: Edge status, sign-in, Windows sign-in hosts, limits, clear profile | `Pages/BrowserView.xaml` | done (M4) |
 | `Tray.dc.html` | 6 · Tray menu and the three icon states | `Tray/TrayMenuWindow.xaml` | done (M4) |
 | `Icon.dc.html` | 7 · App icon at all sizes | `Assets/*.ico` from `icon/` | done (files) |
+| `ClientsTools.dc.html` | 8 · Connect MCP clients: one card per tool with CLI \| Desktop toggle, folded setup prompt; derived from AzDO MCP (https://claude.ai/artifact/BD5muYNthi2RCYJVHckm5G) | `Pages/ClientsView.xaml` | done (change `unify-client-setup`) |
 
-Pages Tools, MCP clients and Settings follow AzDO MCP and Outlook MCP and are not drawn again.
+Pages Tools and Settings follow AzDO MCP and Outlook MCP and are not drawn again.
 
 ## Allowed / Ask / Blocked
 
