@@ -89,6 +89,15 @@ public static class BrowserErrors
     public static IntranetMcpException Unavailable(string detail) =>
         new(ErrorCodes.BrowserUnavailable, $"{detail}. Open Intranet MCP Manager, page Browser.");
 
+    /// <summary>
+    /// The site asks for the Windows sign-in and Edge holds it back. A visible sign-in does not help here: Edge forgets
+    /// what is typed into its sign-in prompt when it closes.
+    /// </summary>
+    public static IntranetMcpException WindowsSignInNotSent(Uri url) =>
+        new(ErrorCodes.SignInNeeded,
+            $"{Sites.HostNames.Display(url)} asks for your Windows sign-in, but Edge does not send it to this site. "
+            + "Check \"Windows sign-in for\" on the page Browser of Intranet MCP Manager.");
+
     public static IntranetMcpException TooManyRedirects(Uri url) =>
         new(ErrorCodes.NavigationFailed, $"Too many redirects for {Sites.HostNames.Display(url)}.");
 }

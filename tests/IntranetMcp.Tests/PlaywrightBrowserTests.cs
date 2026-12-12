@@ -41,6 +41,7 @@ public sealed class PlaywrightBrowserUnitTests
     [Theory]
     [InlineData("net::ERR_NAME_NOT_RESOLVED at https://wiki.example.local/", ErrorCodes.NavigationFailed, "Could not open wiki.example.local: net::ERR_NAME_NOT_RESOLVED.")]
     [InlineData("net::ERR_TOO_MANY_REDIRECTS", ErrorCodes.NavigationFailed, "Too many redirects for wiki.example.local.")]
+    [InlineData("net::ERR_INVALID_AUTH_CREDENTIALS at https://wiki.example.local/", ErrorCodes.SignInNeeded, "wiki.example.local asks for your Windows sign-in, but Edge does not send it to this site. Check \"Windows sign-in for\" on the page Browser of Intranet MCP Manager.")]
     [InlineData("Download is starting", ErrorCodes.UnsupportedContent, "wiki.example.local/a is a file, not a page. Use intranet_read_document.")]
     [InlineData("Target page, context or browser has been closed", ErrorCodes.NavigationFailed, "The browser closed during the call.")]
     [InlineData("something else", ErrorCodes.NavigationFailed, "Could not open wiki.example.local.")]
@@ -170,6 +171,22 @@ public sealed class PlaywrightBrowserTests : IAsyncLifetime
             _web.Browser.OpenAsync(_web.Url("/s"), new OpenOptions(Selector: "##"), new RecordingGuard(), Ct));
 
         Assert.Equal(ErrorCodes.InvalidArgument, error.Code);
+    }
+
+    [Fact]
+    public async Task Windows_sign_in_that_edge_holds_back_is_sign_in_needed()
+    {
+        // The list is not empty and lacks the test server, so Edge sends nothing, whatever the zone of 127.0.0.1 is.
+        _web.Settings.WindowsSignInFor = ["wiki.example.local"];
+        _web.Server.Add("/n", 401, "text/html", "<p>401</p>"u8.ToArray(), headers: new() { ["WWW-Authenticate"] = "Negotiate" });
+
+        var page = await Assert.ThrowsAsync<IntranetMcpException>(() =>
+            _web.Browser.OpenAsync(_web.Url("/n"), new OpenOptions(), new RecordingGuard(), Ct));
+        var file = await Assert.ThrowsAsync<IntranetMcpException>(() =>
+            _web.Browser.DownloadAsync(_web.Url("/n"), BrowserErrors.MaxDocumentBytes, new RecordingGuard(), Ct));
+
+        Assert.Equal(ErrorCodes.SignInNeeded, page.Code);
+        Assert.Equal(ErrorCodes.SignInNeeded, file.Code);
     }
 
     [Fact]

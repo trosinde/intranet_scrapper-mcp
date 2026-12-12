@@ -7,6 +7,9 @@ It answers the open points of the design on a real company laptop: whether Edge,
 profile, signs in by itself with the Windows account – on-prem and SharePoint Online, headless and visible-minimised,
 with and without the Entra host – and whether a company policy or the join state changes that.
 
+**Done on 12 Dec 2026.** Results and the decision are in the `design.md` of the change; the table at the end describes the
+first version of the change, which was dropped.
+
 ## Run (Windows, company network or VPN, no admin rights)
 
 ```

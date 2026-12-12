@@ -274,6 +274,12 @@ public sealed partial class PlaywrightBrowser : IntranetMcp.Core.Browsing.IBrows
             return BrowserErrors.TooManyRedirects(url);
         }
 
+        // Edge has no sign-in it may send: the host is neither in the Windows intranet zone nor in the allowlist.
+        if (message.Contains("ERR_INVALID_AUTH_CREDENTIALS", StringComparison.Ordinal))
+        {
+            return BrowserErrors.WindowsSignInNotSent(url);
+        }
+
         if (message.Contains("Download is starting", StringComparison.Ordinal))
         {
             return NotAPage(url, null);

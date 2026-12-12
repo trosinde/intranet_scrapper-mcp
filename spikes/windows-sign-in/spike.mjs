@@ -89,7 +89,8 @@ async function runVariant(args, target, v) {
       r.status === 401 ? 'HTTP 401 (Windows sign-in not sent or refused)' : `not reached (status ${r.status})`;
     r._console = { final: strip(finalUrl), hops: hops.map(strip) };
   } catch (e) {
-    r.error = String(e.message).split('\n')[0];
+    // Playwright puts the URL into the message; results.json must not contain hosts.
+    r.error = (String(e.message).match(/net::ERR_[A-Z_]+/) ?? [e.name])[0];
     r.outcome = `ERROR: ${r.error}`;
   } finally {
     if (ctx) await ctx.close().catch(() => {});

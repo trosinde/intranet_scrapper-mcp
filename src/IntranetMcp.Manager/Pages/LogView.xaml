@@ -27,6 +27,9 @@
 
     <Border DockPanel.Dock="Bottom" Style="{StaticResource Card}" Margin="0,8,0,0">
       <DockPanel>
+        <Button DockPanel.Dock="Right" Content="Sign in…" Command="{Binding SignInCommand}" Margin="8,0,0,0"
+                ToolTip="For sites with their own user name and password: opens the browser visibly at the selected row"
+                AutomationProperties.AutomationId="LogSignIn" />
         <TextBlock DockPanel.Dock="Left" Text="Set rule" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,12,0" />
         <ComboBox DockPanel.Dock="Left" ItemsSource="{Binding Scopes}" SelectedItem="{Binding Scope}" MinWidth="280" AutomationProperties.Name="Scope">
           <ComboBox.ItemTemplate>

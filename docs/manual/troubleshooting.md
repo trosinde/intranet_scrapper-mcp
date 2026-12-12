@@ -37,9 +37,16 @@ menu or on the Overview.
 |---|---|
 | Sign-in needed for contoso.sharepoint.com – open Intranet MCP Manager and sign in | Tray menu **Sign in…**, sign in in the Edge window, then **Done** in the Manager. Ask the AI again. |
 | Sign-in is in progress. Finish it in the browser window and click Done in Intranet MCP Manager. | Finish the sign-in and click **Done** |
+| wiki.example.local asks for your Windows sign-in, but Edge does not send it to this site. Check "Windows sign-in for" on the page Browser of Intranet MCP Manager. | See below; **Sign in…** does not help here |
 
-A site on your company network asks for a sign-in although you are signed in to Windows: add it to **Windows sign-in
-for** on the page **Browser**, for example `*.example.local`.
+Edge sends your Windows sign-in only to certain sites. On the page **Browser**, look at **Windows sign-in for**:
+
+- **The list is empty:** the site is not in the Windows intranet zone. Ask your IT to add it there, or enter it in the
+  list together with your other intranet sites, for example `*.example.local`.
+- **The list has entries:** only these sites get your Windows sign-in. Add the missing site, or empty the list if your
+  sites are in the Windows intranet zone.
+
+Click **Save**, then **Close browser now**, and ask the AI again.
 
 ### NAVIGATION_FAILED
 

@@ -16,7 +16,8 @@ Edge with your own Windows sign-in, so the AI sees what you can see – and only
 - **Reads pages as Markdown**, lists links, reads PDF, Word, Excel and PowerPoint files, searches a site, takes
   screenshots. Only reads – it never clicks, types or submits anything.
 - **Your sign-in, your computer.** Uses the installed Edge with its own profile; Windows sign-in works for intranet
-  sites, SharePoint Online needs one visible sign-in. No cloud service, no administrator rights.
+  sites and, on many company computers, for SharePoint Online; other sites need one visible sign-in. No cloud service,
+  no administrator rights.
 
 ### Every site is Allowed, Ask or Blocked
 

@@ -1,42 +1,34 @@
-## 0. Spikes (before any product code)
+## 0. Spike
 
-- [ ] 0.1 Owner runs `spikes/windows-sign-in` on the company laptop with one on-prem URL and one SharePoint Online URL
-      (`node spike.mjs --onprem … --spo …`) and pastes `results.json` into the pull request
-- [ ] 0.2 Decide from the result table in `spikes/windows-sign-in/README.md`: headless or visible-minimised (W6),
-      Entra host needed (W5), company policy present (risk); update design, spec and tasks if the result says so
-- [ ] 0.3 Code starts only after 0.2 and the owner's approval
+- [x] 0.1 `spikes/windows-sign-in` on the company laptop with one on-prem URL and one SharePoint Online URL
+- [x] 0.2 Decide from the results (design "Spike results"): no list from the site rules, headless stays
+- [x] 0.3 Owner approved the smaller scope
 
 ## 1. Decision and docs
 
-- [ ] 1.1 `docs/decisions/0012-windows-anmeldung-aus-seitenregeln.md` (German): list from site rules, Entra host, no
-      delegation, restart on change, "Sign in…" as fallback; pointer in 0003
-- [ ] 1.2 Manual (`manager.md`, `getting-started.md`, `troubleshooting.md`), README: Windows sign-in works by itself
-      for sites on Allowed or Ask, including SharePoint Online with Windows sign-in
+- [x] 1.1 `docs/decisions/0012-windows-anmeldung-ueber-intranet-zone.md` (German), pointer in 0003
+- [x] 1.2 Manual (`manager.md`, `getting-started.md`, `troubleshooting.md`), README, concept, changelog
 
-## 2. Core (tests first)
+## 2. Core and adapter (tests first)
 
-- [ ] 2.1 `WindowsSignInList.Build(rules, settings)`: Allowed and Ask hosts, wildcards kept, port and path dropped,
-      Blocked never, fixed blocks never, Entra host always, manual hosts added, sorted and without duplicates
-- [ ] 2.2 `SIGN_IN_NEEDED` text for hosts without a rule (design W2)
-- [ ] 2.3 Coverage Core ≥ 80 %
+- [x] 2.1 `SignInStart`: start URL of a rule and of a log row
+- [x] 2.2 `ERR_INVALID_AUTH_CREDENTIALS` becomes `SIGN_IN_NEEDED`; unit test and browser test (page and download)
 
-## 3. Adapter and manager
+## 3. Manager
 
-- [ ] 3.1 `PlaywrightBrowser`: `--auth-server-allowlist` from `WindowsSignInList`, always set
-- [ ] 3.2 Compare before each navigation, restart when the list changed (design W3); browser test with two lists
-- [ ] 3.3 Row action "Sign in…" on the Sites page and in the Log, start URL from the rule or the logged URL (design W7)
-- [ ] 3.4 Browser page: effective list read-only, field renamed "Also send Windows sign-in to"; screenshots via
-      `screenshots.yml`
+- [x] 3.1 "Sign in…" per rule on the Sites page and for the selected row in the Log
+- [x] 3.2 Browser page: warning at "Windows sign-in for", text of the section "Sign-in"
+- [ ] 3.3 Screenshots via `screenshots.yml`
 
 ## 4. Check on the owner's company laptop
 
-- [ ] 4.1 On-prem site with a rule on Allowed: `intranet_read_page` succeeds headless, no sign-in window
-- [ ] 4.2 SharePoint Online page and document: succeeds headless after "Clear sign-ins and cookies", no sign-in window
-- [ ] 4.3 If 4.2 fails headless but works visible: visible-minimised start (design W6), record in 0012
-- [ ] 4.4 Blocked host and host without a rule get no Windows sign-in (server log or test site with Negotiate)
+- [ ] 4.1 On-prem site through the product, several calls in a row: no sign-in window, no `ERR_UNEXPECTED` (seen in the
+      spike, design "Spike results")
+- [x] 4.2 SharePoint Online through the product's adapter with a fresh profile: no sign-in window
+- [ ] 4.3 "Sign in…" from the Sites page and from the Log opens at the right address
 
 ## 5. Close
 
-- [ ] 5.1 `openspec validate --all --strict`
+- [x] 5.1 `openspec validate --all --strict`
 - [ ] 5.2 Owner: review and merge
 - [ ] 5.3 After the merge: `openspec archive windows-sign-in-from-site-rules`, delete `spikes/windows-sign-in`

@@ -1,67 +1,74 @@
 ## Context
 
-`PlaywrightBrowser.LaunchOptions` passes `--auth-server-allowlist` only when `BrowserSettings.WindowsSignInFor` is
-not empty (default: empty). Without that flag Edge sends Negotiate/NTLM only to hosts in the Windows intranet zone.
-Site rules live in `sites.json` (`site-access` spec); every top-level hop is checked against them before the request
-leaves the browser. The list of sign-in hosts (`SignInHosts`, default `login.microsoftonline.com`,
-`login.windows.net`, `login.live.com`) only says which hosts may be an intermediate hop.
+`PlaywrightBrowser.LaunchOptions` passes `--auth-server-allowlist` only when `BrowserSettings.WindowsSignInFor` is not
+empty (default: empty). Without the flag Edge sends Kerberos/NTLM to the hosts in the Windows intranet zone.
+
+## Spike results (company laptop, 12 Dec 2026)
+
+Domain-joined and Entra-joined, primary refresh token present, none of the checked Edge policies set. On this laptop the
+on-prem domain, the SharePoint tenant and `autologon.microsoftazuread-sso.com` are in the intranet zone.
+
+`spikes/windows-sign-in`, fresh profile per variant:
+
+| Variant | On-prem site | SharePoint Online |
+|---|---|---|
+| A headless, no list (v2.1) | signed in | signed in |
+| B headless, list = host + Entra host | signed in | signed in |
+| C visible minimised, list as B | signed in | signed in |
+| D headless, list = host only | – | signed in |
+
+Additional checks, by hand:
+
+| Check | Result |
+|---|---|
+| On-prem site in the zone, list contains only another host | `ERR_INVALID_AUTH_CREDENTIALS`, 4 of 4 |
+| Local `Negotiate` server, host outside the zone, no list | nothing sent, `ERR_INVALID_AUTH_CREDENTIALS` |
+| The same, host or `*.example.local` in the list | sign-in sent, 200 |
+| The same, another host or a subdomain of a listed host | nothing sent |
+| SharePoint Online through the product's adapter, fresh profile | signed in, 9 of 9 |
+
+Open: when the additional on-prem check was repeated, the on-prem site also failed with `ERR_UNEXPECTED` in 5 of 8
+attempts that should have worked (no list, or the host in the list). The cause is not known; task 4.1 checks it.
 
 ## Decisions
 
-### W1 – The list follows the site rules
+### W1 – The intranet zone stays the normal case
 
-Effective list = hosts of rules on Allowed or Ask ∪ `autologon.microsoftazuread-sso.com` ∪ "Windows sign-in for".
-A rule `host[:port][/path]` contributes `host`; a wildcard rule `*.example.local` contributes `*.example.local`
-(Edge's pattern syntax is the same). Port and path are dropped because the flag works per host. Built in, not
-configurable: hosts of the fixed blocks (loopback, link-local) are never added, even from the manual field.
+The manager builds no list. The company's IT maintains the zone, and it already covers the sites that matter.
 
-Rejected: `*` as in v1 – would send the Windows sign-in to hosts without a rule that a sub-resource points to.
-Rejected: only Allowed – sites on Ask are sites the user wants to use after a confirmation; without the Windows
-sign-in they fail after the confirmation.
+Rejected: list from the site rules (first version of this change). The list replaces the zone, so an intranet site
+without a rule – default Ask, allowed once – and sign-in servers on the way to a page would lose the Windows sign-in.
+Rejected: list from the rules plus the hosts of the zone. The zone also has automatic detection and proxy rules; a copy
+would never be complete.
 
-### W2 – Hosts without a rule
+### W2 – `SIGN_IN_NEEDED` when Edge holds the sign-in back
 
-A site without a rule (default Ask) that the user allows once or for the session gets no Windows sign-in unless Edge
-puts it in the intranet zone. If it then needs a sign-in, the error `SIGN_IN_NEEDED` says: "Set a rule (Allowed or
-Ask) for this site to use your Windows sign-in." "Always allow" in the approval dialog creates a rule, so the next
-navigation already has it (W3).
+`ERR_INVALID_AUTH_CREDENTIALS` means that Edge has no sign-in it may send. The adapter turns it into `SIGN_IN_NEEDED`
+with the text "<site> asks for your Windows sign-in, but Edge does not send it to this site. Check "Windows sign-in for"
+on the page Browser of Intranet MCP Manager."
 
-### W3 – Restart when the list changes
+It does not raise the event `SignInNeeded` (yellow tray, toast with "Sign in…"): the visible window would not help,
+because Edge keeps what is typed into its sign-in prompt only until it closes.
 
-The flag is read only at launch. Before each navigation the adapter compares the effective list with the list it was
-launched with; if they differ it waits for running calls (at most the page timeout), closes the browser and launches it
-with the new list. The waiting call then navigates in the new browser. Cookies stay in the profile.
+### W3 – "Windows sign-in for" warns
+
+The field stays for sites outside the zone. The Browser page says that the list replaces the zone and that the other
+intranet sites have to be listed too. An existing entry is kept as it is.
 
 ### W4 – No delegation
 
-No `--auth-negotiate-delegate-allowlist`. Reading a page does not need the server to act as the user elsewhere.
+No `--auth-negotiate-delegate-allowlist`, as in v2.1. Reading a page does not need the server to act as the user
+elsewhere.
 
-### W5 – Entra seamless SSO
+### W5 – "Sign in…" per site
 
-SharePoint Online and Microsoft 365 with Windows sign-in: the Entra sign-in page asks the browser for a Kerberos ticket
-for `autologon.microsoftazuread-sso.com`. With that host in the list, the sign-in runs without user input on a
-domain-joined computer in the company network. On an Entra-joined computer Edge can also use the Windows account
-directly. Which of the two applies on the owner's laptop and whether either works headless is not known yet – task 4.
+For sites with their own sign-in. Sites page: button in the row, opens `https://<host[:port]><path>/`. Disabled for
+wildcard rules (no single host) and for Blocked (calls never reach the site). Log: button next to "Set rule", opens the
+address of the selected row without its query string, which the log does not keep. Built-in blocked addresses are never
+opened. The cookies stay in the one profile; each site has its own.
 
-### W6 – Headless first, visible-minimised only if needed
-
-Headless stays the default. If the test (task 4) shows that SharePoint Online signs in silently only with a visible
-window, the adapter starts the browser visible and minimised (no taskbar flash, window off the work area), as v1
-did. Decided after the test, recorded in decision 0012.
-
-### W7 – "Sign in…" stays, now per site
-
-For sites that use their own sign-in (other credentials, external or internal) and as a fallback. It is no longer the
-normal way. New: row action "Sign in…" on the Sites page and in the Log opens the window at that site
-(`https://<host><path>/` of the rule or the logged URL), so the owner signs in exactly where the Windows sign-in does
-not fit. The cookies of that site stay in the one profile; other sites are not affected because each site's
-sign-in is its own cookie. Rejected: one profile per site – more disk, more processes, and the manager would need to
-route calls to profiles; cookies per site already give the separation needed for reading.
+Rejected: one profile per site – more disk and processes; cookies per site already separate the sign-ins.
 
 ## Risks
 
-- Company Edge policies (`AuthServerAllowlist`) override the launch flag. Mitigation: the Browser page shows the
-  effective list and, if Edge reports a policy for it, a hint "Your company sets this list". Test on the owner's laptop.
-- Restart costs a few seconds after a rule change. Acceptable; rule changes are rare.
-- More hosts get the Windows sign-in than in v2.1 (by design). Bounded by the site rules; blocked and unknown hosts
-  never get it.
+- A company without a maintained intranet zone has to fill "Windows sign-in for" by hand. The new error text leads there.

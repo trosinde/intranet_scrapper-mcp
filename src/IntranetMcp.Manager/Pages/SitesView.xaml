@@ -110,7 +110,9 @@
             <DataGridTemplateColumn.CellTemplate>
               <DataTemplate>
                 <StackPanel Orientation="Horizontal">
-                  <Button Content="Edit" Command="{Binding DataContext.EditCommand, ElementName=Root}" CommandParameter="{Binding}" />
+                  <Button Content="Sign in…" Command="{Binding DataContext.SignInCommand, ElementName=Root}" CommandParameter="{Binding}"
+                          ToolTip="For sites with their own user name and password: opens the browser visibly at this site" />
+                  <Button Content="Edit" Command="{Binding DataContext.EditCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
                   <Button Content="Delete" Command="{Binding DataContext.DeleteCommand, ElementName=Root}" CommandParameter="{Binding}" Margin="6,0,0,0" />
                 </StackPanel>
               </DataTemplate>
