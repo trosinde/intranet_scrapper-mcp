@@ -1,115 +1,31 @@
-using System.Collections.ObjectModel;
-using System.IO;
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
+using System.Windows;
 using IntranetMcp.Core.Clients;
-using IntranetMcp.Core.Hosting;
+using IntranetMcp.Manager.Hosting;
 using IntranetMcp.Manager.Shell;
+using Microsoft.Win32;
 
 namespace IntranetMcp.Manager.Pages;
 
-/// <summary>One client card.</summary>
-internal sealed record ClientCard(ClientState State, string ExePath, string Snippet, string Prompt, string PromptTarget)
+/// <summary>MCP clients page; everything that needs no WPF is in <see cref="ClientsPage"/> (Core, with tests).</summary>
+internal sealed class ClientsViewModel(ClientSetupService setup, ManagerEnvironment environment) : IPage
 {
-    public string Name => State.Name;
+    public ClientsPage Page { get; } = new(setup, new ClientDialogs(), environment.IsInstalled);
 
-    public bool Moved => State.PointsElsewhere(ExePath);
-
-    public Pill Pill => State.Problem is not null ? new Pill("Config file not readable", Tone.Error)
-        : Moved ? new Pill("Program folder moved – register again", Tone.Attention)
-        : State.IsConfigured ? new Pill("Registered", Tone.Ok)
-        : new Pill("Not registered", Tone.Neutral);
-
-    public string RegisterText => Moved ? "Register again" : State.IsConfigured ? "Register again" : "Register";
-
-    public string Detail => State.Problem ?? State.ConfigPath ?? string.Empty;
+    public void OnShown() => Page.Refresh();
 }
 
-/// <summary>MCP clients page (client-setup spec): detect, register, remove, copy snippet and prompt.</summary>
-internal sealed partial class ClientsViewModel(ClientSetupService setup, StatusService status) : ObservableObject, IPage
+/// <summary>Clipboard, message boxes and folder dialog for the MCP clients page.</summary>
+internal sealed class ClientDialogs : IClientDialogs
 {
-    public ObservableCollection<ClientCard> Cards { get; } = [];
+    public void CopyText(string text) => PageSupport.Copy(text);
 
-    public string ExePath => setup.ExePath;
+    public void ShowInfo(string title, string message) => MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Information);
 
-    public static IReadOnlyList<string> TryIt => ClientSetupService.TryIt;
+    public void ShowError(string title, string message) => MessageBox.Show(message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
 
-    public StatusService Status => status;
-
-    [ObservableProperty]
-    public partial string Message { get; set; } = string.Empty;
-
-    public void OnShown() => Load();
-
-    [RelayCommand]
-    private void Register(ClientCard? card)
+    public string? PickFolder(string title)
     {
-        if (card is null)
-        {
-            return;
-        }
-
-        try
-        {
-            var result = setup.Register(card.State.Kind);
-            Message = $"{card.Name}: registered in {result.Path}" + (result.BackupPath is null ? "." : $"; backup {Path.GetFileName(result.BackupPath)}.") +
-                $" Restart {card.Name} to load the server.";
-        }
-        catch (Exception ex) when (ex is ClientConfigException or IOException or UnauthorizedAccessException)
-        {
-            Message = $"{card.Name}: {ex.Message} The file was not changed.";
-        }
-
-        Load();
-    }
-
-    [RelayCommand]
-    private void Remove(ClientCard? card)
-    {
-        if (card is null || !PageSupport.Confirm($"Remove Intranet MCP from {card.Name}?"))
-        {
-            return;
-        }
-
-        try
-        {
-            var result = setup.RemoveEntry(card.State.Kind);
-            Message = result is null ? $"{card.Name}: nothing to remove." : $"{card.Name}: removed; backup {Path.GetFileName(result.BackupPath)}.";
-        }
-        catch (Exception ex) when (ex is ClientConfigException or IOException or UnauthorizedAccessException)
-        {
-            Message = $"{card.Name}: {ex.Message} The file was not changed.";
-        }
-
-        Load();
-    }
-
-    [RelayCommand]
-    private void CopySnippet(ClientCard? card)
-    {
-        if (card is not null)
-        {
-            PageSupport.Copy(card.Snippet);
-            Message = "Copied.";
-        }
-    }
-
-    [RelayCommand]
-    private void CopyPrompt(ClientCard? card)
-    {
-        if (card is not null)
-        {
-            PageSupport.Copy(card.Prompt);
-            Message = $"Prompt copied. {card.PromptTarget}.";
-        }
-    }
-
-    private void Load()
-    {
-        Cards.Clear();
-        foreach (var state in setup.DetectAll())
-        {
-            Cards.Add(new ClientCard(state, setup.ExePath, setup.Snippet(state.Kind), setup.Prompt(state.Kind), ClientSetupService.PromptTarget(state.Kind)));
-        }
+        var dialog = new OpenFolderDialog { Title = title };
+        return dialog.ShowDialog() == true ? dialog.FolderName : null;
     }
 }

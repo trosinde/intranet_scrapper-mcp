@@ -39,9 +39,14 @@ internal sealed class Fixture : IAsyncDisposable
         var profile = Path.Combine(fx._root, "profile");
         Directory.CreateDirectory(data);
         Directory.CreateDirectory(profile);
-        var setup = new ClientSetupService(new ClientEnvironment(Path.Combine(profile, "Roaming"), profile, Path.Combine(ProgramFolder, ProductInfo.BridgeExeName)));
-        setup.Register(ClientKind.ClaudeCode);
-        setup.Register(ClientKind.VsCode);
+        // Empty search path: whether the runner has a Copilot CLI must not change the picture.
+        var setup = new ClientSetupService(new ClientEnvironment(Path.Combine(profile, "AppData", "Roaming"), profile,
+            Path.Combine(ProgramFolder, ProductInfo.BridgeExeName), LocalAppData: @"C:\Users\max.muster\AppData\Local", SearchPath: ""));
+        setup.WriteEntry(setup.ClaudeCodeConfig, ["mcpServers", ClientSetupService.ServerName], setup.ClaudeDesktopEntry());
+        setup.WriteVsCode();
+        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(profile, ".config", "opencode")).FullName, "opencode.jsonc"),
+            "{ \"mcp\": { \"servers\": {} } }");
+        setup.WriteOpenCode();
 
         fx._host = ManagerHost.Build("S-1-5-21-1000-1000-1000-1001", "screenshots", new AppPaths(data), services =>
         {
