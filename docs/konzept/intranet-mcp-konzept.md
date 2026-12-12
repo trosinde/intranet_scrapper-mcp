@@ -122,8 +122,8 @@ Bei Ask wartet der Aufruf auf eine Antwort, bevor eine Anfrage an die Site geht;
 Playwright steuert den installierten Edge (Kanal `msedge`) mit eigenem, dauerhaftem Profil; im Normalbetrieb unsichtbar, sichtbar nur zum Anmelden.
 
 - **Profil:** `%LOCALAPPDATA%\IntranetMcpData\browser-profile`, getrennt vom eigenen Edge. Kein Browser-Download.
-- **Windows-Anmeldung:** Kerberos/NTLM macht Edge selbst für Sites der Intranet-Zone. Weitere Hosts über «Windows sign-in for» (`--auth-server-allowlist`).
-- **Entra ID (SharePoint Online):** einmal sichtbar anmelden, Cookies bleiben im Profil. «Sign in…» schliesst den unsichtbaren Browser, öffnet dasselbe Profil sichtbar und wartet auf «Done»; Aufrufe warten so lange.
+- **Windows-Anmeldung:** Kerberos/NTLM macht Edge selbst für Sites der Intranet-Zone. «Windows sign-in for» (`--auth-server-allowlist`) ist für Sites ausserhalb der Zone; ein Eintrag dort ersetzt die Zone (Entscheid 0012). Hält Edge die Anmeldung zurück, kommt `SIGN_IN_NEEDED`.
+- **Entra ID (SharePoint Online):** geht auf Firmencomputern oft über das Windows-Konto von selbst, sonst einmal sichtbar anmelden; Cookies bleiben im Profil. «Sign in…» (auch pro Site auf der Sites-Seite und im Log) schliesst den unsichtbaren Browser, öffnet dasselbe Profil sichtbar und wartet auf «Done»; Aufrufe warten so lange.
 - **Start und Ende:** startet beim ersten Aufruf, schliesst nach 10 Minuten ohne Aufruf (1–120 min).
 - **Grenzen:** pro Aufruf ein neuer Tab, max. 4 parallel (1–8), Seiten-Timeout 30 s (5–120 s), Dokumente max. 50 MB.
 - **Zurücksetzen:** «Clear sign-ins and cookies» löscht das Profil nach Rückfrage.

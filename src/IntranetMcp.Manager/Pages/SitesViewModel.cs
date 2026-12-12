@@ -16,6 +16,9 @@ internal sealed partial class RuleRow(SiteRule rule, int calls, DateTimeOffset? 
 {
     public SiteRule Rule { get; } = rule;
 
+    /// <summary>Where "Sign in…" opens; null = nothing to open (wildcard or Blocked).</summary>
+    public Uri? SignInUrl { get; } = SignInStart.For(rule);
+
     public string Pattern => Rule.Pattern.ToString();
 
     public string Label => Rule.Label ?? string.Empty;
@@ -56,9 +59,11 @@ internal sealed partial class SitesViewModel : ObservableObject, IPage
     private readonly SqliteAuditLog _audit;
     private readonly TimeProvider _time;
     private readonly UiDispatcher _ui;
+    private readonly SignInFlow _signIn;
 
-    public SitesViewModel(SiteRuleStore store, SqliteAuditLog audit, TimeProvider time, UiDispatcher ui)
+    public SitesViewModel(SiteRuleStore store, SqliteAuditLog audit, TimeProvider time, UiDispatcher ui, SignInFlow signIn)
     {
+        _signIn = signIn;
         _store = store;
         _audit = audit;
         _time = time;
@@ -153,6 +158,11 @@ internal sealed partial class SitesViewModel : ObservableObject, IPage
             _store.Remove(row.Rule.Pattern);
         }
     }
+
+    private static bool CanSignIn(RuleRow? row) => row?.SignInUrl is not null;
+
+    [RelayCommand(CanExecute = nameof(CanSignIn))]
+    private Task SignInAsync(RuleRow? row) => row?.SignInUrl is { } url ? _signIn.StartAsync(url) : Task.CompletedTask;
 
     [RelayCommand]
     private void Test()

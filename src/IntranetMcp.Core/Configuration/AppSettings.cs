@@ -72,7 +72,10 @@ public sealed class BrowserSettings
     /// <summary>"Show browser while working" for troubleshooting.</summary>
     public bool ShowBrowser { get; set; }
 
-    /// <summary>"Windows sign-in for": host patterns passed to Edge as --auth-server-allowlist.</summary>
+    /// <summary>
+    /// "Windows sign-in for": host patterns passed to Edge as --auth-server-allowlist. Not empty, the list replaces the
+    /// Windows intranet zone instead of adding to it (decision 0012), so it stays empty unless the user fills it.
+    /// </summary>
     public List<string> WindowsSignInFor { get; set; } = [];
 
     /// <summary>Start URL of the sign-in window: the last site that needed sign-in.</summary>

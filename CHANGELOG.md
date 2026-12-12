@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.2.0 – 2026-12-12
+
+- Fixed: on-prem sites with Windows sign-in often failed with `ERR_UNEXPECTED`. Edge now runs without HTTP/2, over which
+  servers do not accept Kerberos and NTLM.
+- Sites that ask for the Windows sign-in and do not get it now fail with `SIGN_IN_NEEDED` and name the setting to check,
+  instead of `NAVIGATION_FAILED … ERR_INVALID_AUTH_CREDENTIALS` (change `windows-sign-in-from-site-rules`).
+- New: **Sign in…** per site on the Sites page and for the selected row in the Log.
+- The Browser page and the manual say that **Windows sign-in for** replaces the Windows intranet zone: with an entry,
+  only the listed sites get the Windows sign-in.
+
 ## 2.1.0 – 2026-12-12
 
 - MCP clients page as in the other MCP managers (change `unify-client-setup`): one card per tool – Claude, GitHub

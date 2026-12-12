@@ -1,0 +1,8 @@
+{
+  "name": "spike-windows-sign-in",
+  "private": true,
+  "description": "Throwaway spike for OpenSpec change windows-sign-in-from-site-rules. Not shipped, not built by CI.",
+  "type": "module",
+  "scripts": { "spike": "node spike.mjs" },
+  "dependencies": { "playwright-core": "1.63.0" }
+}

@@ -72,7 +72,7 @@ Here you decide which sites an AI may read. How rules work is explained in
 | **Add rule** | **Pattern** (for example `wiki.example.local` or `*.example.local/display/HR`), **Mode** and an optional **Label**. Optional: **Search URL** so the AI can search the site, and a **CSS selector** of the main content. **Save rule** stores it. |
 | **Test a URL** | Paste an address and click **Test**: shows the mode and the rule that would decide, for example “Blocked – rule wiki.example.local/display/HR”. Nothing is opened. |
 | **New sites** | Sites clients asked for that have no rule yet. **Allow**, **Ask** or **Block** creates a rule for the whole site; **Dismiss** hides the entry. |
-| **Rules** | All rules with mode, label, whether the site can be searched, calls in 30 days, last call and source: how the rule was made (**manual**, **dialog**, **log**, **new sites** or **import**). Change the mode right in the table; **Edit** and **Delete** per row. |
+| **Rules** | All rules with mode, label, whether the site can be searched, calls in 30 days, last call and source: how the rule was made (**manual**, **dialog**, **log**, **new sites** or **import**). Change the mode right in the table; **Edit** and **Delete** per row. **Sign in…** opens the browser visibly at this site, for sites with their own user name and password; not available for `*.` rules and **Blocked**. |
 | **Import…** / **Export…** | Load or save the rules as a JSON file, for example to share them with colleagues |
 
 ### Log
@@ -88,6 +88,7 @@ apply **now**. Page content and search words are never stored; query strings are
 | **Search** | Finds rows by site, path or tool |
 | **Without rule** | Shows only calls decided by the default |
 | **Set rule** | For the selected rows: choose the scope (page, path, site or domain) and the mode, then **Set rule** |
+| **Sign in…** | Opens the browser visibly at the address of the selected row, for sites with their own user name and password |
 | **Export CSV…** | Saves the filtered rows as a CSV file, for example for Excel |
 | **Clear log…** | Deletes all rows after a confirmation |
 
@@ -107,7 +108,7 @@ browser is invisible, starts with the first call and closes after some idle minu
 | State | **Idle · starts with the next call**, **Running · invisible · n tabs open** or **Microsoft Edge not found**; the Edge version and the profile folder |
 | **Close browser now** | Closes the browser; the next call starts it again |
 | **Sign-in** | Whether you are signed in. **Sign in…** opens the browser visibly at the **Start page** (optional), for example `https://contoso.sharepoint.com`. Sign in, then click **Done**. |
-| **Windows sign-in for** | Sites outside the Windows intranet zone that should get your Windows sign-in (Kerberos/NTLM), one pattern per line, for example `*.example.local`. Ask your IT if you are unsure. |
+| **Windows sign-in for** | Leave it empty if your sites work: Edge then sends your Windows sign-in (Kerberos/NTLM) to all sites in the Windows intranet zone. Only for a site outside that zone enter one pattern per line, for example `*.example.local`. **The list replaces the zone:** once it has an entry, only the sites listed here get your Windows sign-in, so include your other intranet sites too. Ask your IT if you are unsure. |
 | **Sign-in hosts** | Addresses of sign-in pages such as `login.microsoftonline.com`. They may appear while a page loads, but are never returned to the AI. |
 | **Page timeout (5–120 s)** | How long a page may take to load (default 30 s) |
 | **Parallel tabs (1–8)** | How many pages load at the same time (default 4) |

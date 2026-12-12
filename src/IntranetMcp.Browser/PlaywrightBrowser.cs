@@ -17,6 +17,12 @@ namespace IntranetMcp.Browser;
 public sealed partial class PlaywrightBrowser : IntranetMcp.Core.Browsing.IBrowser, IAsyncDisposable
 {
     private static readonly TimeSpan SettleTime = TimeSpan.FromSeconds(3);
+    /// <summary>
+    /// IIS accepts Kerberos and NTLM only over HTTP/1.1. Edge may send the ticket over a second HTTP/2 connection that
+    /// is still open; the server resets it and Edge gives up with ERR_UNEXPECTED (decision 0012).
+    /// </summary>
+    private const string NoHttp2 = "--disable-http2";
+
     private static readonly TimeSpan LaunchTimeout = TimeSpan.FromSeconds(60);
 
     private readonly PlaywrightBrowserOptions _options;
@@ -256,7 +262,9 @@ public sealed partial class PlaywrightBrowser : IntranetMcp.Core.Browsing.IBrows
     {
         Channel = channel,
         Headless = !signIn && !settings.ShowBrowser,
-        Args = settings.WindowsSignInFor.Count > 0 ? [$"--auth-server-allowlist={string.Join(',', settings.WindowsSignInFor)}"] : [],
+        Args = settings.WindowsSignInFor.Count > 0
+            ? [NoHttp2, $"--auth-server-allowlist={string.Join(',', settings.WindowsSignInFor)}"]
+            : [NoHttp2],
         ServiceWorkers = ServiceWorkerPolicy.Block,
         AcceptDownloads = false,
         ViewportSize = signIn ? ViewportSize.NoViewport : new ViewportSize { Width = EdgeBrowser.ViewportWidth, Height = EdgeBrowser.ViewportHeight },
@@ -272,6 +280,12 @@ public sealed partial class PlaywrightBrowser : IntranetMcp.Core.Browsing.IBrows
         if (message.Contains("ERR_TOO_MANY_REDIRECTS", StringComparison.Ordinal))
         {
             return BrowserErrors.TooManyRedirects(url);
+        }
+
+        // Edge has no sign-in it may send: the host is neither in the Windows intranet zone nor in the allowlist.
+        if (message.Contains("ERR_INVALID_AUTH_CREDENTIALS", StringComparison.Ordinal))
+        {
+            return BrowserErrors.WindowsSignInNotSent(url);
         }
 
         if (message.Contains("Download is starting", StringComparison.Ordinal))

@@ -28,10 +28,10 @@ Nothing has been requested from the site yet. Choose:
 
 If you do not answer within 120 seconds, the request is denied.
 
-## 3. Sign in once for SharePoint Online
+## 3. Sign in once if a site asks for it
 
-Sites on your company network usually work at once with your Windows sign-in. SharePoint Online and other Microsoft
-365 sites need one visible sign-in. If the AI reports “Sign-in needed”:
+Sites on your company network usually work at once with your Windows sign-in, and on many company computers SharePoint
+Online does too. Other sites need one visible sign-in. If the AI reports “Sign-in needed”:
 
 1. Click the tray icon, then **Sign in…**.
 2. An Edge window opens. Sign in as usual, including multi-factor authentication.

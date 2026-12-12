@@ -27,10 +27,12 @@ internal sealed partial class LogViewModel : ObservableObject, IPage
     private readonly SiteRuleStore _rules;
     private readonly TimeProvider _time;
     private readonly UiDispatcher _ui;
+    private readonly SignInFlow _signIn;
     private bool _shown;
 
-    public LogViewModel(SqliteAuditLog audit, SiteRuleStore rules, TimeProvider time, UiDispatcher ui)
+    public LogViewModel(SqliteAuditLog audit, SiteRuleStore rules, TimeProvider time, UiDispatcher ui, SignInFlow signIn)
     {
+        _signIn = signIn;
         _audit = audit;
         _rules = rules;
         _time = time;
@@ -72,6 +74,7 @@ internal sealed partial class LogViewModel : ObservableObject, IPage
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Scopes))]
+    [NotifyCanExecuteChangedFor(nameof(SignInCommand))]
     public partial LogRow? Selected { get; set; }
 
     [ObservableProperty]
@@ -127,6 +130,13 @@ internal sealed partial class LogViewModel : ObservableObject, IPage
 
         Message = $"{sites.Count} site rules: {RuleMode}.";
     }
+
+    private bool CanSignIn() => Selected is { } row && SignInStart.For(row.Record) is not null;
+
+    /// <summary>"Sign in…" at the address of the selected row.</summary>
+    [RelayCommand(CanExecute = nameof(CanSignIn))]
+    private Task SignInAsync() =>
+        Selected is { } row && SignInStart.For(row.Record) is { } url ? _signIn.StartAsync(url) : Task.CompletedTask;
 
     [RelayCommand]
     private async Task ExportAsync()
