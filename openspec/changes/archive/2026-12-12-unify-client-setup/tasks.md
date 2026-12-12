@@ -14,7 +14,7 @@
 ## 3. Page
 
 - [x] 3.1 `ClientsPage` with `ToolCard` and `ClientCard`, OpenCode Desktop side, folded prompt (D1, D2, D6). Verify: `ClientSetupFamilyTests.Page_*`
-- [ ] 3.2 `ClientsView.xaml` after the artboard, `ClientsViewModel` with the dialogs. Verify: CI build (Windows), `page-clients.png`
+- [x] 3.2 `ClientsView.xaml` after the artboard, `ClientsViewModel` with the dialogs. Verify: CI build (Windows), `page-clients.png`
 - [x] 3.3 Overview lists all clients (D8). Verify: `ClientSetupFamilyTests.Overview_*`
 
 ## 4. Docs
@@ -22,7 +22,7 @@
 - [x] 4.1 Manual: manager, getting-started, installation, troubleshooting; README; `docs/developer.md`. Verify: `ManualTests`
 - [x] 4.2 `CHANGELOG.md` 2.1.0
 - [x] 4.3 `openspec validate --all --strict`
-- [ ] 4.4 Screenshots re-rendered by `screenshots.yml` on the pull request; check them
+- [x] 4.4 Screenshots re-rendered by `screenshots.yml` on the pull request; check them
 
 ## 5. Owner
 
