@@ -10,7 +10,7 @@ rausgeht. Downloads für `intranet_read_document` werden an der Antwort angehalt
 die Navigation wird danach abgebrochen, es entsteht keine Datei. Wartezeit auf eine Freigabe zählt nicht zum
 Seiten-Timeout.
 
-**Client-Einrichtung.** „Register“ schreibt für alle vier Clients direkt in die Benutzerkonfiguration (Claude Code
+**Client-Einrichtung** (ersetzt durch 0011)**.** „Register“ schreibt für alle vier Clients direkt in die Benutzerkonfiguration (Claude Code
 `~/.claude.json`, Claude Desktop, VS Code `mcp.json`, OpenCode `~/.config/opencode/opencode.json[c]`), jeweils mit
 Sicherungskopie und nur dem Eintrag `intranet`. Anders als Outlook MCP wird für Claude Code nicht die `claude`-CLI
 aufgerufen: die Spezifikation verlangt eine Sicherung, und die CLI macht keine. OpenCode wird unter Windows erkannt;
