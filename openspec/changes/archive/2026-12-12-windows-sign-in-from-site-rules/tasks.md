@@ -25,10 +25,10 @@
 
 - [x] 4.1 On-prem site through the product's adapter, several calls in a row: no sign-in window, no `ERR_UNEXPECTED`
 - [x] 4.2 SharePoint Online through the product's adapter with a fresh profile: no sign-in window
-- [ ] 4.3 "Sign in…" from the Sites page and from the Log opens at the right address
+- [ ] 4.3 "Sign in…" from the Sites page and from the Log opens at the right address (not checked by hand before archiving)
 
 ## 5. Close
 
 - [x] 5.1 `openspec validate --all --strict`
-- [ ] 5.2 Owner: review and merge
-- [ ] 5.3 After the merge: `openspec archive windows-sign-in-from-site-rules`, delete `spikes/windows-sign-in`
+- [x] 5.2 Owner: review and merge
+- [x] 5.3 After the merge: `openspec archive windows-sign-in-from-site-rules`, delete `spikes/windows-sign-in`

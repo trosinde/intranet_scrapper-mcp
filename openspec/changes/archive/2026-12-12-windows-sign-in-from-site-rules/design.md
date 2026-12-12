@@ -8,7 +8,7 @@ empty (default: empty). Without the flag Edge sends Kerberos/NTLM to the hosts i
 Domain-joined and Entra-joined, primary refresh token present, none of the checked Edge policies set. On this laptop the
 on-prem domain, the SharePoint tenant and `autologon.microsoftazuread-sso.com` are in the intranet zone.
 
-`spikes/windows-sign-in`, fresh profile per variant:
+`spikes/windows-sign-in` (deleted after the merge, see the history of PR #16), fresh profile per variant:
 
 | Variant | On-prem site | SharePoint Online |
 |---|---|---|
