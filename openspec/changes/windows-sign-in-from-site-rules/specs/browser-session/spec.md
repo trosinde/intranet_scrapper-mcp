@@ -26,11 +26,16 @@ Integrated Windows authentication SHALL work without user input for sites Edge t
 "Windows sign-in for" SHALL be empty by default and take host patterns that are passed to Edge as
 `--auth-server-allowlist`; the manager SHALL NOT add hosts to it. Because a non-empty list replaces the intranet zone, the
 Browser page SHALL say so. Kerberos delegation SHALL NOT be allowed. If a site asks for the Windows sign-in and Edge does
-not send it, the call SHALL fail with `SIGN_IN_NEEDED` and name the setting.
+not send it, the call SHALL fail with `SIGN_IN_NEEDED` and name the setting. Edge SHALL run without HTTP/2, because servers
+accept Kerberos and NTLM only over HTTP/1.1.
 
 #### Scenario: On-prem wiki
 - **WHEN** `wiki.example.local` uses Kerberos and is in the intranet zone
 - **THEN** `intranet_read_page` succeeds without a sign-in window
+
+#### Scenario: Server offers HTTP/2
+- **WHEN** the server of `wiki.example.local` offers HTTP/2, asks for Kerberos and is called several times in a row
+- **THEN** every call succeeds
 
 #### Scenario: SharePoint Online with the Windows account
 - **WHEN** the company signs in to Microsoft 365 with the Windows account and the profile has no cookies

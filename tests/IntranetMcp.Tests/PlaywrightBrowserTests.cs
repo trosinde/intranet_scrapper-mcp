@@ -23,11 +23,11 @@ public sealed class PlaywrightBrowserUnitTests
         Assert.Equal("msedge", work.Channel);
         Assert.True(work.Headless);
         Assert.False(signIn.Headless);
-        Assert.Equal(["--auth-server-allowlist=*.example.local,wiki.example.local"], work.Args);
+        Assert.Equal(["--disable-http2", "--auth-server-allowlist=*.example.local,wiki.example.local"], work.Args);
         Assert.Equal(Microsoft.Playwright.ServiceWorkerPolicy.Block, work.ServiceWorkers);
         Assert.False(work.AcceptDownloads);
         Assert.Equal(1280, work.ViewportSize!.Width);
-        Assert.Empty(PlaywrightBrowser.LaunchOptions(EdgeBrowser.Channel, new BrowserSettings(), false).Args!);
+        Assert.Equal(["--disable-http2"], PlaywrightBrowser.LaunchOptions(EdgeBrowser.Channel, new BrowserSettings(), false).Args);
         Assert.False(PlaywrightBrowser.LaunchOptions(EdgeBrowser.Channel, new BrowserSettings { ShowBrowser = true }, false).Headless);
     }
 

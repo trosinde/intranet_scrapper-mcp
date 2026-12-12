@@ -15,6 +15,7 @@ What is really missing is smaller:
   tells nobody what to do.
 - "Windows sign-in for" does not say that an entry there switches the intranet zone off.
 - "Sign in…" for a site with its own user name and password needs the address typed on the Browser page.
+- On-prem sites with Kerberos on IIS often fail with `ERR_UNEXPECTED`, because Edge sends the ticket over HTTP/2.
 
 ## What Changes
 
@@ -23,6 +24,7 @@ What is really missing is smaller:
 - A call to a site that asks for the Windows sign-in and does not get it fails with `SIGN_IN_NEEDED` and names the
   setting to check.
 - "Sign in…" can be started per site: in the row of a rule on the Sites page and for the selected row in the Log.
+- Edge runs without HTTP/2, so the Windows sign-in works every time.
 - The manual no longer says that SharePoint Online always needs one visible sign-in.
 
 Dropped from the first version: list from the site rules, Entra host in the list, restart when the list changes, visible

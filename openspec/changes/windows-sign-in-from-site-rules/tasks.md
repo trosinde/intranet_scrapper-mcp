@@ -13,17 +13,17 @@
 
 - [x] 2.1 `SignInStart`: start URL of a rule and of a log row
 - [x] 2.2 `ERR_INVALID_AUTH_CREDENTIALS` becomes `SIGN_IN_NEEDED`; unit test and browser test (page and download)
+- [x] 2.3 Edge without HTTP/2 (design W6)
 
 ## 3. Manager
 
 - [x] 3.1 "Sign in…" per rule on the Sites page and for the selected row in the Log
 - [x] 3.2 Browser page: warning at "Windows sign-in for", text of the section "Sign-in"
-- [ ] 3.3 Screenshots via `screenshots.yml`
+- [x] 3.3 Screenshots via `screenshots.yml`
 
 ## 4. Check on the owner's company laptop
 
-- [ ] 4.1 On-prem site through the product, several calls in a row: no sign-in window, no `ERR_UNEXPECTED` (seen in the
-      spike, design "Spike results")
+- [x] 4.1 On-prem site through the product's adapter, several calls in a row: no sign-in window, no `ERR_UNEXPECTED`
 - [x] 4.2 SharePoint Online through the product's adapter with a fresh profile: no sign-in window
 - [ ] 4.3 "Sign in…" from the Sites page and from the Log opens at the right address
 

@@ -27,8 +27,8 @@ Additional checks, by hand:
 | The same, another host or a subdomain of a listed host | nothing sent |
 | SharePoint Online through the product's adapter, fresh profile | signed in, 9 of 9 |
 
-Open: when the additional on-prem check was repeated, the on-prem site also failed with `ERR_UNEXPECTED` in 5 of 8
-attempts that should have worked (no list, or the host in the list). The cause is not known; task 4.1 checks it.
+The on-prem site also failed with `ERR_UNEXPECTED` in calls that should have worked: through the product's adapter only 3
+of 16 succeeded. Edge's network log shows the cause (W6). With HTTP/2 off, 10 of 10 succeeded.
 
 ## Decisions
 
@@ -69,6 +69,17 @@ opened. The cookies stay in the one profile; each site has its own.
 
 Rejected: one profile per site – more disk and processes; cookies per site already separate the sign-ins.
 
+### W6 – HTTP/2 off
+
+IIS accepts Kerberos and NTLM only over HTTP/1.1. Edge opens a second HTTP/2 connection ahead of time and sometimes sends
+the ticket there; the server resets the stream with `HTTP_1_1_REQUIRED`, Edge cannot create the ticket again and gives up
+with `ERR_UNEXPECTED`. The adapter starts Edge with `--disable-http2`.
+
+Rejected: load the page again after `ERR_UNEXPECTED` – every hop would be checked twice, and a site on Ask would ask
+twice.
+
 ## Risks
+
+- Without HTTP/2 a page with many files may load more slowly. SharePoint Online stays well within the page timeout.
 
 - A company without a maintained intranet zone has to fill "Windows sign-in for" by hand. The new error text leads there.
