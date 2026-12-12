@@ -79,11 +79,49 @@ The AI called a tool with a wrong value, for example an address that is not `htt
 (“Selector '…' not found on the page”). The AI usually corrects itself. For the search, add a **Search URL** to the
 site's rule on the page **Sites**.
 
+## MCP clients
+
+### Not added – the file was not changed
+
+**Cause:** the configuration file of the client is faulty; the side shows **File faulty**. The Manager deliberately does
+not change a faulty file.
+
+**Fix:** correct the file in an editor, or use **Copy prompt** and let the assistant do the setup
+([MCP clients](manager.md#mcp-clients)). If only a Windows message is shown, the file is read-only or open in the client
+– quit the client and try again.
+
+### OpenCode: entry on both levels
+
+> ““intranet” is under “mcp” and under “mcp” → “servers” – keep one”
+
+**Cause:** `opencode.json` has the entry `intranet` twice: directly under `mcp` (OpenCode 1.x) and under `mcp` →
+`servers` (OpenCode 2.x). The OpenCode side shows **check**.
+
+**Fix:** keep the level of your OpenCode version (`opencode --version`) and delete the other entry, or click **Copy
+prompt** and paste it into OpenCode.
+
+### Copilot CLI not found
+
+> “Copilot CLI (“copilot”) not found on PATH – copy the command or write the file.”
+
+**Cause:** the command `copilot` is not on the search path (`PATH`).
+
+**Fix:** **Write to config** writes the entry without the CLI; or click **Copy command** and run it in a terminal where
+`copilot` works.
+
+### Claude Code not found
+
+> “Claude Code CLI (“claude”) not found. Copy the command and run it in a terminal.”
+
+**Cause:** the command `claude` is not on the search path (`PATH`), so **Run** cannot call it.
+
+**Fix:** click **Copy command** and run it in a terminal where `claude` works.
+
 ## Other problems
 
 | Problem | Fix |
 |---|---|
-| The AI client does not list the Intranet MCP tools | Page **MCP clients**: is the client **Registered**? Click **Register again** and restart the client. In Claude Code: `/mcp`. |
+| The AI client does not list the Intranet MCP tools | Page **MCP clients**: does the side show **set up**? If not, add the server again; then restart the client. In Claude Code: `/mcp`. After moving the portable folder, add the server again even if the side shows **set up**. |
 | No tray icon | Start **Intranet MCP Manager** from the Start menu. Check the hidden icons behind **^** next to the clock. |
 | The AI gets nothing and no dialog appears | Tray menu **Show waiting approvals**; check whether access is paused |
 | SmartScreen warns when starting the setup | **More info → Run anyway**; see [Installation](installation.md) |

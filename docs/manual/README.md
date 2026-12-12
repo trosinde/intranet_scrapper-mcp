@@ -1,8 +1,9 @@
 # Intranet MCP – Manual
 
 For users of the Intranet MCP Server (`IntranetMcp.exe`) and the tray app **Intranet MCP Manager**
-(`IntranetMcpManager.exe`). It lets AI assistants such as Claude Code, Claude Desktop, OpenCode and VS Code read pages
-of your intranet – SharePoint, Confluence, Jira, wikis – through Microsoft Edge with your Windows sign-in.
+(`IntranetMcpManager.exe`). It lets AI assistants such as Claude Code, Claude Desktop, GitHub Copilot (CLI or
+VS Code) and OpenCode read pages of your intranet – SharePoint, Confluence, Jira, wikis – through Microsoft Edge with
+your Windows sign-in.
 
 You stay in control: for every site you decide whether an AI may read it – **Allowed**, **Ask** or **Blocked**. Every
 page an AI opens is written to a log you can check. No administrator rights, no cloud service; pages are only read,
@@ -12,7 +13,7 @@ never changed.
 
 | Chapter | Contents |
 |---|---|
-| [Installation](installation.md) | Requirements, setup or portable zip, register in Claude Code and other clients, update, uninstall |
+| [Installation](installation.md) | Requirements, setup or portable zip, add to Claude Code and other clients, update, uninstall |
 | [Getting started](getting-started.md) | The first ten minutes: first question to the AI, first approval, first rules |
 | [Intranet MCP Manager](manager.md) | Tray icon and menu, main window with all pages |
 | [Sites and approvals](sites-and-approvals.md) | How site rules work, the approval dialog, deciding from the log, pausing |

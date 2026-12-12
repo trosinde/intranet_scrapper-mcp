@@ -9,8 +9,8 @@ Give your AI assistant a link and a task, for example:
 
 > Summarize https://wiki.example.local/display/LAB/Home.
 
-The AI calls the tool `intranet_read_page`. The page **MCP clients** in the Manager has more example prompts under
-**Try it**.
+The AI calls the tool `intranet_read_page`. The page **MCP clients** in the Manager shows this test question on every side;
+if the client does not know the server yet, set it up there first ([MCP clients](manager.md#mcp-clients)).
 
 ## 2. Answer the first approval
 

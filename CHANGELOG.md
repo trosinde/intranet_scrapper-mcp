@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 2.1.0 – 2026-12-12
+
+- MCP clients page as in the other MCP managers (change `unify-client-setup`): one card per tool – Claude, GitHub
+  Copilot, OpenCode – with a toggle between command-line and desktop variant and a status dot on each half; folded setup
+  prompt (**Show prompt**, **Copy prompt**); test question on every side instead of the list "Try it".
+- New: GitHub Copilot CLI, OpenCode in WSL (entry and prompt with the `/mnt/c/…` path), VS Code workspace file.
+- OpenCode 1.x and 2.x: the entry goes to the level the file already uses (`mcp` or `mcp` → `servers`); "check" when it
+  is on both.
+- Overview lists all supported clients with "active", "set up" or "not set up".
+- Changed: Claude Code is added with "Run" (`claude mcp add`). "Register", "Remove", "Copy configuration" and the state
+  "Program folder moved" are gone; the manual says how to remove an entry.
+
+## 2.0.0 – 2026-12-11
+
 - Foundation of v2: repository files, CI, release and signing scripts, repository setup, solution skeleton,
   OpenSpec change `rebuild-v2` with all capabilities, UI proposal and icons.
 - Core (M2): site rules with most-specific match, default and built-in blocks; `sites.json` with import and export;

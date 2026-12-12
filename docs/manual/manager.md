@@ -55,7 +55,7 @@ The footer at the bottom left shows the kind of installation (user installation 
 | **Calls today** | Tool calls of all clients today |
 | **Waiting approvals** | Approvals that wait for your answer |
 | **Blocked or denied today** | Calls that were blocked by a rule, denied by you or timed out |
-| **Active clients** | Names of the connected AI clients |
+| **Clients** | The connected AI clients, and all supported clients with **active**, **set up** or **not set up**. **Connect** opens the page [MCP clients](#mcp-clients). |
 | **Most used sites (30 days)** | Sites with the most calls and their current mode |
 | **Recent activity** | The last calls with their result; **Open Log** shows all |
 
@@ -133,18 +133,110 @@ disagree, the stricter one wins: a tool on **Ask** asks even on an **Allowed** s
 
 ### MCP clients
 
-![Page MCP clients: register, remove, copy configuration or setup prompt](images/page-clients.png)
+For your AI assistant to read intranet pages, it must know the server. This page adds it with one click or provides a
+prompt with which the assistant sets itself up.
 
-| Element | What it does |
+![Page MCP clients: one card per tool with a toggle between command line and desktop](images/page-clients.png)
+
+The entry is the same for all clients:
+
+| Item | Value |
 |---|---|
-| State | **Registered** or **Not registered**, and the configuration file of the client |
-| **Register** / **Register again** | Writes the entry `intranet` into the client's configuration. A backup is made first; other entries stay. |
-| **Remove** | Takes the entry `intranet` out again |
-| **Copy configuration** | Copies the entry, to paste it into the configuration by hand |
-| **Copy setup prompt** | Copies a prompt that asks the AI in that client to set itself up |
-| **Try it** | Example questions to start with |
+| Server name | `intranet` |
+| Program | `%LOCALAPPDATA%\IntranetMcp\current\IntranetMcp.exe` (written out in the entry). For the portable version, the path in the extracted folder. For OpenCode in WSL, the same path as `/mnt/c/…`. |
+| Argument | `--stdio` |
 
-Restart the client after registering.
+The entry contains no sign-in data and no intranet address. Sign-ins stay in the browser profile of your user account,
+never in a client configuration. At the top of the page, **Program** shows the path to the server with **Copy path**.
+The path stays the same after updates; for the portable version it changes when you move the folder – then add the
+server again.
+
+#### One card per tool
+
+Each card has a toggle at the top right between the command-line and the desktop variant; it starts on the command-line
+side. A dot on each half of the toggle shows the status of that side, so you see both without switching.
+
+| Tool | CLI | Desktop |
+|---|---|---|
+| Claude | Claude Code | Claude Desktop |
+| GitHub Copilot | Copilot CLI | VS Code |
+| OpenCode | OpenCode | OpenCode Desktop |
+
+A side shows its name, **CLI** or **Desktop**, the status, where the entry is written, the entry itself, the buttons,
+the section **Setup prompt** and the test question.
+
+#### Status
+
+| Status | Meaning |
+|---|---|
+| **set up** | The client has an entry for `IntranetMcp.exe`. For OpenCode with the detected format: **set up · format 1.x** or **set up · format 2.x**. |
+| **not set up** | No entry yet |
+| **check** (yellow) | OpenCode only: the entry `intranet` is under `mcp` and under `mcp` → `servers`. Keep one; see [Troubleshooting](troubleshooting.md). |
+| **File faulty** (red) | The configuration file of the client is not valid JSON. The Manager then writes nothing into it. |
+| **copy to set up** | OpenCode in WSL: the Manager cannot see or write the file in WSL; copy the entry or the prompt. |
+| **uses OpenCode config** | OpenCode Desktop: green when OpenCode is set up |
+
+If the Copilot CLI is not on the PATH, the Copilot CLI side says “Copilot CLI (“copilot”) not found on PATH – copy the
+command or write the file.” Writing the file still works.
+
+#### One-click setup
+
+| Side | Button | What happens |
+|---|---|---|
+| Claude Code | **Run** | Runs `claude mcp add --scope user intranet -- "<path>\IntranetMcp.exe" --stdio` if the Claude Code CLI is found. Otherwise it shows “Claude Code CLI (“claude”) not found. Copy the command and run it in a terminal.” |
+| Claude Code | **Copy command** | Copies the same command to the clipboard. Run it in a terminal. |
+| Claude Desktop | **Write to config** | Adds the server under `mcpServers` in `%APPDATA%\Claude\claude_desktop_config.json` |
+| Copilot CLI | **Write to config** | Adds the server under `mcpServers` in `%USERPROFILE%\.copilot\mcp-config.json` |
+| Copilot CLI | **Copy command** | Copies `copilot mcp add intranet -- "<path>\IntranetMcp.exe" --stdio` to the clipboard |
+| VS Code | **User mcp.json** | Adds the server under `servers` in `%APPDATA%\Code\User\mcp.json`, so it applies to all workspaces |
+| VS Code | **Workspace .vscode/mcp.json …** | Asks for a workspace folder and adds the server to its `.vscode\mcp.json` |
+| OpenCode (Windows) | **Write to config** | Adds the server to `%USERPROFILE%\.config\opencode\opencode.jsonc` (or `opencode.json`): directly under `mcp` for OpenCode 1.x, under `mcp` → `servers` for 2.x – the Manager takes the format the file already uses; a new file gets 1.x. Comments in the file are kept. |
+| OpenCode (Windows, WSL) | **Copy JSON** | Copies the entry. With **OpenCode runs in: WSL** it uses the `/mnt/c/…` path. |
+| OpenCode Desktop | **Copy config path** | OpenCode Desktop has no configuration of its own: it uses the configuration of the OpenCode server it connects to (Windows or WSL). |
+
+When writing to a file:
+
+- The Manager only changes its own entry `intranet`. Other servers and settings stay unchanged and are never moved.
+- It first makes a backup next to the file: `<file>.intranet-mcp-backup-<YYYYMMDDhhmmss>`.
+- It then reports **Added** with the path of the file and of the backup. If it cannot write, it reports **Not added**
+  with the reason.
+
+Then restart the client so it loads the server.
+
+To remove the server from a client, delete the entry `intranet` from its configuration file; for Claude Code run
+`claude mcp remove --scope user intranet`.
+
+#### Setup prompt
+
+Each side with an entry has the section **Setup prompt**. The text is folded; **Show prompt** unfolds it, **Hide
+prompt** folds it again. **Copy prompt** copies the full text in both states. Paste it into the assistant; the assistant
+then sets up the server itself. This helps if you want to follow the entry or if a file was edited by hand.
+
+| Side | Where to paste | What the prompt asks for |
+|---|---|---|
+| Claude Code | “Paste into Claude Code” | Run the command `claude mcp add …`, remove an existing entry first, check the result with `claude mcp list` |
+| Claude Desktop | “for an assistant with file access (e.g. Claude Code)” | Edit `claude_desktop_config.json`, add or replace the entry under `mcpServers`, then restart Claude Desktop |
+| Copilot CLI | “Paste into Copilot CLI” | Run `copilot mcp add …`, replace an existing entry in `~/.copilot/mcp-config.json`, check the result with `copilot mcp list` |
+| VS Code | “Paste into Copilot Chat in agent mode” | Add or replace the entry under `servers` in the user file `mcp.json`, then open “MCP: List Servers” in VS Code and start `intranet` |
+| OpenCode | “Paste into OpenCode” | Run `opencode --version` first, then add or replace the entry directly under `mcp` (1.x) or under `mcp` → `servers` (2.x), move no other servers, then restart OpenCode. With WSL the prompt names `~/.config/opencode/opencode.json` and the `/mnt/c/…` path. |
+
+The prompts for editing a file ask the assistant to back it up first, change nothing else (no tokens, headers or other
+servers either) and keep the JSON valid. No prompt contains sign-in data or an intranet address, so you can pass them on
+safely.
+
+#### Test question
+
+After restarting the client, check the setup with the test question shown on each side. Replace the address with a page
+of your intranet:
+
+> Summarize https://wiki.example.local/display/LAB/Home.
+
+If there is no answer:
+
+- Was the client really restarted? Many clients load their servers only at start.
+- Does the side show **set up**? If not, add it again.
+- Is an approval waiting? A site without a rule asks first.
+- Does the call appear in the **Log**? More causes are in [Troubleshooting](troubleshooting.md).
 
 ### Settings
 

@@ -7,7 +7,8 @@
 - **Microsoft Edge**, which comes with Windows. Intranet MCP uses it with a profile of its own; your own Edge, its
   tabs, favourites and passwords stay untouched.
 - No .NET installation needed: the program brings its own runtime.
-- An MCP client, for example Claude Code, Claude Desktop, OpenCode or VS Code with GitHub Copilot.
+- An MCP client: Claude Code, Claude Desktop, GitHub Copilot CLI, VS Code with GitHub Copilot, or OpenCode (1.x and 2.x,
+  also in WSL).
 
 ## Download
 
@@ -38,36 +39,37 @@ The hash must match the line in `SHA256SUMS.txt`.
 1. Start `IntranetMcp-win-Setup.exe`. It installs without asking for administrator rights and starts the Manager.
 2. The tray icon appears in the notification area at the bottom right of the screen. If you do not see it, click
    the small arrow **^** next to the clock.
-3. Register Intranet MCP in your MCP client (next section).
+3. Add Intranet MCP to your MCP client (next section).
 
 ## Use the portable zip
 
 1. Extract the zip into a folder of your choice, for example `C:\Tools\IntranetMcp`.
 2. Start `IntranetMcpManager.exe` once.
-3. Register Intranet MCP in your MCP client. The Manager uses the path of that folder.
+3. Add Intranet MCP to your MCP client. The Manager uses the path of that folder.
 
-If you move the folder later, register the clients again (page **MCP clients**, **Register again**) and switch
+If you move the folder later, add the server to your clients again (page **MCP clients**) and switch
 **Start with Windows** off and on, so both point to the new folder.
 
-## Register in MCP clients
+## Add to MCP clients
 
-![Page MCP clients: Claude Code and VS Code registered, Claude Desktop and OpenCode not yet](images/page-clients.png)
-
-The easy way:
+![Page MCP clients: one card each for Claude, GitHub Copilot and OpenCode](images/page-clients.png)
 
 1. Open the Manager: click the tray icon, then **Open Intranet MCP Manager**.
-2. Go to the page **MCP clients**.
-3. Click **Register** next to your client. The Manager makes a backup of the client's configuration file first and
-   only adds its own entry `intranet`; other entries stay as they are.
+2. Go to the page **MCP clients** and find the card of your tool. Pick the command-line or the desktop variant at the top
+   right of the card.
+3. Click **Run** (Claude Code), **Write to config** (Claude Desktop, Copilot CLI, OpenCode) or **User mcp.json** (VS
+   Code). Or click **Copy prompt** and paste the prompt into the assistant; it then sets up the server itself.
+   When the Manager writes a file, it makes a backup first and only changes its own entry `intranet`.
 4. Restart the client. In Claude Code, `/mcp` lists **intranet** with its tools.
 
-The manual way, for clients the Manager does not know or for OpenCode in WSL: click **Copy configuration** and paste
-the entry into the client's configuration, or **Copy setup prompt** and give the prompt to the AI in that client. For
-Claude Code on the command line:
+For OpenCode in WSL choose **OpenCode runs in: WSL** and copy the entry or the prompt; the Manager cannot write into WSL.
+For Claude Code on the command line:
 
 ```
 claude mcp add --scope user intranet -- "%LOCALAPPDATA%\IntranetMcp\current\IntranetMcp.exe" --stdio
 ```
+
+All buttons and states are described in [MCP clients](manager.md#mcp-clients).
 
 The client always starts `IntranetMcp.exe`. It starts the Manager by itself if the Manager is not running.
 
@@ -85,4 +87,5 @@ Rules, log and browser sign-ins are kept in `%LOCALAPPDATA%\IntranetMcpData\` an
 - **Portable zip:** switch **Start with Windows** off, quit the Manager, delete the folder.
 
 Your data folder `%LOCALAPPDATA%\IntranetMcpData\` stays in both cases. Delete it as well if you want to remove rules,
-log and sign-ins. Remove the entry `intranet` from your clients first: page **MCP clients**, **Remove**.
+log and sign-ins. Also remove the entry `intranet` from your clients: delete it from the
+client's configuration file, or run `claude mcp remove --scope user intranet` for Claude Code.
