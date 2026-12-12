@@ -42,7 +42,7 @@ Core (`src/IntranetMcp.Core`, no Windows or Playwright dependency):
 | `Browsing/` | `IBrowser` contract; implementations in `IntranetMcp.Browser` (Playwright) and `IntranetMcp.Fake` (tests) |
 | `Content/` | Markdown/text/links of the main content, paging, document detection |
 | `Bridge/` | `ManagerConnector` (start on demand, 15 s), `StreamRelay`, `UnavailableResponder` |
-| `Clients/` | `ClientSetupService` (register with backup), `JsoncEditor` |
+| `Clients/` | `ClientSetupService` (detect, write with backup, prompts), `ClientsPage` with `ToolCard` and `ClientCard` (page **MCP clients** without WPF, same as in AzDO MCP), `JsoncEditor` |
 | `Autostart/` | `AutostartManager` (HKCU Run value) |
 | `Tools/` | the seven tools, `ToolGate` (one log record per call), `ToolCatalog` (blocked tools not listed) |
 | `Hosting/` | `McpSession`, `ToolRegistry` |

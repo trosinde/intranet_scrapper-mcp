@@ -75,59 +75,6 @@ public static class JsoncEditor
         return Set(text, root, path, 0, value, indentLevel: 1);
     }
 
-    /// <summary>Removes root.path[0].path[1]...; returns the text unchanged when the property is missing.</summary>
-    public static string RemoveProperty(string text, IReadOnlyList<string> path)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        ArgumentNullException.ThrowIfNull(path);
-        if (Parse(text) is not JsonObject)
-        {
-            throw new ClientConfigException("The file contains no JSON object.");
-        }
-
-        var scanner = new Scanner(text);
-        var start = scanner.SkipToValue(0);
-        for (var depth = 0; ; depth++)
-        {
-            var member = scanner.ReadObjectMembers(start, out _).FirstOrDefault(m => m.Name == path[depth]);
-            if (member is null)
-            {
-                return text;
-            }
-
-            if (depth < path.Count - 1)
-            {
-                if (text[member.ValueStart] != '{')
-                {
-                    return text;
-                }
-
-                start = member.ValueStart;
-                continue;
-            }
-
-            var after = member.ValueEnd;
-            while (after < text.Length && char.IsWhiteSpace(text[after]))
-            {
-                after++;
-            }
-
-            var before = member.NameStart - 1;
-            while (before >= 0 && char.IsWhiteSpace(text[before]))
-            {
-                before--;
-            }
-
-            var result = after < text.Length && text[after] == ','
-                ? text[..(before + 1)] + text[(after + 1)..]
-                : text[before] == ','
-                    ? text[..before] + text[member.ValueEnd..]
-                    : text[..(before + 1)] + text[member.ValueEnd..];
-            Parse(result);
-            return result;
-        }
-    }
-
     private static string Set(string text, int objectStart, IReadOnlyList<string> path, int depth, JsonNode value, int indentLevel)
     {
         var scanner = new Scanner(text);

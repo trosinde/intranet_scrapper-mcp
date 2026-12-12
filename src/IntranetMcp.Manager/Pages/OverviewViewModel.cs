@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IntranetMcp.Core.Access;
 using IntranetMcp.Core.Audit;
+using IntranetMcp.Core.Clients;
 using IntranetMcp.Core.Hosting;
 using IntranetMcp.Core.Sites;
 using IntranetMcp.Manager.Platform;
@@ -29,16 +30,18 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
     private readonly SiteRuleStore _rules;
     private readonly AccessController _access;
     private readonly TimeProvider _time;
+    private readonly ClientSetupService _clients;
     private readonly UiDispatcher _ui;
     private readonly Lazy<IWindowService> _windows;
 
     public OverviewViewModel(StatusService status, SqliteAuditLog audit, SiteRuleStore rules, AccessController access,
-        TimeProvider time, UiDispatcher ui, Lazy<IWindowService> windows)
+        ClientSetupService clients, TimeProvider time, UiDispatcher ui, Lazy<IWindowService> windows)
     {
         Status = status;
         _audit = audit;
         _rules = rules;
         _access = access;
+        _clients = clients;
         _time = time;
         _ui = ui;
         _windows = windows;
@@ -46,6 +49,7 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
         {
             OnPropertyChanged(nameof(PauseText));
             OnPropertyChanged(nameof(NewSitesText));
+            OnPropertyChanged(nameof(Clients));
         };
         audit.Changed += (_, _) => _ = LoadAsync();
     }
@@ -55,6 +59,12 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
     public ObservableCollection<SiteUse> TopSites { get; } = [];
 
     public ObservableCollection<Activity> Recent { get; } = [];
+
+    /// <summary>What the client files say; read when the page is shown.</summary>
+    private IReadOnlyList<ClientState> _clientStates = [];
+
+    /// <summary>All supported clients with "active", "set up" or "not set up".</summary>
+    public IReadOnlyList<ClientRow> Clients => ClientRow.List(_clientStates, Status.Facts.Clients);
 
     [ObservableProperty]
     public partial int CallsToday { get; set; }
@@ -72,7 +82,12 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
         var n => $"{n} new sites – decide",
     };
 
-    public void OnShown() => _ = LoadAsync();
+    public void OnShown()
+    {
+        _clientStates = _clients.DetectAll();
+        OnPropertyChanged(nameof(Clients));
+        _ = LoadAsync();
+    }
 
     [RelayCommand]
     private void TogglePause()
@@ -89,6 +104,9 @@ internal sealed partial class OverviewViewModel : ObservableObject, IPage
 
     [RelayCommand]
     private void DecideNewSites() => _windows.Value.Show(PageKey.Sites);
+
+    [RelayCommand]
+    private void ConnectClients() => _windows.Value.Show(PageKey.Clients);
 
     [RelayCommand]
     private void OpenLog() => _windows.Value.Show(PageKey.Log);

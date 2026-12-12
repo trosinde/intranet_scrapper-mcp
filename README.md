@@ -2,9 +2,9 @@
 
 Let your AI assistant read your intranet – and decide which parts it may see.
 
-**Intranet MCP** connects MCP clients such as Claude Code, Claude Desktop, OpenCode and VS Code with the pages of your
-intranet: SharePoint, Confluence, Jira, wikis, document portals. It reads them through Microsoft Edge with your own
-Windows sign-in, so the AI sees what you can see – and only where you allow it.
+**Intranet MCP** connects MCP clients such as Claude Code, Claude Desktop, GitHub Copilot (CLI or VS Code) and OpenCode
+with the pages of your intranet: SharePoint, Confluence, Jira, wikis, document portals. It reads them through Microsoft
+Edge with your own Windows sign-in, so the AI sees what you can see – and only where you allow it.
 
 > **Download:** [latest release](https://github.com/trosinde/intranet_scrapper-mcp/releases/latest) – setup,
 > portable zip and the manual as PDF.
@@ -39,10 +39,18 @@ page, a path, the site or the domain.
 
 ![Approval dialog for a page of jira.example.local](docs/manual/images/approval.png)
 
+### One click for your assistant
+
+The page **MCP clients** adds the server to Claude Code, Claude Desktop, GitHub Copilot CLI, VS Code or OpenCode (1.x and
+2.x) with one click – without editing JSON by hand. Or copy a ready prompt, and the assistant sets up the server itself,
+also for OpenCode in WSL.
+
+![Page MCP clients with one card each for Claude, GitHub Copilot and OpenCode, a toggle between command-line and desktop variant and their setup status](docs/manual/images/page-clients.png)
+
 ## Install
 
 Download `IntranetMcp-win-Setup.exe` (or the portable zip) from the
-[releases](https://github.com/trosinde/intranet_scrapper-mcp/releases), start it, then register Intranet MCP in your
+[releases](https://github.com/trosinde/intranet_scrapper-mcp/releases), start it, then add Intranet MCP to your
 MCP client from the page **MCP clients**. Details: [manual](docs/manual/README.md).
 
 ## Documentation

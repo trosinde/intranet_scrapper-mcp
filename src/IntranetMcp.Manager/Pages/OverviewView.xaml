@@ -58,8 +58,32 @@
         </Border>
       </UniformGrid>
 
-      <TextBlock Text="Active clients" Style="{StaticResource Section}" />
-      <TextBlock Text="{Binding Status.Lines[1].Text}" />
+      <!-- All supported clients as on the page "MCP clients" (change unify-client-setup). -->
+      <Border Style="{StaticResource Card}" Margin="0,16,0,0" AutomationProperties.Name="Clients">
+        <StackPanel>
+          <DockPanel>
+            <Button DockPanel.Dock="Right" Content="Connect" Command="{Binding ConnectClientsCommand}" AutomationProperties.AutomationId="OverviewConnect" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Clients" FontSize="15" FontWeight="SemiBold" />
+              <TextBlock Style="{StaticResource Hint}"><Run Text="Active: " /><Run Text="{Binding Status.Lines[1].Text, Mode=OneWay}" /></TextBlock>
+            </StackPanel>
+          </DockPanel>
+          <ItemsControl ItemsSource="{Binding Clients}" Focusable="False">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <DockPanel Margin="0,10,16,0">
+                  <ContentPresenter DockPanel.Dock="Right" Content="{Binding Status}" ContentTemplate="{StaticResource PillTemplate}" VerticalAlignment="Center" />
+                  <StackPanel>
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Detail}" FontSize="12" Style="{StaticResource Hint}" />
+                  </StackPanel>
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
 
       <Grid Margin="0,8,0,0">
         <Grid.ColumnDefinitions>

@@ -70,7 +70,8 @@ internal static class ManagerHost
         builder.Services.AddSingleton(new ClientSetupService(new ClientEnvironment(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            environment.BridgeExePath)));
+            environment.BridgeExePath,
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData))));
 
         addUi?.Invoke(builder.Services);
         return builder.Build();
