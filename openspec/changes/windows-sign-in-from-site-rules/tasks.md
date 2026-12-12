@@ -1,3 +1,11 @@
+## 0. Spikes (before any product code)
+
+- [ ] 0.1 Owner runs `spikes/windows-sign-in` on the company laptop with one on-prem URL and one SharePoint Online URL
+      (`node spike.mjs --onprem … --spo …`) and pastes `results.json` into the pull request
+- [ ] 0.2 Decide from the result table in `spikes/windows-sign-in/README.md`: headless or visible-minimised (W6),
+      Entra host needed (W5), company policy present (risk); update design, spec and tasks if the result says so
+- [ ] 0.3 Code starts only after 0.2 and the owner's approval
+
 ## 1. Decision and docs
 
 - [ ] 1.1 `docs/decisions/0012-windows-anmeldung-aus-seitenregeln.md` (German): list from site rules, Entra host, no
@@ -31,4 +39,4 @@
 
 - [ ] 5.1 `openspec validate --all --strict`
 - [ ] 5.2 Owner: review and merge
-- [ ] 5.3 After the merge: `openspec archive windows-sign-in-from-site-rules`
+- [ ] 5.3 After the merge: `openspec archive windows-sign-in-from-site-rules`, delete `spikes/windows-sign-in`
