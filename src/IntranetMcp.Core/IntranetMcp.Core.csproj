@@ -8,6 +8,8 @@
     <PackageReference Include="ModelContextProtocol" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="ReverseMarkdown" />
+    <!-- Page models that are tested without WPF (change unify-client-setup, design D1); no Windows dependency. -->
+    <PackageReference Include="CommunityToolkit.Mvvm" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="IntranetMcp.Tests" />
