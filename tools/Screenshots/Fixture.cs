@@ -40,11 +40,11 @@ internal sealed class Fixture : IAsyncDisposable
         Directory.CreateDirectory(data);
         Directory.CreateDirectory(profile);
         // Empty search path: whether the runner has a Copilot CLI must not change the picture.
-        var setup = new ClientSetupService(new ClientEnvironment(Path.Combine(profile, "AppData", "Roaming"), profile,
-            Path.Combine(ProgramFolder, ProductInfo.BridgeExeName), LocalAppData: @"C:\Users\max.muster\AppData\Local", SearchPath: ""));
+        var setup = new ClientSetupService(new ClientEnvironment(Path.Join(profile, "AppData", "Roaming"), profile,
+            Path.Join(ProgramFolder, ProductInfo.BridgeExeName), LocalAppData: @"C:\Users\max.muster\AppData\Local", SearchPath: ""));
         setup.WriteEntry(setup.ClaudeCodeConfig, ["mcpServers", ClientSetupService.ServerName], setup.ClaudeDesktopEntry());
         setup.WriteVsCode();
-        File.WriteAllText(Path.Combine(Directory.CreateDirectory(Path.Combine(profile, ".config", "opencode")).FullName, "opencode.jsonc"),
+        File.WriteAllText(Path.Join(Directory.CreateDirectory(Path.Join(profile, ".config", "opencode")).FullName, "opencode.jsonc"),
             "{ \"mcp\": { \"servers\": {} } }");
         setup.WriteOpenCode();
 
