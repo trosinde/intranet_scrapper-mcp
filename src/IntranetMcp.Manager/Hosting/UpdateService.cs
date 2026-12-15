@@ -53,10 +53,9 @@ internal sealed partial class UpdateService : ObservableObject
             var manager = new UpdateManager(new GithubSource(Repository, null, UpdatePolicy.IncludePrereleases(InstalledVersion)));
             return new UpdateService(manager.IsInstalled && !manager.IsPortable ? manager : null, browser as IAsyncDisposable);
         }
-#pragma warning disable CA1031 // Dev build or broken install: run without updates rather than not at all.
-        catch (Exception)
-#pragma warning restore CA1031
+        catch (Exception ex) when (ex is InvalidOperationException or NotSupportedException or IOException or UnauthorizedAccessException)
         {
+            // Dev build or broken install: run without updates rather than not at all.
             return new UpdateService(null, null);
         }
     }
