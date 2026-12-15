@@ -40,7 +40,9 @@ yellow = needs your attention, red = cannot be used, grey = nothing to show.
 **Open Intranet MCP Manager** opens the window. Closing the window only hides it: the Manager keeps running in the
 tray. Changes apply at once to the next call of every client.
 
-The footer at the bottom left shows the kind of installation (user installation or portable) and the version.
+The footer at the bottom left shows the kind of installation (user installation or portable), the version and the
+update state (“Updates: up to date”, “Update available (x.y.z)” with **Install update**, “Updates: portable version”);
+see [Update](installation.md#update).
 
 ### Overview
 
