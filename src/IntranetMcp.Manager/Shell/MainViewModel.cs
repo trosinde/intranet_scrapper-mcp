@@ -30,8 +30,10 @@ internal sealed partial class MainViewModel : ObservableObject
     private readonly Dictionary<PageKey, object> _pages;
 
     public MainViewModel(OverviewViewModel overview, SitesViewModel sites, LogViewModel log, BrowserViewModel browser,
-        ToolsViewModel tools, ClientsViewModel clients, SettingsViewModel settings, Hosting.ManagerEnvironment environment)
+        ToolsViewModel tools, ClientsViewModel clients, SettingsViewModel settings, Hosting.ManagerEnvironment environment,
+        Hosting.UpdateService updates)
     {
+        Updates = updates;
         Log = log;
         Sites = sites;
         _pages = new()
@@ -66,6 +68,13 @@ internal sealed partial class MainViewModel : ObservableObject
     public SitesViewModel Sites { get; }
 
     public string FooterVersion { get; }
+
+    /// <summary>Update state for the footer: "Updates: up to date", "Update available (x.y.z)" …</summary>
+    public Hosting.UpdateService Updates { get; }
+
+    /// <summary>Footer "Install update": asks first (family update standard).</summary>
+    [CommunityToolkit.Mvvm.Input.RelayCommand]
+    private Task InstallUpdateAsync() => Updates.ConfirmAndApplyAsync();
 
     [ObservableProperty]
     public partial NavItem Current { get; set; }

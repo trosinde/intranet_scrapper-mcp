@@ -75,7 +75,11 @@ The client always starts `IntranetMcp.exe`. It starts the Manager by itself if t
 
 ## Update
 
-- **Setup:** download and run the setup of the new version; it updates in place.
+- **Setup:** the installed Manager keeps itself up to date. At start and every six hours while it runs it checks the
+  GitHub releases; the footer shows the result. **Install update** asks first; after **Yes** Edge and running server
+  instances are closed, the update is installed and the Manager restarts in the tray. Your AI clients start the server
+  again on their next call. A prerelease installation (for example 0.3.0-rc.1) also gets newer prereleases, a regular
+  one only regular releases. Running a newer setup by hand works too.
 - **Portable zip:** quit the Manager (tray menu **Quit**), replace the folder content with the new zip.
 
 Rules, log and browser sign-ins are kept in `%LOCALAPPDATA%\IntranetMcpData\` and survive every update.

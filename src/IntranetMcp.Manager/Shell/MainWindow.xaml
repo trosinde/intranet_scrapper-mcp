@@ -100,6 +100,10 @@
         <TextBlock Text="User installation · no admin" FontSize="12" Opacity="0.7" />
         <TextBlock Text="{Binding FooterVersion}" FontSize="12" Opacity="0.7" Margin="0,3,0,0" TextWrapping="Wrap"
                    AutomationProperties.AutomationId="FooterVersion" />
+        <TextBlock Text="{Binding Updates.StatusText}" FontSize="12" Opacity="0.7" Margin="0,3,0,0" TextWrapping="Wrap"
+                   AutomationProperties.AutomationId="FooterUpdate" />
+        <Button Content="Install update" Command="{Binding InstallUpdateCommand}" Margin="0,6,0,0" HorizontalAlignment="Left"
+                Visibility="{Binding Updates.CanApply, Converter={StaticResource Visible}}" />
       </StackPanel>
       <ListBox ItemsSource="{Binding NavItems}" SelectedItem="{Binding Current, Mode=TwoWay}" BorderThickness="0"
                Background="Transparent" AutomationProperties.AutomationId="Navigation" AutomationProperties.Name="Navigation"

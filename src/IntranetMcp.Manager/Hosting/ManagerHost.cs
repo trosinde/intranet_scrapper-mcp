@@ -61,6 +61,8 @@ internal static class ManagerHost
         builder.Services.AddSingleton(sp => new McpSession(sp.GetRequiredService<ToolRegistry>(), sp.GetRequiredService<ILoggerFactory>(), sp));
         builder.Services.AddHostedService<ToolPublisher>();
         builder.Services.AddHostedService<Maintenance>();
+        builder.Services.AddSingleton(_ => UpdateService.Create(environment, browser));
+        builder.Services.AddHostedService<UpdateCheck>();
         builder.Services.AddSingleton(new PipeServerSettings(UserScope.PipeName(userSid, instance), userSid));
         builder.Services.AddSingleton<PipeServer>();
         builder.Services.AddHostedService(sp => sp.GetRequiredService<PipeServer>());
