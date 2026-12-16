@@ -33,7 +33,7 @@ public sealed class ToolTests : IAsyncDisposable
 
         var tools = await client.ListToolsAsync(cancellationToken: Ct);
 
-        Assert.Equal(ToolInfos.All.Select(t => t.Name).Order(), tools.Select(t => t.Name).Order());
+        Assert.Equal(ToolInfos.All.Where(t => t.Group != ToolGroup.SharePointWrite).Select(t => t.Name).Order(), tools.Select(t => t.Name).Order());
         Assert.All(tools, t => Assert.True(t.ProtocolTool.Annotations?.ReadOnlyHint));
         Assert.Contains("untrusted", client.ServerInstructions, StringComparison.Ordinal);
         Assert.Equal(ProductInfo.McpServerName, client.ServerInfo!.Name);

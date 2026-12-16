@@ -52,11 +52,12 @@ public sealed class ApprovalBroker : IDisposable
         lock (_gate)
         {
             var site = HostNames.Display(request.Url);
-            var group = _groups.FirstOrDefault(g => string.Equals(g.Site, site, StringComparison.OrdinalIgnoreCase));
+            var isWrite = request.Write is not null;
+            var group = isWrite ? null : _groups.FirstOrDefault(g => !g.IsWrite && string.Equals(g.Site, site, StringComparison.OrdinalIgnoreCase));
             if (group is null)
             {
                 var timeout = _timeout();
-                group = new Group(Guid.NewGuid(), site, _time.GetUtcNow() + timeout);
+                group = new Group(Guid.NewGuid(), site, _time.GetUtcNow() + timeout, isWrite);
                 var id = group.Id;
                 group.Timer = _time.CreateTimer(_ => Expire(id), null, timeout, Timeout.InfiniteTimeSpan);
                 _groups.Add(group);
@@ -86,6 +87,11 @@ public sealed class ApprovalBroker : IDisposable
                 return false;
             }
 
+            if (group.IsWrite && choice is not (ApprovalChoice.AllowOnce or ApprovalChoice.Deny))
+            {
+                throw new ArgumentException("A write approval can only be allowed once or denied.", nameof(choice));
+            }
+
             if (choice is ApprovalChoice.AllowOnce or ApprovalChoice.Deny)
             {
                 settled = [.. group.Waiters];
@@ -100,7 +106,7 @@ public sealed class ApprovalBroker : IDisposable
                 }
 
                 settled = [];
-                foreach (var g in _groups)
+                foreach (var g in _groups.Where(g => !g.IsWrite))
                 {
                     settled.AddRange(g.Waiters.Where(w => scope.Matches(w.Request.Url)));
                     g.Waiters.RemoveAll(w => scope.Matches(w.Request.Url));
@@ -221,9 +227,11 @@ public sealed class ApprovalBroker : IDisposable
         }
     }
 
-    private sealed class Group(Guid id, string site, DateTimeOffset expires)
+    private sealed class Group(Guid id, string site, DateTimeOffset expires, bool isWrite)
     {
         public Guid Id { get; } = id;
+
+        public bool IsWrite { get; } = isWrite;
 
         public string Site { get; } = site;
 

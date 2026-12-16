@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
 using IntranetMcp.Core;
 using IntranetMcp.Core.Browsing;
+using IntranetMcp.Core.SharePoint;
 using IntranetMcp.Core.Sites;
 
 namespace IntranetMcp.Fake;
@@ -39,6 +40,10 @@ public sealed partial class FakeBrowser : IBrowser
 
     private readonly ConcurrentDictionary<string, FakePage> _pages = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentQueue<Uri> _requests = new();
+    private readonly List<SharePointItem> _sharePoint = [];
+    private readonly Dictionary<string, string> _contents = new(StringComparer.OrdinalIgnoreCase);
+    private readonly List<string> _recycled = [];
+    private readonly List<string> _writes = [];
     private int _open;
     private int _maxOpen;
 
@@ -117,6 +122,130 @@ public sealed partial class FakeBrowser : IBrowser
         var height = fullPage ? Math.Min(page.Height, maxHeight) : Math.Min(page.Height, 800);
         return new PageScreenshot(final, page.Status, page.Title, Png, page.Height, height);
     }
+
+    /// <summary>A file in the fake SharePoint; <paramref name="folderPath"/> is server-relative.</summary>
+    public FakeBrowser AddSharePointFile(string folderPath, string name, long size = 100, DateTimeOffset? modified = null, string? content = null)
+    {
+        lock (_sharePoint)
+        {
+            _sharePoint.Add(new SharePointItem(name, $"{folderPath.TrimEnd('/')}/{name}", Guid.NewGuid().ToString(), size, modified ?? new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero), false));
+            _contents[$"{folderPath.TrimEnd('/')}/{name}"] = content ?? string.Empty;
+        }
+
+        return this;
+    }
+
+    public FakeBrowser AddSharePointFolder(string folderPath, string name)
+    {
+        lock (_sharePoint)
+        {
+            _sharePoint.Add(new SharePointItem(name, $"{folderPath.TrimEnd('/')}/{name}", Guid.NewGuid().ToString(), 0, null, true));
+        }
+
+        return this;
+    }
+
+    /// <summary>Server-relative paths of the files in the fake recycle bin.</summary>
+    public IReadOnlyList<string> RecycleBin
+    {
+        get
+        {
+            lock (_sharePoint)
+            {
+                return [.. _recycled];
+            }
+        }
+    }
+
+    /// <summary>Content of a file, or null if it does not exist.</summary>
+    public string? SharePointContent(string serverRelativeUrl)
+    {
+        lock (_sharePoint)
+        {
+            return _sharePoint.Any(i => i.ServerRelativeUrl == serverRelativeUrl) ? _contents.GetValueOrDefault(serverRelativeUrl) : null;
+        }
+    }
+
+    /// <summary>Requests of the SharePoint operations that changed something.</summary>
+    public IReadOnlyList<string> SharePointWrites
+    {
+        get
+        {
+            lock (_sharePoint)
+            {
+                return [.. _writes];
+            }
+        }
+    }
+
+    public async Task<IReadOnlyList<SharePointItem>> ListSharePointFolderAsync(Uri siteUrl, string folderPath, INavigationGuard guard, CancellationToken cancellationToken)
+    {
+        await SharePointHopAsync(siteUrl, guard, cancellationToken).ConfigureAwait(false);
+        lock (_sharePoint)
+        {
+            return [.. _sharePoint.Where(i => string.Equals(Parent(i.ServerRelativeUrl), folderPath, StringComparison.OrdinalIgnoreCase))];
+        }
+    }
+
+    public async Task<string> RecycleSharePointFileAsync(Uri siteUrl, string filePath, INavigationGuard guard, CancellationToken cancellationToken)
+    {
+        await SharePointHopAsync(siteUrl, guard, cancellationToken).ConfigureAwait(false);
+        lock (_sharePoint)
+        {
+            var item = _sharePoint.FirstOrDefault(i => string.Equals(i.ServerRelativeUrl, filePath, StringComparison.OrdinalIgnoreCase) && !i.IsFolder)
+                ?? throw new IntranetMcpException(ErrorCodes.NavigationFailed, "HTTP 404 Not Found: the file does not exist.");
+            _sharePoint.Remove(item);
+            _recycled.Add(item.ServerRelativeUrl);
+            _writes.Add($"recycle {item.ServerRelativeUrl}");
+            return Guid.NewGuid().ToString();
+        }
+    }
+
+    public async Task<SharePointItem> UploadSharePointTextAsync(
+        Uri siteUrl, string folderPath, string name, string content, bool overwrite, INavigationGuard guard, CancellationToken cancellationToken)
+    {
+        await SharePointHopAsync(siteUrl, guard, cancellationToken).ConfigureAwait(false);
+        lock (_sharePoint)
+        {
+            var path = $"{folderPath.TrimEnd('/')}/{name}";
+            var existing = _sharePoint.FirstOrDefault(i => string.Equals(i.ServerRelativeUrl, path, StringComparison.OrdinalIgnoreCase));
+            if (existing is not null)
+            {
+                if (!overwrite)
+                {
+                    throw BrowserErrors.FileExists(name);
+                }
+
+                _sharePoint.Remove(existing);
+            }
+
+            var item = new SharePointItem(name, path, Guid.NewGuid().ToString(), System.Text.Encoding.UTF8.GetByteCount(content), DateTimeOffset.UtcNow, false);
+            _sharePoint.Add(item);
+            _contents[path] = content;
+            _writes.Add($"upload {path}");
+            return item;
+        }
+    }
+
+    private async Task SharePointHopAsync(Uri siteUrl, INavigationGuard guard, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(guard);
+        if (!Status.IsAvailable)
+        {
+            throw BrowserErrors.Unavailable(Status.Detail ?? "Microsoft Edge not found");
+        }
+
+        Status = new BrowserStatus(BrowserState.Running);
+        var verdict = await guard.CheckHopAsync(siteUrl, null, cancellationToken).ConfigureAwait(false);
+        if (!verdict.Proceed)
+        {
+            throw verdict.ToException();
+        }
+
+        _requests.Enqueue(siteUrl);
+    }
+
+    private static string Parent(string path) => path[..path.LastIndexOf('/')];
 
     private async Task<(Uri Final, FakePage Page)> NavigateAsync(Uri url, INavigationGuard guard, CancellationToken cancellationToken)
     {

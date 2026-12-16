@@ -54,14 +54,18 @@ of the client.
 
 ## D7 Audit
 
-One record per call as before; for write tools the record also holds the folder, the number of items and
-`dry_run`. File names and link URLs are not logged.
+One record per call as before; for write tools the logged path is the site plus the folder path. The record has no file
+names, link URLs or plan ids, and no item count or `dry_run` field (the audit record has fixed fields).
 
 ## D8 Configuration
 
-`settings.json` gets `sharepoint.writeRoots[]`: `{ "path": "/sites/AIMT-CH/Shared Documents/General/tools",
+`settings.json` gets `sharepoint.writeRoots[]`: `{ "siteUrl": "https://mt1.sharepoint.com/sites/AIMT-CH", "path": "/sites/AIMT-CH/Shared Documents/General/tools",
 "exclude": ["opencode"], "linkUrlPrefixes": ["https://github.com/trosinde/"] }`. Empty by default; with no root every
 write tool fails with "No write root configured – add one on the Tools page".
+
+An optional `root` tool parameter selects the root; it is needed only if several roots exist. The browser has three typed
+methods (list, recycle, upload) instead of one generic call; the fetch bootstraps on `<site>/_api/web?$select=Id`.
+The listing tool needs no write dialog (it only reads); the group mode Ask applies to delete and upload.
 
 ## Open points (decision 0014)
 

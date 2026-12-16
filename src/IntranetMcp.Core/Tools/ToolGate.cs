@@ -69,7 +69,7 @@ public sealed partial class ToolGate(ToolEnvironment env, IAuditLog audit, ILogg
         }
         else if (code is null)
         {
-            callResult = guard.Approved ? CallResult.Approved : CallResult.Ok;
+            callResult = guard.Approved || scope.WriteApproved ? CallResult.Approved : CallResult.Ok;
         }
         else
         {

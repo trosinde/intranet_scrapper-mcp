@@ -30,7 +30,7 @@ internal sealed partial class ToastNotifier(ILogger<ToastNotifier> logger) : IDi
             var id = prompt.Id.ToString("N");
             new ToastContentBuilder()
                 .AddArgument("id", id)
-                .AddText($"{prompt.First.Client} wants to read {prompt.CountText}")
+                .AddText(prompt.Write is { } write ? $"{prompt.First.Client} wants to change SharePoint: {write.Summary}" : $"{prompt.First.Client} wants to read {prompt.CountText}")
                 .AddText(Core.Sites.HostNames.Display(prompt.First.Url) + prompt.First.Url.AbsolutePath)
                 .AddButton(new ToastButton().SetContent("Allow once").AddArgument("id", id).AddArgument("action", "allow").SetBackgroundActivation())
                 .AddButton(new ToastButton().SetContent("Deny").AddArgument("id", id).AddArgument("action", "deny").SetBackgroundActivation())

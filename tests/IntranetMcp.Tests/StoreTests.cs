@@ -239,7 +239,8 @@ public sealed class StoreTests : IDisposable
     public void Tool_modes_inherit_from_groups_and_system_is_fixed()
     {
         var permissions = new ToolPermissions();
-        Assert.All(ToolInfos.All, t => Assert.Equal(AccessMode.Allowed, permissions.ModeFor(t.Name)));
+        Assert.All(ToolInfos.All.Where(t => t.Group != ToolGroup.SharePointWrite), t => Assert.Equal(AccessMode.Allowed, permissions.ModeFor(t.Name)));
+        Assert.All(ToolInfos.All.Where(t => t.Group == ToolGroup.SharePointWrite), t => Assert.Equal(AccessMode.Blocked, permissions.ModeFor(t.Name)));
 
         permissions.Groups[ToolGroup.Screenshots] = AccessMode.Ask;
         permissions.Groups[ToolGroup.Read] = AccessMode.Blocked;

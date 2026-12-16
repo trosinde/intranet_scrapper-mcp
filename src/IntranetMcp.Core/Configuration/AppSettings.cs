@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using IntranetMcp.Core.Permissions;
+using IntranetMcp.Core.SharePoint;
 
 namespace IntranetMcp.Core.Configuration;
 
@@ -30,6 +31,8 @@ public sealed class AppSettings
 
     public BrowserSettings Browser { get; set; } = new();
 
+    public SharePointSettings SharePoint { get; set; } = new();
+
     /// <summary>Settings of a newer version, kept when the file is saved again.</summary>
     [JsonExtensionData]
     public Dictionary<string, JsonElement>? Extra { get; set; }
@@ -47,8 +50,23 @@ public sealed class AppSettings
         ToolPermissions.Groups ??= [];
         ToolPermissions.Tools ??= new Dictionary<string, Sites.AccessMode>(StringComparer.Ordinal);
         ToolPermissions.Groups.Remove(ToolGroup.System);
+        foreach (var tool in ToolInfos.All.Where(t => t.Group == ToolGroup.SharePointWrite))
+        {
+            if (ToolPermissions.Tools.TryGetValue(tool.Name, out var mode))
+            {
+                ToolPermissions.Tools[tool.Name] = ToolPermissions.ClampWrite(mode);
+            }
+        }
+
+        if (ToolPermissions.Groups.TryGetValue(ToolGroup.SharePointWrite, out var write))
+        {
+            ToolPermissions.Groups[ToolGroup.SharePointWrite] = ToolPermissions.ClampWrite(write);
+        }
+
         Browser ??= new BrowserSettings();
         Browser.Normalize();
+        SharePoint ??= new SharePointSettings();
+        SharePoint.Normalize();
     }
 
     internal static List<string> CleanHosts(IEnumerable<string>? hosts) =>

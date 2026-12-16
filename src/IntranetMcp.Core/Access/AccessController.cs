@@ -86,7 +86,9 @@ public sealed class AccessController(
             return new AccessVerdict(false, CallResult.Blocked, decision, ErrorCodes.Blocked, message);
         }
 
-        var toolMode = redirect ? AccessMode.Allowed : ToolMode(request.Tool);
+        // The write group asks in its own write dialog (Mutates tools); its listing tool only reads, so Ask adds no second question.
+        var toolMode = redirect || ToolInfos.Find(request.Tool) is { Group: ToolGroup.SharePointWrite } && ToolMode(request.Tool) != AccessMode.Blocked
+            ? AccessMode.Allowed : ToolMode(request.Tool);
         var effective = AccessModes.MostRestrictive(toolMode, decision.Mode);
         if (effective == AccessMode.Blocked)
         {
@@ -118,6 +120,36 @@ public sealed class AccessController(
             ApprovalOutcome.TimedOut =>
                 new AccessVerdict(false, CallResult.Timeout, after, ErrorCodes.TimeoutApproval, "No answer – denied. Nothing was opened."),
             _ => new AccessVerdict(false, CallResult.Denied, after, ErrorCodes.DeniedByUser, "Denied by the user. Nothing was opened."),
+        };
+    }
+
+    /// <summary>
+    /// The user's approval for a call that changes a site (sharepoint-write spec): always asks, only "Allow once" or
+    /// "Deny", never joined with another prompt, whatever the site rule says; a Blocked site stays blocked.
+    /// </summary>
+    public async Task<AccessVerdict> AuthorizeWriteAsync(string client, string tool, Uri site, WriteApproval write, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(site);
+        ArgumentNullException.ThrowIfNull(write);
+        if (_paused)
+        {
+            return PausedVerdict();
+        }
+
+        var decision = rules().Decide(site);
+        if (decision.Mode == AccessMode.Blocked)
+        {
+            return new AccessVerdict(false, CallResult.Blocked, decision, ErrorCodes.Blocked, decision.Reason);
+        }
+
+        var outcome = await approvals.RequestAsync(
+            new ApprovalRequest(client, tool, site, null, $"{tool} changes the site", write), cancellationToken).ConfigureAwait(false);
+        return outcome switch
+        {
+            ApprovalOutcome.Allowed => new AccessVerdict(true, CallResult.Approved, decision),
+            ApprovalOutcome.TimedOut =>
+                new AccessVerdict(false, CallResult.Timeout, decision, ErrorCodes.TimeoutApproval, "No answer – denied. Nothing was changed."),
+            _ => new AccessVerdict(false, CallResult.Denied, decision, ErrorCodes.DeniedByUser, "Denied by the user. Nothing was changed."),
         };
     }
 
