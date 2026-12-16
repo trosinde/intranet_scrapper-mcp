@@ -1,3 +1,4 @@
+using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using IntranetMcp.Core.Access;
@@ -23,7 +24,7 @@ internal sealed partial class ApprovalViewModel : ObservableObject
     public event EventHandler? Closed;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(Headline), nameof(CountText), nameof(Others))]
+    [NotifyPropertyChangedFor(nameof(Headline), nameof(CountText), nameof(Others), nameof(Write), nameof(WriteDetails), nameof(ReadOnlyChoices))]
     public partial ApprovalPrompt Prompt { get; set; }
 
     [ObservableProperty]
@@ -31,7 +32,15 @@ internal sealed partial class ApprovalViewModel : ObservableObject
 
     public Guid Id => Prompt.Id;
 
-    public string Headline => $"{Prompt.First.Client} wants to read a page";
+    public WriteApproval? Write => Prompt.Write;
+
+    public string Headline => Write is { } w ? $"{Prompt.First.Client} wants to change SharePoint: {w.Summary}" : $"{Prompt.First.Client} wants to read a page";
+
+    /// <summary>What a write call changes, one line per file or link; empty for reads.</summary>
+    public string WriteDetails => Write is { } w ? string.Join(Environment.NewLine, w.Details) : string.Empty;
+
+    /// <summary>Write prompts only offer Allow once and Deny; nothing is remembered.</summary>
+    public Visibility ReadOnlyChoices => Write is null ? Visibility.Visible : Visibility.Collapsed;
 
     public string Tool => Prompt.First.Tool;
 

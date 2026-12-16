@@ -1,3 +1,5 @@
+using IntranetMcp.Core.SharePoint;
+
 namespace IntranetMcp.Core.Browsing;
 
 /// <summary>
@@ -23,6 +25,22 @@ public interface IBrowser
 
     /// <summary>PNG of the page, at most <paramref name="maxHeight"/> pixels high.</summary>
     Task<PageScreenshot> ScreenshotAsync(Uri url, bool fullPage, int maxHeight, INavigationGuard guard, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// The files and folders directly in a SharePoint folder (fixed REST request through the browser session; the
+    /// client never supplies a request). <paramref name="folderPath"/> is server-relative.
+    /// </summary>
+    Task<IReadOnlyList<SharePointItem>> ListSharePointFolderAsync(Uri siteUrl, string folderPath, INavigationGuard guard, CancellationToken cancellationToken);
+
+    /// <summary>Moves one file to the recycle bin; returns the recycle bin id.</summary>
+    Task<string> RecycleSharePointFileAsync(Uri siteUrl, string filePath, INavigationGuard guard, CancellationToken cancellationToken);
+
+    /// <summary>
+    /// Creates a small text file in a folder. Without <paramref name="overwrite"/> an existing name fails with
+    /// <see cref="BrowserErrors.FileExists"/>.
+    /// </summary>
+    Task<SharePointItem> UploadSharePointTextAsync(
+        Uri siteUrl, string folderPath, string name, string content, bool overwrite, INavigationGuard guard, CancellationToken cancellationToken);
 }
 
 /// <summary>Decides each top-level navigation hop before its request is sent.</summary>
@@ -97,6 +115,9 @@ public static class BrowserErrors
         new(ErrorCodes.SignInNeeded,
             $"{Sites.HostNames.Display(url)} asks for your Windows sign-in, but Edge does not send it to this site. "
             + "Check \"Windows sign-in for\" on the page Browser of Intranet MCP Manager.");
+
+    public static IntranetMcpException FileExists(string name) =>
+        IntranetMcpException.InvalidArgument($"File already exists: {name}. Pass overwrite=true to replace it.");
 
     public static IntranetMcpException TooManyRedirects(Uri url) =>
         new(ErrorCodes.NavigationFailed, $"Too many redirects for {Sites.HostNames.Display(url)}.");

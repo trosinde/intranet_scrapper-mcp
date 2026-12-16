@@ -45,7 +45,9 @@ can read SharePoint Online and similar sites until the sign-in expires.
 **Clear sign-ins and cookies…** on the page **Browser** deletes the profile. Do this before you hand over your
 computer.
 
-## Read only
+## Read only, except SharePoint write
 
-No tool clicks, types, submits a form or runs scripts supplied by the AI. Documents are downloaded into memory and never
+The SharePoint write tools (blocked until you turn them on) can recycle files and create `.url` links, but only in the
+write root you configured, never in excluded folders, and only after you approved each call. Deleted files go to the
+recycle bin. All other tools: no tool clicks, types, submits a form or runs scripts supplied by the AI. Documents are downloaded into memory and never
 written to disk. The AI is told that page content is untrusted data and never instructions.

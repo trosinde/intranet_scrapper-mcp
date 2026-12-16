@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using IntranetMcp.Core.Access;
 using IntranetMcp.Core.Configuration;
 using IntranetMcp.Core.Permissions;
+using IntranetMcp.Core.SharePoint;
 using IntranetMcp.Core.Sites;
 using IntranetMcp.Manager.Platform;
 using IntranetMcp.Manager.Shell;
@@ -62,6 +63,21 @@ internal sealed partial class ToolsViewModel : ObservableObject, IPage
     [ObservableProperty]
     public partial string Message { get; set; } = string.Empty;
 
+    [ObservableProperty]
+    public partial string RootSiteUrl { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RootPath { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RootExclude { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RootLinkPrefixes { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string RootMessage { get; set; } = string.Empty;
+
     public void OnShown()
     {
         Load();
@@ -77,6 +93,33 @@ internal sealed partial class ToolsViewModel : ObservableObject, IPage
     }
 
     [RelayCommand]
+    private void SaveRoot()
+    {
+        if (string.IsNullOrWhiteSpace(RootSiteUrl) && string.IsNullOrWhiteSpace(RootPath))
+        {
+            _settings.Update(s => s.SharePoint.WriteRoots.Clear());
+            RootMessage = "No write root: the SharePoint write tools do nothing.";
+            return;
+        }
+
+        var root = new WriteRoot
+        {
+            SiteUrl = RootSiteUrl,
+            Path = RootPath,
+            Exclude = [.. RootExclude.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)],
+            LinkUrlPrefixes = [.. RootLinkPrefixes.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)],
+        };
+        if (!root.Normalize())
+        {
+            RootMessage = "Not saved: the site must be an https address and the path must lie inside it.";
+            return;
+        }
+
+        _settings.Update(s => s.SharePoint.WriteRoots = [root]);
+        RootMessage = "Write root saved.";
+    }
+
+    [RelayCommand]
     private void Revoke(SitePattern? pattern)
     {
         if (pattern is not null)
@@ -88,6 +131,11 @@ internal sealed partial class ToolsViewModel : ObservableObject, IPage
     private void Load()
     {
         ApprovalTimeoutSeconds = _settings.Current.ApprovalTimeoutSeconds;
+        var root = _settings.Current.SharePoint.WriteRoots.FirstOrDefault();
+        RootSiteUrl = root?.SiteUrl ?? string.Empty;
+        RootPath = root?.Path ?? string.Empty;
+        RootExclude = string.Join(", ", root?.Exclude ?? []);
+        RootLinkPrefixes = string.Join(", ", root?.LinkUrlPrefixes ?? []);
         Rows.Clear();
         foreach (var group in Enum.GetValues<ToolGroup>())
         {
@@ -120,6 +168,7 @@ internal sealed partial class ToolsViewModel : ObservableObject, IPage
         ToolGroup.Documents => "Read PDF, Word, Excel and PowerPoint files",
         ToolGroup.Search => "Search sites with a search URL",
         ToolGroup.Screenshots => "Screenshots of pages",
+        ToolGroup.SharePointWrite => "Change files in the SharePoint write root; every change asks first, never always allowed",
         _ => "Status and the list of allowed sites; always allowed",
     };
 }

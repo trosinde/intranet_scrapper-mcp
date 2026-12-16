@@ -24,6 +24,9 @@ public sealed class ToolEnvironment(
 
     public TimeProvider Time { get; } = time;
 
+    /// <summary>Plans of dry-run deletes (sharepoint-write spec).</summary>
+    public SharePoint.DeletePlanStore DeletePlans { get; } = new(time);
+
     public SiteRuleSet Rules => Access.Rules;
 
     /// <summary>
@@ -57,4 +60,7 @@ internal sealed class CallScope(string client, string tool, NavigationGuard guar
 
     /// <summary>The URL for the log; the search tool sets its template URL so the search words are not logged.</summary>
     public Uri? LoggedUrl { get; set; }
+
+    /// <summary>The user approved a write in the dialog; the log shows "approved".</summary>
+    public bool WriteApproved { get; set; }
 }

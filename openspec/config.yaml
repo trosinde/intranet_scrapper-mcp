@@ -17,7 +17,7 @@ context: |
     no service, no HKLM, no Program Files
   - Browser: installed Microsoft Edge driven by Playwright (channel msedge) with an
     own persistent profile; no browser download, no WebView2
-  - Read only: tools never submit forms, click buttons or change anything on a site
+  - Read tools never submit forms, click buttons or change anything on a site; only the SharePoint write tools change files, in configured write roots and after approval of each call
   - MCP over stdio with the official ModelContextProtocol NuGet package
   - Data stays local, no telemetry, no page content in logs
   - Core and tests also build under WSL/Linux (EnableWindowsTargeting)
